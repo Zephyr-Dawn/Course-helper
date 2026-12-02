@@ -47,6 +47,36 @@
 @media(max-width:820px){.policy-flow{grid-template-columns:1fr;gap:16px}.policy-flow li{display:grid;grid-template-columns:6.5em 1fr;gap:2px 7px}.policy-flow li+li:before{content:'↓';left:18px;top:-21px}.policy-flow em{grid-column:2}}
 @media(max-width:480px){.finance-nav>div{grid-template-columns:1fr 1fr}.finance-nav a{display:grid;gap:0}.fin-table table{font-size:12px}.fin-table th,.fin-table td{padding:5px 3px}.policy-controls{grid-template-columns:1fr 1fr;padding:8px;gap:6px}.policy-flow li{grid-template-columns:1fr}.policy-flow em{grid-column:auto}}
 
+
+.mg{--mgDeep:#264f44;--mgLine:#c9d4c7;--mgTint:#edf2e8;--mgGold:#885a29;max-width:1140px;margin:auto}
+.mg-head{padding:clamp(18px,4vw,48px) 0 20px;border-bottom:2px solid var(--mgDeep)}
+.mg-head h1{font-size:clamp(28px,4.4vw,54px);line-height:1.24;max-width:19em;margin:.18em 0 .28em}
+.mg-head>p:last-child{max-width:56em;color:#435448}
+.mg-nav{margin:16px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.mg-nav>div{border-top:3px solid var(--mgDeep);background:#f0f0e6;padding:14px}
+.mg-nav>div:first-child{background:#e0ebdd}
+.mg-nav b{font:650 18px/1.5 var(--serif);color:#284e40}
+.mg-nav a{display:block;padding:6px 0;border-bottom:1px solid #d0d9ca;text-underline-offset:3px}
+.mg-nav a:last-child{border:0}.mg-nav a[aria-current=page]{font-weight:800;color:#79411d;text-decoration:underline}
+.mg-reader{display:grid;grid-template-columns:minmax(190px,23%) minmax(0,1fr);gap:clamp(16px,4vw,50px);padding-top:20px}
+.mg-reader>aside .mg-nav{display:block;margin-top:0}.mg-reader>aside .mg-nav>div{padding:10px 12px;margin-bottom:8px}.mg-reader>aside .mg-nav a{font-size:14px;padding:3px 0}
+.mg h2{font-size:clamp(21px,2.5vw,29px);margin:12px 0}.mg h3{font-size:clamp(18px,1.7vw,23px)}
+.mg-steps{padding-left:1.7em}.mg-steps li{margin:0 0 20px;padding-left:.4em}.mg-steps li::marker{color:var(--mgGold);font:bold 18px var(--serif)}
+.mg-eq{font-family:Georgia,var(--serif);color:#243f32;background:var(--mgTint);border-left:3px solid #63856c;margin:6px 0;padding:7px 12px;font-size:clamp(17px,1.7vw,22px);line-height:1.6;overflow-wrap:anywhere}
+.mg-draw,.mg-cross{padding:10px 16px;background:#f7efdd;border-left:3px solid #a07847;margin:16px 0}
+.mg-draw h2{font-size:20px;margin:0 0 4px}.mg-lab{margin:20px 0;padding:clamp(12px,2.2vw,24px);border:1px solid var(--mgLine);background:#f6f7ef}
+.mg-lab>p{margin:7px 0}.mg-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px 20px;margin:15px 0}
+.mg-controls label{display:grid;gap:3px;min-width:min(190px,100%);font-size:14px;font-weight:bold}.mg-controls input{width:100%;accent-color:#416950}
+.mg-controls output{padding:0 5px;font-variant-numeric:tabular-nums;color:#814621}.mg-controls button{font-size:13px;background:#fffdf7}
+.mg-plots{display:grid;gap:12px}.mg-plots>div{min-width:0}.mg-plots h4{margin:3px 0}
+.mg-plots .graph-pane{max-width:710px;margin:auto}.mg-plots .math-chart{display:block;width:100%;max-height:340px}
+.mg-compare{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.mg-compare caption{text-align:left;font-size:14px;font-weight:bold}.mg-compare th,.mg-compare td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--mgLine)}.mg-compare th[scope=row]{white-space:nowrap}
+.mg-compare a,.mg-related a,.mg-pick a,.mg-cross a,.mg-bottom a,.mg-back{text-decoration:underline;text-underline-offset:3px}
+.mg-result{font-weight:600;color:#294938}.mg-pick details{border-top:1px solid var(--mgLine);padding:9px 0}.mg-pick summary{cursor:pointer;font-weight:650}.mg-pick details p{margin:8px 0 4px 17px}
+.mg-related{padding:16px 0}.mg-related>a{display:inline-block;margin:5px 15px 0 0}
+.mg-bottom,.mg-entry{border-top:1px solid #cbd4c7;padding:14px 0}.mg-entry{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.mg-entry .mg-back{font-weight:bold}
+@media(max-width:760px){.mg-reader{display:flex;flex-direction:column}.mg-reader>aside{order:2}.mg-reader>article{min-width:0}.mg-nav{grid-template-columns:1fr;gap:7px}.mg-nav>div{padding:8px 12px}.mg-nav>div>div{display:flex;flex-wrap:wrap;gap:3px 14px}.mg-nav a{border:0;font-size:14px}.mg-compare th,.mg-compare td{padding:5px 3px;font-size:14px}.mg-controls label{min-width:min(150px,100%)}.mg-result{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -323,7 +353,7 @@ const byId=id=>document.getElementById(id);
 const chapters=JSON.parse(byId('book-data').textContent);
 const courses={
  micro:{name:'微观经济学',file:'微经-笔记.pdf',desc:'从家庭与厂商的选择，理解价格、市场结构与资源配置。'},
- macro:{name:'宏观经济学',file:'宏经-笔记.pdf',desc:'从国民收入的决定，理解增长、失业、通胀与政策。'},
+ macro:{name:'宏观经济学',file:'宏经-笔记.pdf',desc:'用收入—支出、IS–LM 与 AD–AS 推导短期均衡，再解释波动与长期增长。'},
  finance:{name:'金融学',file:'金融学讲义.pdf',desc:'从货币与信用出发，读懂利率、金融机构与金融市场。'},
  bridge:{name:'关联与总结',desc:'用同一个经济问题，对照三门课的解释与适用条件。'}
 };
@@ -680,10 +710,624 @@ function atlas(k){
   const old=fig.length?'<details class="index-figs"><summary>查看 '+fig.length+(k==='finance'?' 幅讲义摘图':' 幅讲义图表')+'</summary><div>'+fig.map(f=>'<a href="'+readURL(k,i)+'/fig-'+f.id+'">'+esc(f.title)+' <small>P'+f.p+'</small></a>').join('')+'</div></details>':'';
   return '<section class="index-unit"><h2><a href="'+readURL(k,i)+'">'+esc(ch.title)+'</a></h2><div class="index-rows">'+rows+'</div>'+old+'</section>';
  }).join('');
- main.innerHTML='<div class="breadbar breadcrumb"><a href="#home">首页</a>　/　图解与推导</div><header class="index-head"><h1>图解与推导</h1><p>从曲线变动、分步计算或课堂原图进入对应知识点。可调模型使用说明中列出的示例参数。</p></header><nav class="course-switch" aria-label="图解课程">'+['micro','macro','finance'].map(c=>'<a data-course="'+c+'" href="#atlas/'+c+'" aria-current="'+(c===k)+'">'+courses[c].name+'</a>').join('')+'</nav>'+(k==='finance'?financeNav():'')+'<p class="minor">'+courses[k].name+' · '+ms.filter(v=>v.controls).length+' 个交互图解 · '+ms.filter(v=>!v.controls).length+' 个独立推导 · '+fs.length+(k==='finance'?' 幅讲义原表与例题摘图':' 幅讲义图表')+'</p><div class="index-list">'+cards+'</div>'+foot;
+ main.innerHTML='<div class="breadbar breadcrumb"><a href="#home">首页</a>　/　图解与推导</div><header class="index-head"><h1>图解与推导</h1><p>从曲线变动、分步计算或课堂原图进入对应知识点。可调模型使用说明中列出的示例参数。</p></header><nav class="course-switch" aria-label="图解课程">'+['micro','macro','finance'].map(c=>'<a data-course="'+c+'" href="#atlas/'+c+'" aria-current="'+(c===k)+'">'+courses[c].name+'</a>').join('')+'</nav>'+(k==='macro'?macroCatalogLink():k==='finance'?financeNav():'')+'<p class="minor">'+courses[k].name+' · '+ms.filter(v=>v.controls).length+' 个交互图解 · '+ms.filter(v=>!v.controls).length+' 个独立推导 · '+fs.length+(k==='finance'?' 幅讲义原表与例题摘图':' 幅讲义图表')+'</p><div class="index-list">'+cards+'</div>'+foot;
  document.title=courses[k].name+'图解与推导 · 经济学复习本';window.scrollTo(0,0);
 }
+const macroUnits=[
+ {
+  "id": "income",
+  "title": "收入—支出",
+  "question": "支出增加一元，收入为什么可能增加不止一元？",
+  "pages": "1–4",
+  "chapter": 1,
+  "links": [
+   "cross",
+   "mult"
+  ],
+  "steps": [
+   [
+    "写出支出函数",
+    "C=C₀+c(Y−T)，I=I₀−br，E=C+I+G",
+    "本例为封闭经济、定额税。把 C₀−cT+I₀+G 合并为 A。c 是新增一元可支配收入中用于消费的部分，0<c<1。"
+   ],
+   [
+    "用计划等于实现求交点",
+    "Y=E=A+cY−br　⇒　Y*=(A−br)/(1−c)",
+    "若 E>Y，企业的存货意外减少，随后扩产；若 E<Y，存货积压，随后减产。事后国民核算恒等式在两种情况下都成立。"
+   ],
+   [
+    "把一轮冲击传下去",
+    "ΔY=ΔG(1+c+c²+⋯)=ΔG/(1−c)",
+    "第一轮是政府购买，第二轮才是新增收入引出的消费。定额税增加一元，第一轮支出少 c 元，所以税收乘数为 −c/(1−c)。"
+   ],
+   [
+    "把漏出写进斜率",
+    "T=T₀+tY，进口=M₀+mY　⇒　ΔY/ΔG=1/[1−c(1−t)+m]",
+    "引入比例税与进口后，下一轮国内支出更小。简单封闭经济中同额增加 G 和定额税，平衡预算乘数为 1；改变税制或进口假设后要重新推。"
+   ]
+  ],
+  "assume": "短期价格、利率给定，企业有闲置产能，按需求调整产量。内生变量是均衡实际收入 Y。把计划支出写作 E，区分计划投资与实际存货投资。",
+  "draw": "横轴画 Y，纵轴画 E，45°线上每一点都满足 E=Y。以截距 A−br 和斜率 c 画计划支出线。增加 G 使整条线平行上移；在新支出线上走到 45°线，才读出最终 ΔY。",
+  "quiz": [
+   "政府购买增加 4，c=0.6，利率保持 2%。为什么交点从 40 移到 50？",
+   "第一轮为 4，下一轮为 2.4，再下一轮为 1.44。合计 4/(1−0.6)=10。若企业已满负荷，这个数量乘数会高估实际增产。"
+  ]
+ },
+ {
+  "id": "markets",
+  "title": "IS–LM",
+  "question": "为什么产品市场给出的产出，在货币市场上未必站得住？",
+  "pages": "5–9、42–44",
+  "chapter": 2,
+  "links": [
+   "islm",
+   "lm",
+   "crowding"
+  ],
+  "steps": [
+   [
+    "把两次支出均衡连成 IS",
+    "Y=(A−br)/(1−c)　⇒　r=[A−(1−c)Y]/b",
+    "令利率从 2% 升至 3%，利率敏感系数 b=2，计划投资少 2；支出乘数为 2.5，均衡收入少 5。将两对 (Y,r) 连起来就是向下的 IS。"
+   ],
+   [
+    "把两次货币均衡连成 LM",
+    "M/P=kY−hr　⇒　r=(kY−M/P)/h",
+    "在货币市场小图上固定实际供给。收入越高，交易需求越大，货币需求右移；恢复均衡需要更高利率。将两对 (Y,r) 连起来就是向上的 LM。"
+   ],
+   [
+    "只保留一个收入未知数",
+    "D=(1−c)+bk/h；Y*=[A+(b/h)(M/P)]/D",
+    "其中 b 是投资对利率的敏感度，k、h 分别是货币需求对收入、利率的敏感度。将 LM 的利率代回产品市场，再把 Y* 代回 LM 求 r*。IS 上方投资过少、产品有超额供给；LM 上方实际货币需求低于供给，买债压力推动利率回落。"
+   ],
+   [
+    "与固定利率的乘数比较",
+    "ΔY/ΔG=1/D < 1/(1−c)；Δr=(k/h)ΔY",
+    "政府购买推 IS 向右，收入增加带来货币需求，沿 LM 向右上走；利率上升抵消部分投资。流动性陷阱区 LM 近水平，挤出弱；LM 越陡，同一财政冲击的挤出越强。"
+   ]
+  ],
+  "assume": "短期价格 P 给定，中央银行给定名义货币 M。投资随利率下降，实际货币需求随收入上升、随利率下降。Y 与 r 同时决定。示例以百分点计量 r，并假定通胀预期固定。",
+  "draw": "先在两个单独市场各求两个均衡，再投到共同的 Y–r 平面。G 增加移动 IS；在 P 固定时 M 增加使同一收入对应更低利率，LM 向右下移。仅改变 r 去比较计划投资时，读的是沿 IS 的点。",
+  "quiz": [
+   "本例中 G 增加 4，为什么总产出只增加约 6.67？",
+   "c=0.6、b=2、k=1、h=10，D=0.6。收入增加 4/0.6≈6.67，r 上升约 0.67 个百分点，投资减少约 1.33。把净自主支出 4−1.33 乘 2.5，得到相同结果。"
+  ]
+ },
+ {
+  "id": "prices",
+  "title": "AD–AS",
+  "question": "价格也能调整时，新增支出会带来多少产出？",
+  "pages": "10–15",
+  "chapter": 3,
+  "links": [
+   "adfromis",
+   "adas"
+  ],
+  "steps": [
+   [
+    "从 LM 得到 AD 上的点",
+    "P↑　⇒　M/P↓　⇒　LM 左上移　⇒　r↑，Y↓",
+    "固定财政政策与 M，分别取两个 P，重解 IS–LM。保留每次的 (Y,P)，连接这些点得到向下的 AD。这一步同时涉及 LM 位移和沿 AD 移动。"
+   ],
+   [
+    "把价格放进产品市场的解",
+    "Yᴬᴰ(P)=[A+(b/h)M/P]/D",
+    "在同一 P 下，增加政府购买或名义货币都能提高需求，使 AD 右移。需求曲线的斜率来自实际余额与利率对需求的反馈。"
+   ],
+   [
+    "从用工推到短期供给",
+    "W/P=MPₗ，Y=F(K,L)",
+    "按 P11–12 的图，从充分就业点降低 P。如果名义工资 W 向下调整缓慢，实际工资上升，企业沿劳动需求曲线减少用工。用生产函数将较低的 L 换为较低的 Y，在 Y–P 图上标第二点。若充分就业以上工资可迅速上调，产量受潜在产能限制，出现垂直段。下方互动图用斜线近似常规短期区间。"
+   ],
+   [
+    "加入短期和长期供给",
+    "SRAS：P=Pᵉ+λ(Y−Yₚ)+z，λ>0；LRAS：Y=Yₚ",
+    "预期价格和成本冲击 z 给定，售价相对成本上升使增产有利。固定工资、水平短期供给是强价格黏性的特例。成本上升则使整条 SRAS 上移。"
+   ],
+   [
+    "求短期交点，再问能否维持",
+    "Y=Yᴬᴰ(P)，P=Pˢᴿᴬˢ(Y)",
+    "扩张需求使短期 P、Y 同升。若 Y>Yₚ，随工资和价格预期上调，SRAS 左上移；在潜在产出给定、需求政策维持时，长期 Y 回到 Yₚ，价格更高。负供给冲击则可使 P 升而 Y 降。"
+   ]
+  ],
+  "assume": "短期产品与货币市场共同出清，名义货币给定；短期工资或价格预期调整较慢。AD 是各个 P 下的联合均衡，SRAS 描述企业在不同价格下愿意提供的产量，长期潜在产出 Yₚ 由供给决定。",
+  "draw": "第一幅图在同一条 IS 上找不同物价对应的利率和收入；第二幅图把收入投到横轴、物价放到纵轴。比较旧新 AD 与 SRAS 的交点，最后看新交点在 LRAS 哪一侧。",
+  "quiz": [
+   "若工资和价格完全固定、短期供给水平，财政冲击会回到哪个模型的结果？",
+   "给定 P 后实际余额固定，回到 IS–LM 的结果。若进一步把 r 也固定，才回到收入—支出的简单乘数。价格水平一次上移与持续通货膨胀还需区别。"
+  ]
+ },
+ {
+  "id": "jobs",
+  "title": "失业理论与奥肯关系",
+  "question": "失业率下降，是否一定说明经济更接近充分就业？",
+  "pages": "16–17",
+  "chapter": 4,
+  "links": [
+   "okun"
+  ],
+  "steps": [
+   [
+    "检查分母",
+    "L=就业人数+失业人数，u=失业人数/L",
+    "按课程口径区分未就业且寻找工作的人与退出劳动力市场的人。若有人停止求职，即使就业人数不变，失业率也可能下降。"
+   ],
+   [
+    "给失业分类",
+    "u−u* 表示周期性失业缺口",
+    "摩擦性来自搜寻时间，结构性来自技能或地区错配，季节性随行业季节变化。销售下降后企业裁员属于周期性失业。充分就业仍允许前三类存在，分类口径依讲义。"
+   ],
+   [
+    "工资能否迅速出清市场？",
+    "劳动需求下降，在既定实际工资下：劳动供给量 > 需求量",
+    "古典解释强调实际工资调节。凯恩斯强调有效需求不足，愿按现行工资工作的人仍可能失业。新凯恩斯用合同、效率工资和局内人机制解释工资黏性；货币主义强调需求刺激难以持久压低自然失业率。"
+   ],
+   [
+    "把就业连到产出",
+    "x=100(Y−Yₚ)/Yₚ≈−β(u−u*)",
+    "这里失业缺口以百分点计，x 以百分比计。奥肯关系是经验近似，β 会因时地而异。总需求扩张可缩小周期性缺口，技能错配还需要培训或流动。"
+   ]
+  ],
+  "assume": "先定义劳动力，再区分匹配问题与需求不足。自然失业率 u* 是充分就业时的参照，可以随人口结构、制度和匹配效率而变。",
+  "draw": "在横轴标失业率，纵轴标产出缺口。直线穿过 (u*,0)，斜率为 −β。总需求恢复使经济沿线向左上移动。若匹配效率改变，则应重新确定自然失业率与参照点。",
+  "quiz": [
+   "100 人就业、10 人失业，其中 2 名失业者随后退出求职。失业率和就业人数怎样变？",
+   "原失业率 10/110≈9.09%，新失业率 8/108≈7.41%，就业人数仍为 100。不能直接把这次比率下降解释成总需求扩张。"
+  ]
+ },
+ {
+  "id": "inflation",
+  "title": "通胀与菲利普斯曲线",
+  "question": "低失业为何有时伴随高通胀，有时却出现滞胀？",
+  "pages": "18–23",
+  "chapter": 4,
+  "links": [
+   "phillips",
+   "cpi"
+  ],
+  "steps": [
+   [
+    "先从价格水平得到增长率",
+    "πₜ=(Pₜ/Pₜ₋₁−1)×100%",
+    "价格指数从 100 到 103 再到 104.03，通胀率从 3% 降到 1%，物价仍在上涨。需求拉动、成本推动和预期惯性会留下不同的产出与失业轨迹。"
+   ],
+   [
+    "从工资增长换成物价增长",
+    "P=(1+加成率)×工资/劳动生产率 ⇒ π≈工资增长率−劳动生产率增长率",
+    "固定加成率时，紧俏的劳动力市场推高工资增速；生产率增长可吸收一部分工资压力。这一步把原始工资菲利普斯曲线与物价通胀联系起来。"
+   ],
+   [
+    "给短期供给加上时间维度",
+    "π−πᵉ=κx+ν，κ>0",
+    "可从对数短期供给 p−pᵉ=κx+ν 出发，两边减去上期对数价格。对数差近似通胀率，各项单位须一致。产出超过潜在水平会推高工资和定价压力，ν 表示成本冲击。"
+   ],
+   [
+    "用奥肯关系替换产出缺口",
+    "x=−β(u−u*)　⇒　π=πᵉ−κβ(u−u*)+ν",
+    "固定预期、成本，需求扩张使失业下降并提高通胀，表现为沿短期曲线向左上移动。若能源涨价，则每个 u 都对应更高通胀，整条曲线上移。"
+   ],
+   [
+    "让预期有时间调整",
+    "πᵉₜ=πₜ₋₁；若 ν=0 且 π=πᵉ，则 u=u*",
+    "适应性预期是本课的一种假设。持续把 u 压在 u* 以下会使实际通胀高于预期并推动预期上调。长期曲线在 u* 处垂直。"
+   ]
+  ],
+  "assume": "区分物价水平 P 和通胀率 π。短期用给定的预期通胀与供给条件解释产出缺口；长期要让预期赶上实际。作图时自然失业率保持给定。",
+  "draw": "先画一条穿过 (u*,πᵉ) 的向下短期线，再在 u* 处画长期垂线。问“失业率变了”时固定预期读点；问“预期或成本变了”时对同一个失业率比较两条短期线。",
+  "quiz": [
+   "为何石油涨价后，通胀和失业可以同时上升？",
+   "成本冲击上推 SRAS，同一 AD 上的均衡产出降低、价格升高。失业随产出缺口扩大而上升；在菲利普斯图上短期线因成本上升而上移，故两个观察点可同时向右、向上。"
+  ]
+ },
+ {
+  "id": "deflation",
+  "title": "通货紧缩",
+  "question": "即使名义利率很低，为什么需求仍可能继续走弱？",
+  "pages": "18、23–24",
+  "chapter": 4,
+  "links": [],
+  "steps": [
+   [
+    "辨认价格路径",
+    "Pₜ=Pₜ₋₁(1+πₜ)",
+    "通胀放缓时 π 仍为正，曲线仍往上；持续通缩时多个时期 π 为负。单项商品降价或价格一次跳低不能独自确立持续通缩。"
+   ],
+   [
+    "区别预期与事后购买力",
+    "1+rᵉ=(1+i)/(1+πᵉ)",
+    "若名义年利率 1%、预期通胀 −2%，预期实际利率约 3.06%。即使银行没有提高报价，企业推迟投资的诱因也会增加。"
+   ],
+   [
+    "追踪债务与需求",
+    "实际债务=D/P；P↓ ⇒ D/P↑",
+    "名义本金固定时，物价下跌加重债务人的实际负担。若债务人因偿债削减的支出超过债权人增加的支出，AD 会进一步左移，形成反馈。"
+   ]
+  ],
+  "assume": "通缩指一般价格水平持续、普遍下降。先读价格序列，再判断成因。下面讨论需求不足、名义债务固定且名义利率短期难以同步下调的情形。",
+  "draw": "横轴为期数，纵轴是价格指数。先对比同一起点下正通胀放缓和负通胀两条路径，再把负通胀代回实际利率式。供给改善也可能压低价格，判断需求型通缩还要看产出、就业与支出。",
+  "quiz": [
+   "价格指数从 100 到 98，再到 98。两个时期的通胀率相同吗？",
+   "第一期为 −2%，第二期为 0%。第二期的价格水平仍低于起点，但在这一期没有进一步下跌。"
+  ]
+ },
+ {
+  "id": "cycle",
+  "title": "经济周期与乘数—加速数",
+  "question": "为什么一次支出冲击结束后，经济还会继续波动？",
+  "pages": "24–26",
+  "chapter": 4,
+  "links": [
+   "accel"
+  ],
+  "steps": [
+   [
+    "消费受上一期收入影响",
+    "Cₜ=cYₜ₋₁",
+    "当期收入变动下一期才影响消费。静态乘数比较两个均衡，不能直接给出峰、谷出现在哪一期。"
+   ],
+   [
+    "投资看消费增量",
+    "Iₜ=I₀+v(Cₜ−Cₜ₋₁)",
+    "企业为新增需求安装设备。即使消费水平很高，一旦消费增加得慢了，引致投资就会减弱。设备利用率低时加速机制可能很弱。"
+   ],
+   [
+    "把两个滞后代回收入恒等式",
+    "Yₜ=Gₜ+I₀+c(1+v)Yₜ₋₁−cvYₜ₋₂",
+    "在偏差形式下只保留外生冲击及滞后项。先给前两期偏差，再逐期递推；负偏差表示低于基准产出。"
+   ],
+   [
+    "判断是否振荡以及振幅",
+    "λ²−c(1+v)λ+cv=0",
+    "当判别式为负，出现振荡，复根的模为 √(cv)。此时 cv 小于、等于、大于 1 分别对应衰减、等幅和放大。仅比较 cv 大小不能判断是否一定有周期。"
+   ]
+  ],
+  "assume": "用产出围绕趋势的波动理解繁荣、衰退、萧条、复苏。峰到谷是收缩，谷到峰是扩张。为看清内生反馈，图中的变量均取相对于原稳态的偏差。",
+  "draw": "从零偏差开始，第 0 期给一次性购买冲击，随后取消。连接逐期产出点，比较峰谷间距与振幅。一次冲击是外部触发因素，曲线后续形状来自消费与投资反馈。",
+  "quiz": [
+   "若 c=0.6、v=1，只有第 0 期支出比原来高 1，前四个偏差是多少？",
+   "从 Y₋₂=Y₋₁=0 起算，Y₀=1，Y₁=1.2，Y₂=1.2²−0.6=0.84，Y₃=1.2×0.84−0.6×1.2=0.288。第一期冲击消失时，收入仍能上升。"
+  ]
+ },
+ {
+  "id": "harrod",
+  "title": "哈罗德—多马模型",
+  "question": "储蓄和投资刚好支持的增长，为什么可能偏离充分就业？",
+  "pages": "27–29",
+  "chapter": 5,
+  "links": [],
+  "steps": [
+   [
+    "用固定比例确定所需投资",
+    "K=vY ⇒ ΔK=vΔY；I=ΔK",
+    "若 v=4，每增加一单位年产能需要 4 单位资本。该比例给定时，资本和劳动之间难以通过替代吸收失衡。"
+   ],
+   [
+    "把资金来源等同于用途",
+    "S=sY=I=vΔY ⇒ g=ΔY/Y=s/v",
+    "实际增量资本产出比给出实际增长率；把分子分母改为意愿储蓄率与企业合意资本系数，得到有保证增长率 gʷ。图中将 s、v 作为合意参数。"
+   ],
+   [
+    "区分三种增长率",
+    "gᵃ：实际增长；gʷ=s/v：有保证增长；gⁿ=n：自然增长",
+    "无技术进步时，自然增长率由劳动力增长约束。充分就业且满足投资意愿要求 gᵃ=gʷ=gⁿ。这个相等条件本身没有说明偏离后会自动回归。"
+   ],
+   [
+    "解释刀刃式不稳定",
+    "gᵃ>gʷ ⇒ 产能紧张 ⇒ 企业追加投资",
+    "在模型的加速调整机制下，追加投资又创造需求，偏离可能扩大。反向偏差使产能闲置、企业削减投资。单从 g=s/v 这个恒等关系推不出动态不稳定性。"
+   ]
+  ],
+  "assume": "固定资本产出比、无折旧和技术进步，封闭经济中储蓄转化为投资。区分资本与产出之比 v 和资本生产率 1/v。",
+  "draw": "把增长率 g 放在横轴，将所需投资率 vg 画为过原点的射线，意愿储蓄率 s 画成水平线。交点横坐标给出 gʷ；另画 gⁿ 的垂线检验两者能否重合。提高 v 会使射线变陡。",
+  "quiz": [
+   "合意储蓄率 20%、资本系数 4、劳动力年增 3%，有保证增长率与自然增长率能同时满足吗？",
+   "gʷ=0.20/4=5%，gⁿ=3%。若 v 不变，要让两者相等需要 s=v×3%=12%。即便参数吻合，实际增长也还需要落在这条路径上。"
+  ]
+ },
+ {
+  "id": "solowmodel",
+  "title": "新古典增长模型",
+  "question": "为什么提高储蓄率能使国家更富，却未必使它一直增长得更快？",
+  "pages": "29–32",
+  "chapter": 5,
+  "links": [
+   "solow",
+   "gold"
+  ],
+  "steps": [
+   [
+    "从总量变成人均量",
+    "Y=F(K,L)=Lf(K/L)，K̇=sY−δK",
+    "规模报酬不变允许按劳动量缩放。新增投资增加资本，折旧减少资本。劳动力增长率记为 n。"
+   ],
+   [
+    "对分母也求导",
+    "k̇=K̇/L−k(L̇/L)=sf(k)−(n+δ)k",
+    "扣掉折旧还要为新增劳动者配备资本。投资线高于持平投资线时 k 增加，反之减少；正稳态满足两线相交。"
+   ],
+   [
+    "从稳态比较储蓄率",
+    "f(k)=√k ⇒ k*=[s/(n+δ)]²",
+    "储蓄率提高使投资曲线上移，新的正稳态更靠右。过渡中增长加快，无技术进步时稳态人均增长率仍为零，总产出按 n 增长。初始较穷的经济体在参数相同时有条件收敛。"
+   ],
+   [
+    "区分黄金律与技术进步",
+    "c*=f(k*)−(n+δ)k*；黄金律 f′(k)=n+δ",
+    "黄金律选稳态消费最高的位置。若技术按 g 外生改善，改用每单位有效劳动 k=K/(AL)，持平投资为 (n+g+δ)k。平衡增长时每名劳动者的产出按 g 增长。"
+   ]
+  ],
+  "assume": "规模报酬不变、可以替代的资本与劳动，资本边际产出递减。先固定技术，用每名劳动者的资本 k=K/L 和产出 y=Y/L 作图；比较有技术进步的情形时再更换分母。",
+  "draw": "画弯曲的 sf(k) 和过原点的 (n+δ)k。旧交点处提高 s，新投资超过持平投资，往右画方向箭头直到新交点；提高 n 或 δ 则让直线变陡，正稳态向左。",
+  "quiz": [
+   "设 f(k)=√k，n+δ=0.2，s 从 0.4 升到 0.5。人均产出水平与最终增速各怎样变？",
+   "旧 k*=4，y*=2；新 k*=6.25，y*=2.5。过渡期人均资本积累，稳态人均产出水平提高 25%。在技术固定的前提下，最终人均增速仍为零。"
+  ]
+ },
+ {
+  "id": "ak",
+  "title": "内生增长与 AK",
+  "question": "改变哪一条生产假设，储蓄率就能影响长期增长率？",
+  "pages": "31–32",
+  "chapter": 5,
+  "links": [],
+  "steps": [
+   [
+    "改变边际报酬假设",
+    "Y=AK ⇒ MPₖ=A",
+    "广义资本积累后整体生产效率不因资本增加而递减。知识外溢与人力资本积累为这种假设提供经济解释；它不要求单家企业的机器无限保持相同回报。"
+   ],
+   [
+    "写下净积累",
+    "K̇=sY−δK=(sA−δ)K",
+    "只要 sA>δ，每增加一单位广义资本都会带来正的净投资，净投资和原资本成比例。"
+   ],
+   [
+    "除以资本识别增长率",
+    "gₖ=K̇/K=sA−δ；A 固定 ⇒ gᵧ=gₖ",
+    "提高 s 直接提高长期增速。若 sA=δ 则资本保持原值，若 sA<δ 则收缩。与索洛模型的分歧在于资本的边际产出是否递减。"
+   ]
+  ],
+  "assume": "用课程的 AK 特例说明内生增长。K 是包含知识或人力资本的广义资本，A 是给定的单位资本生产率。先固定人口，以下比较总产出增速，也等于人均产出增速。",
+  "draw": "以 K 为横轴，画投资 sAK 与折旧 δK，两条都是直线。提高储蓄率使投资线绕原点转陡。两线斜率之差是增长率，纵向距离是净投资量，注意单位不同。",
+  "quiz": [
+   "若 A=0.5、δ=6%，储蓄率从 16% 提至 24%，模型怎样预测？",
+   "原增长率 0.16×0.5−0.06=2%，新增长率 0.24×0.5−0.06=6%。这里 0.5 表示资本生产率水平，不能当成技术每年提高 50%。"
+  ]
+ },
+ {
+  "id": "account",
+  "title": "增长核算",
+  "question": "观察到的增长，有多少能由投入增长解释？",
+  "pages": "32–33",
+  "chapter": 5,
+  "links": [
+   "acct"
+  ],
+  "steps": [
+   [
+    "从生产函数取对数",
+    "ln Y=ln A+α ln K+(1−α)ln L",
+    "假定弹性稳定，对时间求导。在完全竞争、规模报酬不变等条件下，可用资本与劳动收入份额近似各自产出弹性。"
+   ],
+   [
+    "把增长写成加权和",
+    "gᵧ=gₐ+αgₖ+(1−α)gₗ",
+    "这是连续对数增长率的分解；用普通年度百分比代入为一阶近似。先将资本、劳动的增长率乘以各自权重，再解释百分点贡献。"
+   ],
+   [
+    "倒算索洛余值",
+    "gₐ=gᵧ−αgₖ−(1−α)gₗ",
+    "生产率是扣除可测投入后的剩余。它可能包含技术进步、配置变化、产能利用率和测量误差。负余值也有经济含义。"
+   ],
+   [
+    "分清贡献与贡献率",
+    "生产率贡献率=gₐ/gᵧ（gᵧ≠0）",
+    "若产出增长 5%，余值 1.4%，生产率贡献为 1.4 个百分点，贡献率为 28%。核算可描述来源，不能单独识别提高储蓄的因果效果。"
+   ]
+  ],
+  "assume": "这是对已发生产出增长的分解。取 Y=A Kᵅ L¹⁻ᵅ，A 为全要素生产率。本页用 α 表示资本弹性，与讲义按劳动、资本排序的字母记号对应时以要素名称为准。",
+  "draw": "横向比较资本、劳动、余值三项有符号的百分点贡献。改变资本增速并保持总产出增速不变，资本项增加多少，余值就下降多少。",
+  "quiz": [
+   "若资本权重 0.4，产出、资本、劳动分别增长 5%、6%、2%，三项贡献是多少？",
+   "资本 2.4 个百分点，劳动 1.2 个百分点，余值 1.4 个百分点。三项加总回到 5%；这三项都以总产出的增速为比较对象。"
+  ]
+ }
+];
+const fiscalDial=['g','政府购买变化 ΔG',-4,6,1,4];
+const macroDials={
+ income:[fiscalDial],markets:[fiscalDial],prices:[fiscalDial,['cost','成本冲击 z',-0.12,0.12,0.02,0]],
+ jobs:[['u','实际失业率 u（%）',3,9,0.5,7]],
+ inflation:[['u','实际失业率 u（%）',3,9,.5,4],['e','预期通胀 πᵉ（%）',0,5,.5,2],['nu','成本冲击 ν（百分点）',0,2,.25,0]],
+ deflation:[['pi','每期通胀率（%）',-4,4,.5,-2]],
+ cycle:[['feedback','消费与投资反馈 cv（c 固定为 0.6）',0,1.2,.05,.6]],
+ harrod:[['s','合意储蓄率（%）',8,32,1,20],['v','合意资本产出比 v',3,6,.25,4]],
+ solowmodel:[['s','储蓄率 s',.2,.6,.025,.5],['keep','人口增长率与折旧率之和',.16,.28,.01,.2]],
+ ak:[['s','储蓄率（%）',4,32,1,24]],
+ account:[['y','产出增长率（%）',0,8,.5,5],['k','资本增长率（%）',0,10,.5,6],['l','劳动增长率（%）',-2,4,.5,2]]
+};
+const macroInputs={};
+function macroEquilibria(g,z=0){
+ const A=20+g;
+ // AD: .6Y=A+4/P. SRAS: P=.2+.02Y+z. Choose the positive root.
+ const b=.2+z+.02*A/.6, P=(b+Math.sqrt(b*b+4*.02*4/.6))/2;
+ return {fixed:(A-4)/.4,markets:(A+4)/.6,prices:(A+4/P)/.6,P};
+}
+const macroPlots={
+ income([g]){
+  const q=macroEquilibria(g),a=panel('实际收入 Y','计划支出 E',[0,62],[0,62]);a.square=true;
+  fn(a,'E=Y',y=>y,'ink');lineChange(a,'计划支出',y=>16+.6*y,y=>16+g+.6*y,g!==0,'blue');comparePoints(a,40,40,q.fixed,q.fixed);
+  return [[a],'利率固定为 2%，均衡收入为 '+fmt(q.fixed)+'。在旧产出 40 处，计划支出比产出'+(g<0?'少 ':'多 ')+fmt(Math.abs(g))+'，企业随存货变化调整生产。'];
+ },
+ markets([g]){
+  const q=macroEquilibria(g),Y=q.markets,r=Y/10-2,A=20+g;
+  const a=panel('收入 Y','计划支出 E',[16,60],[16,60]);a.square=true;
+  fn(a,'45°线',x=>x);[2,3].forEach((i,j)=>{fn(a,'r='+i+'% 时的 E',x=>A+.6*x-2*i,j?'red':'blue');const y=(A-2*i)/.4;point(a,'r='+i+'%',y,y,j?'red':'blue')});
+  const b=panel('实际货币余额','利率 r（%）',[0,46],[0,6]);vert(b,'实际供给 20',20,'gold','');
+  [40,50].forEach((y,j)=>{fn(b,'Y='+y+' 时的需求',m=>(y-m)/10,j?'red':'blue');point(b,'Y='+y,20,(y-20)/10,j?'red':'blue')});
+  const c=panel('收入 Y','利率 r（%）',[15,62],[-.5,7]);lineChange(c,'IS',y=>(20-.4*y)/2,y=>(A-.4*y)/2,g!==0,'blue');fn(c,'LM',y=>(y-20)/10,'red');comparePoints(c,40,2,Y,r);
+  return [[a,b,c],'先从支出图读到 IS 上的 ('+fmt((A-4)/.4)+', 2%)、('+fmt((A-6)/.4)+', 3%)，再从货币图读到 LM 上的 (40, 2%)、(50, 3%)。两条曲线相交于 Y='+fmt(Y)+'、r='+fmt(r)+'%。'];
+ },
+ prices([g,z]){
+  const q=macroEquilibria(g,z),A=20+g,a=panel('收入 Y','利率 r（%）',[25,58],[-1,6]),b=panel('收入 Y','价格水平 P',[25,58],[.5,1.65]);
+  fn(a,'IS',y=>(A-.4*y)/2,'blue');
+  for(const [price,color,dash] of [[.8,'red','5 3'],[1.2,'plum','']]){
+   const y=(A+4/price)/.6;fn(a,'LM：P='+price,x=>(x-20/price)/10,color,dash);point(a,'P='+price,y,(y-20/price)/10,color);point(b,'P='+price,y,price,color);
+  }
+  const ad=(y,a)=>4/(.6*y-a);
+  if(g!==0)fn(b,'AD₀',y=>ad(y,20),'mute','5 3',(20+4/1.65)/.6,58);
+  fn(b,'AD',y=>ad(y,A),'blue','',(A+4/1.65)/.6,58);lineChange(b,'SRAS',y=>1+.02*(y-40),y=>1+.02*(y-40)+z,z!==0,'red');vert(b,'LRAS',40,'gold');comparePoints(b,40,1,q.prices,q.P);
+  return [[a,b],'两幅图中的 P=0.8 和 P=1.2 是推导 AD 的两个试算点。供给加入后，短期均衡为 Y='+fmt(q.prices)+'、P='+fmt(q.P)+'、r='+fmt((q.prices-20/q.P)/10)+'%。基准为 (40, 1)，潜在产出为 40。'];
+ },
+ jobs([u]){
+  const a=panel('失业率 u（%）','产出缺口（%）',[2,10],[-10,7]);fn(a,'奥肯关系 β=2',x=>-2*(x-5),'blue');fn(a,'潜在产出基准',()=>0,'mute','4 3');point(a,'当前',u,-2*(u-5));
+  return [[a],'设自然失业率 5%、经验系数 β=2，失业缺口 '+fmt(u-5)+' 个百分点，估计产出缺口 '+fmt(-2*(u-5))+'%。设潜在产出为 100，则实际产出约为 '+fmt(100-2*(u-5))+'。'];
+ },
+ inflation([u,e,nu]){
+  const a=panel('失业率 u（%）','通胀率 π（%）',[2,10],[-4,10]),pi=e-.8*(u-5)+nu;
+  lineChange(a,'短期 PC',x=>2-.8*(x-5),x=>e-.8*(x-5)+nu,e+nu!==2,'blue');vert(a,'长期 PC',5,'gold');comparePoints(a,5,2,u,pi);
+  return [[a],'给定 u*=5%、κβ=0.8，π='+fmt(e)+'−0.8×('+fmt(u)+'−5)+'+fmt(nu)+'='+fmt(pi)+'%。在自然失业率处，当前短期线的高度为 '+fmt(e+nu)+'%。'];
+ },
+ deflation([pi]){
+  const a=panel('期数','一般价格指数',[0,5],[78,124]),xs=[0,1,2,3,4,5];
+  const paths=[100,103];for(let i=2;i<=5;i++)paths.push(paths[i-1]*1.01);
+  curve(a,'参照：先涨 3%，以后每期涨 1%',xs.map(i=>[i,paths[i]]),'mute','5 3');
+  const level=i=>100*(1+pi/100)**i;
+  curve(a,'所选固定通胀率',xs.map(i=>[i,level(i)]),'blue');point(a,'第五期',5,level(5));
+  return [[a],'第五期价格指数为 '+fmt(level(5))+'。若下一期预期通胀也为 '+fmt(pi)+'%、名义利率为 1%，预期实际利率为 '+fmt(100*(1.01/(1+pi/100)-1))+'%。名义面额 100 的债务在第五期相当于基期购买力 '+fmt(10000/level(5))+'。'];
+ },
+ cycle([feedback]){
+  const c=.6,v=feedback/c,points=[[0,1]];let prev=0,now=1;
+  for(let i=1;i<=14;i++){const next=c*(1+v)*now-c*v*prev;points.push([i,next]);prev=now;now=next}
+  const bound=Math.max(2,...points.map(p=>Math.ceil(Math.abs(p[1]))));
+  const a=panel('冲击后期数','相对稳态的产出偏差',[0,14],[-bound,bound]);fn(a,'原稳态',()=>0,'mute','5 3');curve(a,'产出偏差',points,'blue');
+  const disc=(c*(1+v))**2-4*c*v;
+  return [[a],'只有第 0 期外生支出增加 1。第 1 至 3 期产出偏差分别为 '+points.slice(1,4).map(x=>fmt(x[1])).join('、')+'。加速数 v='+fmt(v)+'，cv='+fmt(c*v)+'，'+(disc<0?'特征根为复数，振幅'+(Math.abs(c*v-1)<1e-8?'保持不变':c*v<1?'逐渐衰减':'逐渐放大')+'。':'特征根为实数，本组参数没有交替的周期波动。')];
+ },
+ harrod([s,v]){
+  const g=s/v,a=panel('增长率 g（%）','投资或储蓄占收入（%）',[0,12],[0,46]);fn(a,'所需投资率 vg',x=>v*x,'blue');fn(a,'合意储蓄率 s',()=>s,'red');vert(a,'自然增长率 3%',3,'gold');point(a,'有保证',g,s);
+  return [[a],'按合意比例，增长率为 '+fmt(s)+'÷'+fmt(v)+'='+fmt(g)+'%。与自然增长率相差 '+fmt(g-3)+' 个百分点。支撑 3% 增长所需的投资率是 '+fmt(3*v)+'%。'];
+ },
+ solowmodel([s,d]){
+  const a=panel('每名劳动者的资本 k','人均投资',[0,16],[0,4.6]),k=(s/d)**2;
+  lineChange(a,'人均投资',x=>.4*Math.sqrt(x),x=>s*Math.sqrt(x),s!==.4,'blue');lineChange(a,'持平投资',x=>.2*x,x=>d*x,d!==.2,'red');comparePoints(a,4,.8,k,d*k);
+  return [[a],'在旧稳态 k=4，新净投资为 '+fmt(2*s-4*d)+'。新正稳态 k*='+fmt(k)+'、y*='+fmt(Math.sqrt(k))+'。稳态人均消费为 '+fmt((1-s)*Math.sqrt(k))+'。'];
+ },
+ ak([s]){
+  const a=panel('广义资本 K','投资、折旧',[0,100],[0,17]);fn(a,'原投资：s=16%',k=>.08*k,'mute','5 3');fn(a,'当前投资 sAK',k=>s/200*k,'blue');fn(a,'折旧 δK',k=>.06*k,'red');point(a,'投资',80,s*.4);point(a,'折旧',80,4.8,'red');
+  return [[a],'设 A=0.5、δ=6%。在 K=80 处，净投资量为 '+fmt(s*.4-4.8)+'；除以 80，净增长率为 '+fmt(s*.5-6)+'%。在任意正的 K 上这个比值相同。'];
+ },
+ account([y,k,l]){
+  const a=panel('资本增长率（%）','对产出增速的贡献（百分点）',[0,10],[-7,10]),labor=.6*l,cap=.4*k,res=y-labor-cap;
+  fn(a,'资本贡献',x=>.4*x,'blue');fn(a,'劳动贡献',()=>labor,'gold','5 3');fn(a,'生产率余值',x=>y-labor-.4*x,'red');point(a,'余值',k,res);
+  return [[a],fmt(y)+'% 的产出增长由资本 '+fmt(cap)+'、劳动 '+fmt(labor)+'、生产率 '+fmt(res)+' 个百分点构成。'+(y===0?'总增长为零，不能除以它计算贡献率。':'生产率贡献率为 '+fmt(100*res/y)+'%。')];
+ }
+};
+const macroSourceSets={
+ income:['macro-2-1','macro-2-2'],markets:['macro-5-1','macro-6-2','macro-5-2'],prices:['macro-11-3','macro-12-1','macro-12-2','macro-11-1'],
+ jobs:['macro-16-1','macro-17-1'],inflation:['macro-22-1','macro-22-7','macro-23-1'],deflation:['macro-23-3'],
+ cycle:['macro-24-1','macro-26-1','macro-26-2'],solowmodel:['macro-30-5','macro-30-6','macro-30-8']
+};
+function macroSourceGallery(id){
+ const fs=(macroSourceSets[id]||[]).map(key=>figById[key]);
+ return fs.length?'<details class="mg-source"><summary>'+ (id==='deflation'?'与滞胀对照：课堂图示':'对照课堂原图')+'（'+fs.length+' 幅）</summary>'+figureCard(fs)+'</details>':'';
+}
+function macroGrowthTable(){
+ return '<section class="mg-pick"><h2>同样提高储蓄率，为什么长期结论不同？</h2><table class="mg-compare"><thead><tr><th>模型</th><th>关键假设</th><th>永久提高 s</th></tr></thead><tbody>'+
+ [['harrod','固定资本产出比','提高有保证增长率；能否维持充分就业还要比较自然增长率。'],['solowmodel','资本边际产出递减','提高稳态人均产出，过渡期增速加快；平衡增长时人均增速由外生技术进步决定。'],['ak','广义资本回报恒定','投资率与折旧率之差按资本计量，长期增速 sA−δ 随之上升。']].map(([id,a,b])=>'<tr><th>'+modelLink(id)+'</th><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</tbody></table><p>'+modelLink('account','增长核算')+'另问一个问题：已有的增长，多少来自资本、劳动与生产率？</p></section>';
+}
+function macroChapterEntry(i){
+ const us=macroUnits.filter(d=>d.chapter===i+1);
+ return '<div class="mg-entry">'+macroBack+us.map(d=>modelLink(d.id)).join('')+'</div>';
+}
+
+function macroSynthesis(){
+ return '<section class="mg-pick"><h2>跨模型练习</h2><details><summary>需求衰退：实际产出从潜在值 100 降至 98，失业和通胀怎么变？</summary><p>假设奥肯系数为 2，自然失业率为 5%，则 −2%=−2(u−5%)，失业率升至 6%。若预期通胀 2%，菲利普斯曲线中每高出自然失业率 1 个百分点会降低通胀 0.8 个百分点，且无成本冲击，则通胀为 1.2%。顺着 AD 左移、产出缺口、失业缺口和短期菲利普斯曲线读图。此例物价仍在上涨。</p></details><details><summary>同一项储蓄行为：家庭减少消费，短期与长期结论会相反吗？</summary><p>假设家庭在每个收入水平都少消费一部分，短期计划支出线下移。在投资给定的两部门模型中，均衡收入下跌，实际总储蓄仍等于原计划投资。转到长期，若储蓄能转化为资本形成，索洛模型的投资曲线上移，稳态人均产出提高。两者分别解释闲置产能下的需求和资本积累后的生产能力。</p></details></section>';
+}
+const macroGroups=[
+ {title:'短期均衡：逐个放开假设',ids:['income','markets','prices']},
+ {title:'波动：从产出读到就业和物价',ids:['jobs','inflation','deflation','cycle']},
+ {title:'长期增长：水平、增速与来源',ids:['harrod','solowmodel','ak','account']}
+];
+const modelByKey=Object.fromEntries(macroUnits.map(d=>[d.id,d]));
+const macroURL=id=>id?'#macro/'+id:'#macro';
+const modelLink=(id,text)=>'<a href="'+macroURL(id)+'">'+esc(text||modelByKey[id].title)+'</a>';
+const macroBack='<a class="mg-back" href="#macro">宏观模型总览</a>';
+function macroGroupNav(activeId){
+ return '<nav class="mg-nav" aria-label="按模型复习">'+macroGroups.map(group=>'<div><b>'+group.title+'</b><div>'+group.ids.map(id=>'<a href="'+macroURL(id)+'"'+(id===activeId?' aria-current="page"':'')+'>'+esc(modelByKey[id].title)+'</a>').join('')+'</div></div>').join('')+'</nav>';
+}
+function fiscalCompare(g){
+ const q=macroEquilibria(g),ym=q.markets,yp=q.prices;
+ return '<table class="mg-compare"><caption>同一财政冲击下的三个短期均衡（教学设例）</caption><thead><tr><th>模型</th><th>可调整的变量</th><th>均衡产出 Y</th></tr></thead><tbody>'+[
+ ['income','只有产量调整，r=2%，P=1',q.fixed],
+ ['markets','利率也调整至 '+fmt(ym/10-2)+'%，P=1',ym],
+ ['prices','P 调整至 '+q.P.toFixed(3)+'，利率为 '+fmt((yp-20/q.P)/10)+'%',yp]
+ ].map(([id,v,y])=>'<tr><th scope="row">'+modelLink(id)+'</th><td>'+v+'</td><td><b>'+fmt(y)+'</b></td></tr>').join('')+'</tbody></table>';
+}
+function macroControl(id,d){
+ const [key,label,min,max,step,def]=d,name=id==='compare'||key==='g'?'fiscal-g':id+'-'+key;
+ const value=macroInputs[name]??def;
+ return '<label><span>'+esc(label)+' <output>'+value+'</output></span><input type="range" data-mg-name="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
+}
+function macroLab(id){
+ const controls=id==='compare'?[fiscalDial]:macroDials[id];
+ return '<section class="mg-lab" data-mg-lab="'+id+'"><h3>'+(id==='compare'?'同样增加政府购买，三个模型各预测什么？':'调参数，检验图中的方向')+'</h3>'+(['compare','income','markets','prices'].includes(id)?'<p>共用设例：E=20+ΔG+0.6Y−2r，M/P=20/P=Y−10r，短期供给 P=1+0.02(Y−40)+z。r 按百分点计。起点 Y=40、r=2%、P=1；对照表固定成本冲击 z=0。</p>':'')+'<div class="mg-controls">'+controls.map(c=>macroControl(id,c)).join('')+'<button type="button" data-mg-reset>恢复例题参数</button></div><div class="mg-plots"></div><p class="mg-result" aria-live="polite"></p></section>';
+}
+function drawMacroLab(box){
+ const id=box.dataset.mgLab,values=Array.from(box.querySelectorAll('input')).map(el=>{el.previousElementSibling.querySelector('output').textContent=el.value;return Number(el.value)});
+ const plots=box.querySelector('.mg-plots'),result=box.querySelector('.mg-result');
+ if(id==='compare'){
+  plots.innerHTML=fiscalCompare(values[0]);
+  result.textContent=values[0]===0?'三者在共同起点重合。调整政府购买，观察三个解怎样分开。':'相对基准 40，依次计入利率与价格反馈后，产出的变动幅度逐步缩小。点击模型名称查看推导。';return;
+ }
+ const [graphs,report]=macroPlots[id](values);
+ const captions=id==='markets'?['从支出均衡取 IS 上的两点','从货币均衡取 LM 上的两点','合在 Y–r 平面求交点']:id==='prices'?['改变 P，重求产品和货币市场均衡','将两个 (Y,P) 点连成 AD，再加入供给']:[];
+ plots.innerHTML=graphs.map((g,i)=>'<div>'+(captions[i]?'<h4>'+captions[i]+'</h4>':'')+renderPanel(g,'mg-chart-'+id+'-'+i)+'</div>').join('');result.textContent=report;
+}
+document.addEventListener('input',e=>{
+ const el=e.target;if(!el.hasAttribute('data-mg-name'))return;
+ macroInputs[el.dataset.mgName]=Number(el.value);drawMacroLab(el.closest('[data-mg-lab]'));
+});
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-mg-reset]');if(!btn)return;
+ const box=btn.closest('[data-mg-lab]'),id=box.dataset.mgLab;
+ box.querySelectorAll('input').forEach((el,i)=>{const value=(id==='compare'?[fiscalDial]:macroDials[id])[i][5];el.value=value;macroInputs[el.dataset.mgName]=value});
+ drawMacroLab(box);
+});
+function macroCatalogLink(){
+ return '<div class="mg-entry">'+macroBack+'<span>按经济问题选模型，联读推导与图形。</span></div>';
+}
+function macroRelated(d){
+ const ch=chapters.macro[d.chapter-1],base=readURL('macro',d.chapter-1);
+ return '<section class="mg-related"><h3>回到讲义</h3><p>宏经笔记 P'+esc(d.pages)+' · <a href="'+base+'">'+esc(ch.title)+'</a></p>'+d.links.map(id=>{const v=mathById[id];return '<a href="'+readURL('macro',v.chapter-1)+'/math-'+v.id+'">'+esc(v.title)+' ↗</a>'}).join('')+'</section>';
+}
+function macroDashboard(){
+ const more='<div class="mg-related"><h3>把模型用于开放经济与政策题</h3><p>引入资本流动与汇率制度后，先定汇率安排，再判断财政、货币政策的作用渠道。</p>'+
+ [['浮动汇率下的政策','6/math-openfloat'],['固定汇率下的政策','6/math-openfix'],['财政扩张与挤出','7/math-crowding'],['财政货币政策配合','7/t7']].map(([s,t])=>'<a href="#read/macro/'+t+'">'+s+' ↗</a>').join('')+'</div>';
+ return '<header class="mg-head"><p class="meta">宏观经济学 · 模型复习</p><h1>产出由什么决定？</h1><p>短期先问需求能支撑多少产出，再问利率与价格如何反馈。沿着产出缺口可以解释失业和通胀；要解释潜在产出本身为何增长，就要换到资本积累与生产率。</p></header>'+macroGroupNav('')+macroLab('compare')+
+ '<section class="mg-pick"><h2>看到题目，怎样选模型？</h2>'+
+ [['订单减少、存货意外增加','income','先辨计划支出与实际生产。'],['央行稳住货币量，政府扩大支出','markets','同时检查产品出清和货币出清。'],['油价上涨，产出下降、物价上升','prices','从供给冲击开始，再接菲利普斯曲线。'],['一次冲击过后仍有峰谷','cycle','区分静态乘数与跨期加速机制。'],['储蓄率永久提高，增速会不会永久提高？','ak','比较固定比例、边际报酬递减、广义资本回报恒定三种假设。'],['已知 GDP、资本与劳动的历史增速','account','先算投入贡献，再倒算生产率余值。']].map(([q,id,h])=>'<details><summary>'+q+'</summary><p>'+modelLink(id)+' · '+h+'</p></details>').join('')+'</section>'+macroGrowthTable()+more+macroSynthesis()+'<p class="mg-bottom"><a href="#toc/macro">按原章节查阅 P1–47 →</a>　<a href="#atlas/macro">课堂图表与既有推导 →</a></p>';
+}
+function macroDetail(d){
+ const ix=macroUnits.indexOf(d),next=macroUnits[ix+1];
+ const growth=ix>=7?'<div class="mg-cross"><b>对照阅读</b>　'+macroGroups[2].ids.filter(s=>s!==d.id).map(id=>modelLink(id)).join(' · ')+'</div>':'';
+ return '<header class="mg-head"><p class="meta">'+esc(d.title)+' · 宏经笔记 P'+esc(d.pages)+'</p><h1>'+esc(d.question)+'</h1><p>'+esc(d.assume)+'</p></header><div class="mg-reader"><aside>'+macroGroupNav(d.id)+'</aside><article>'+
+ '<h2>从假设推到结论</h2><ol class="mg-steps">'+d.steps.map(([t,eq,n])=>'<li><h3>'+esc(t)+'</h3><div class="mg-eq">'+esc(eq)+'</div><p>'+esc(n)+'</p></li>').join('')+'</ol>'+
+ '<section class="mg-draw"><h2>合上讲义，自己画一遍</h2><p>'+esc(d.draw)+'</p></section>'+macroSourceGallery(d.id)+macroLab(d.id)+
+ '<section class="mg-pick"><h2>用一道题检查理解</h2><details><summary>'+esc(d.quiz[0])+'</summary><p>'+esc(d.quiz[1])+'</p></details></section>'+growth+macroRelated(d)+
+ '<p class="mg-bottom">'+macroBack+(next?'　'+modelLink(next.id,'下一题 · '+next.title+' →'):'')+'</p></article></div>';
+}
+function macroGuide(id){
+ const d=modelByKey[id];document.title=(d?d.title:'宏观模型总览')+' · 经济学复习本';
+ main.innerHTML='<div class="mg"><div class="breadbar breadcrumb"><a href="#home">首页</a>　/　'+(d?macroBack:'宏观经济学')+'</div>'+(d?macroDetail(d):macroDashboard())+'</div>'+foot;
+ main.querySelectorAll('.source-gallery').forEach(el=>showFigure(el,0));drawMacroLab(main.querySelector('[data-mg-lab]'));window.scrollTo(0,0);
+}
+function indexMacroGuide(){
+ addItem('macro','note','宏观经济学 · 模型总览','收入—支出 IS–LM AD–AS 失业 通胀 周期 增长模型','宏观经济学 · 模型复习',{url:macroURL()});
+ for(const d of macroUnits)addItem('macro','note',d.title+' · '+d.question,[d.assume,...d.steps.flat(),d.draw,...d.quiz].join(' '),'宏观经济学 · 模型复习 · P'+d.pages,{url:macroURL(d.id)});
+}
+
 function indexMath(){
+ indexMacroGuide();
  for(const v of allMath){addItem(v.course,'note',v.title,[v.assume,...v.searchSteps,v.take].join(' '),courses[v.course].name+' · '+(v.controls?'交互图解':'数理推导')+' · P'+v.page,{url:readURL(v.course,v.chapter-1)+'/math-'+v.id});}
  for(const f of lessons.figures){addItem(f.course,'note',f.title,'讲义图表 '+f.title,courses[f.course].name+' · 讲义原图 P'+f.p,{url:readURL(f.course,f.chapter-1)+'/fig-'+f.id});}
  for(const k of keys){lessons.focus[k].forEach((f,i)=>addItem(k,'note',f[0],f.join(' '),courses[k].name+' · 本章重点',{url:readURL(k,i)+'/focus'}));}
@@ -709,10 +1353,10 @@ function catalog(k){
   const page=k==='bridge'?'三科对读':'<span><span class="filename">'+esc(getSource(k))+' · </span>P'+ch.start+(ch.end===ch.start?'':'–'+ch.end)+'</span>';
   return '<a class="toc-item" href="'+readURL(k,i)+'"><span class="seq">'+(k==='bridge'?'专题':'单元')+' '+String(i+1).padStart(2,'0')+'</span><strong>'+esc(ch.title)+(completed.has(doneId(k,i))?' ✓':'')+'</strong><span class="pagecol">'+page+'<span aria-hidden="true">↗</span></span></a>';
  }).join('');
- return (k==='finance'?financeNav():'')+'<div class="section-head"><h2>课程目录</h2><label>选择栏目　<select id="catalog-course" aria-label="选择目录栏目">'+options(k)+'</select></label></div><div class="toc-head"><span>章节标题</span><span>'+(k==='bridge'?'对读范围':'来源页码')+'</span></div>'+rows;
+ return (k==='macro'?macroCatalogLink():k==='finance'?financeNav():'')+'<div class="section-head"><h2>课程目录</h2><label>选择栏目　<select id="catalog-course" aria-label="选择目录栏目">'+options(k)+'</select></label></div><div class="toc-head"><span>章节标题</span><span>'+(k==='bridge'?'对读范围':'来源页码')+'</span></div>'+rows;
 }
 function home(k){
- const cards=keys.map(c=>'<a href="'+readURL(c,0)+'" class="course-card" data-course="'+c+'"><span class="course-title">'+courses[c].name+'</span><p>'+courses[c].desc+'</p><span class="more">'+(c==='bridge'?'进入专题':'进入课程')+' →</span></a>').join('');
+ const cards=keys.map(c=>'<a href="'+(c==='macro'?macroURL():readURL(c,0))+'" class="course-card" data-course="'+c+'"><span class="course-title">'+courses[c].name+'</span><p>'+courses[c].desc+'</p><span class="more">'+(c==='bridge'?'进入专题':'进入课程')+' →</span></a>').join('');
  main.innerHTML='<section class="hero"><div><h1>经济学课程复习本</h1><p>三门课，208 页课堂资料。按章节复习，也可以从一个问题读通三科。</p></div>'+heroGraph()+'</section><nav class="course-grid" aria-label="四个复习栏目">'+cards+'</nav><div class="atlas-home"><a href="#atlas/micro">图解与推导 →</a><span>调参数、比均衡，按讲义页码查图和公式。</span></div><section class="catalog" id="catalog">' +catalog(k)+'</section>'+foot;
 }
 const supplements={
@@ -734,7 +1378,7 @@ function ref(k,p){
 }
 function chapter(k,i){
  active={k,i};const ch=chapters[k][i],bridge=k==='bridge',url=readURL(k,i);
- const nav=keys.map(c=>'<a data-course="'+c+'" href="'+(c===k?url:readURL(c,0))+'" aria-current="'+(c===k)+'">'+courses[c].name+'</a>').join('');
+ const nav=keys.map(c=>'<a data-course="'+c+'" href="'+(c==='macro'?macroURL():c===k?url:readURL(c,0))+'" aria-current="'+(c===k)+'">'+courses[c].name+'</a>').join('');
  const rail=chapters[k].map((c,j)=>'<a href="'+readURL(k,j)+'" '+(j===i?'aria-current="page"':'')+'>'+String(j+1).padStart(2,'0')+'　'+esc(c.title)+'</a>').join('');
  const sel=chapters[k].map((c,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(j+1)+'　'+esc(c.title)+'</option>').join('');
  const topics=ch.topics.map((t,j)=>{
@@ -748,7 +1392,7 @@ function chapter(k,i){
  const done=completed.has(doneId(k,i));
  const cross=bridge?'<div class="refs">'+ch.refs.map(r=>ref(r.course,r.p)).join('')+'</div>':'';
  const summary=ch.summary?'<aside id="summary" class="summary-box"><strong>学习总结</strong>'+esc(ch.summary)+'</aside>':'';
- main.innerHTML='<div class="breadbar breadcrumb"><a href="#home">首页</a>　/　<a href="#atlas/'+(k==='bridge'?'micro':k)+'">图解与推导</a>　/　<a href="#toc/'+k+'">'+courses[k].name+'目录</a></div><nav class="course-switch" aria-label="切换栏目">'+nav+'</nav><div class="reader" data-course="'+k+'"><aside class="rail"><h2>'+courses[k].name+'</h2><nav aria-label="本栏章节">'+rail+'</nav></aside><article class="read-main"><label class="mobile-chapters">本栏章节<select id="jump-chapter">'+sel+'</select></label><header class="chapter-head"><p class="meta">'+meta+'</p><h1>'+esc(ch.title)+'</h1><p class="lead">'+esc(ch.lead)+'</p>'+cross+'<div class="actions"><a href="'+url+'/check">本章自测</a><button id="mark-chapter" aria-pressed="'+done+'">'+(done?'✓ 已复习':'标记已复习')+'</button></div></header>'+(k==='finance'&&i===0?financeNav():'')+'<div id="chapter-focus">'+studyFocus(k,i)+'</div><div class="topics">'+topics+'</div>'+supplement(k,ch)+summary+lab(k,ch)+'<section class="self-check" id="check"><h2>本章自测</h2><p class="minor">先独立作答，再展开题目核对思路。</p>'+questions+'</section><nav class="pager" aria-label="相邻章节">'+prev+next+'</nav></article></div>'+foot;
+ main.innerHTML='<div class="breadbar breadcrumb"><a href="#home">首页</a>　/　<a href="#atlas/'+(k==='bridge'?'micro':k)+'">图解与推导</a>　/　<a href="#toc/'+k+'">'+courses[k].name+'目录</a></div><nav class="course-switch" aria-label="切换栏目">'+nav+'</nav><div class="reader" data-course="'+k+'"><aside class="rail"><h2>'+courses[k].name+'</h2><nav aria-label="本栏章节">'+rail+'</nav></aside><article class="read-main"><label class="mobile-chapters">本栏章节<select id="jump-chapter">'+sel+'</select></label><header class="chapter-head"><p class="meta">'+meta+'</p><h1>'+esc(ch.title)+'</h1><p class="lead">'+esc(ch.lead)+'</p>'+cross+'<div class="actions"><a href="'+url+'/check">本章自测</a><button id="mark-chapter" aria-pressed="'+done+'">'+(done?'✓ 已复习':'标记已复习')+'</button></div></header>'+(k==='macro'?macroChapterEntry(i):k==='finance'&&i===0?financeNav():'')+'<div id="chapter-focus">'+studyFocus(k,i)+'</div><div class="topics">'+topics+'</div>'+supplement(k,ch)+summary+lab(k,ch)+'<section class="self-check" id="check"><h2>本章自测</h2><p class="minor">先独立作答，再展开题目核对思路。</p>'+questions+'</section><nav class="pager" aria-label="相邻章节">'+prev+next+'</nav></article></div>'+foot;
  updateLab();
  renderUnitMath();
 }
@@ -777,6 +1421,7 @@ function updateLab(){
 }
 function route(){
  const parts=location.hash.slice(1).split('/');
+ if(parts[0]==='macro'){macroGuide(parts[1]);return;}
  if(parts[0]==='atlas'){atlas(['micro','macro','finance'].includes(parts[1])?parts[1]:'micro');return;}
  if(parts[0]==='read'&&isCourse(parts[1])&&safeNumber(parts[2],1,chapters[parts[1]].length)){
   const k=parts[1],i=Number(parts[2])-1;
