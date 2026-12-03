@@ -77,6 +77,33 @@
 .mg-bottom,.mg-entry{border-top:1px solid #cbd4c7;padding:14px 0}.mg-entry{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.mg-entry .mg-back{font-weight:bold}
 @media(max-width:760px){.mg-reader{display:flex;flex-direction:column}.mg-reader>aside{order:2}.mg-reader>article{min-width:0}.mg-nav{grid-template-columns:1fr;gap:7px}.mg-nav>div{padding:8px 12px}.mg-nav>div>div{display:flex;flex-wrap:wrap;gap:3px 14px}.mg-nav a{border:0;font-size:14px}.mg-compare th,.mg-compare td{padding:5px 3px;font-size:14px}.mg-controls label{min-width:min(150px,100%)}.mg-result{font-size:14px}}
 
+.mi{--mgDeep:#344e64;--mgTint:#edf2f5;--mgGold:#85512e;--mgLine:#c9d4d6}
+.mi-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.mi-nav section{background:#f0f4f4;border-top:3px solid #667d86;padding:12px 14px}
+.mi-nav h3{margin:0 0 6px;font-size:17px;line-height:1.5;color:#2e4956}
+.mi-nav a{display:block;padding:5px 0;border-top:1px solid #d4dfe0;text-underline-offset:3px}
+.mi-nav a[aria-current=page]{font-weight:750;color:#823d28;text-decoration:underline}
+.mi .mg-reader>aside .mi-nav{grid-template-columns:1fr;gap:8px;margin:0}
+.mi .mg-reader>aside .mi-nav a{font-size:14px;padding:3px 0}
+.mi-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 28px}
+.mi-pair a{display:grid;gap:4px;background:#f6eadb;border-left:4px solid #a7683b;padding:14px 18px}
+.mi-pair a:hover,.mi-pair a:focus-visible{background:#eedcc6}.mi-pair b{font-family:var(--serif);font-size:clamp(18px,2vw,24px);color:#69391f}.mi-pair span{font-size:14px}
+.mi-table{max-width:100%;overflow-x:auto;margin:14px 0}.mi-table:focus-visible{outline:2px solid #42616d;outline-offset:1px}
+.mi-table thead th{background:#e4ecec;color:#2c4554}.mi-table th[scope=row]{white-space:normal}.mi-table th,.mi-table td{vertical-align:top}
+.mi .mg-lab{background:#f4f6f3}.mi .mg-result{color:#29485c}.mi .mg-eq{border-color:#668090;color:#233f50}
+.mi-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:15px}.mi-charts>div{min-width:0}.mi-charts h4{font-size:15px;margin:6px 0}
+.mi-charts .graph-pane{max-width:680px;margin:0 auto}.mi-charts svg{display:block;width:100%;max-height:340px}
+.mi-use{border-left:3px solid #708e9c;padding:8px 14px;margin:18px 0;background:#eaf0f2}.mi-use h2{font-size:20px;margin:0 0 5px}
+.mi-coverage{border-top:1px solid var(--mgLine);padding:9px 0}.mi-coverage summary{font-weight:650;cursor:pointer}
+.mi-topics{margin:8px 0 10px;padding:0 0 0 12px}.mi-topics>details{padding:8px 4px;border-bottom:1px solid #dce1df}.mi-topics p{white-space:pre-line}.mi-topics small{font-variant-numeric:tabular-nums;color:#516272}
+.mi .mg-bottom a{display:inline-block;margin:3px 0}.mi .source-gallery select{max-width:100%}
+@media(max-width:920px){.mi> .mi-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.mi-pair{grid-template-columns:1fr}.mi-nav section{padding:8px 10px}.mi .mg-reader>aside .mi-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.mi-charts{grid-template-columns:1fr}.mi-table:has(th:nth-child(6)) table{min-width:470px}}
+@media(max-width:430px){.mi> .mi-nav,.mi .mg-reader>aside .mi-nav{grid-template-columns:1fr}.mi-nav section div{display:flex;flex-wrap:wrap;gap:3px 12px}.mi-nav a{border-top:0;font-size:14px}}
+
+
+.mi-symbols{color:#46585e;font-size:15px;line-height:1.6;margin:5px 0 16px}
+
 </style>
 </head>
 <body>
@@ -352,7 +379,7 @@
 const byId=id=>document.getElementById(id);
 const chapters=JSON.parse(byId('book-data').textContent);
 const courses={
- micro:{name:'微观经济学',file:'微经-笔记.pdf',desc:'从家庭与厂商的选择，理解价格、市场结构与资源配置。'},
+ micro:{name:'微观经济学',file:'微经-笔记.pdf',desc:'从供求均衡与弹性出发，对照家庭与企业的选择，再比较市场结构与福利。'},
  macro:{name:'宏观经济学',file:'宏经-笔记.pdf',desc:'用收入—支出、IS–LM 与 AD–AS 推导短期均衡，再解释波动与长期增长。'},
  finance:{name:'金融学',file:'金融学讲义.pdf',desc:'从货币与信用出发，读懂利率、金融机构与金融市场。'},
  bridge:{name:'关联与总结',desc:'用同一个经济问题，对照三门课的解释与适用条件。'}
@@ -710,7 +737,7 @@ function atlas(k){
   const old=fig.length?'<details class="index-figs"><summary>查看 '+fig.length+(k==='finance'?' 幅讲义摘图':' 幅讲义图表')+'</summary><div>'+fig.map(f=>'<a href="'+readURL(k,i)+'/fig-'+f.id+'">'+esc(f.title)+' <small>P'+f.p+'</small></a>').join('')+'</div></details>':'';
   return '<section class="index-unit"><h2><a href="'+readURL(k,i)+'">'+esc(ch.title)+'</a></h2><div class="index-rows">'+rows+'</div>'+old+'</section>';
  }).join('');
- main.innerHTML='<div class="breadbar breadcrumb"><a href="#home">首页</a>　/　图解与推导</div><header class="index-head"><h1>图解与推导</h1><p>从曲线变动、分步计算或课堂原图进入对应知识点。可调模型使用说明中列出的示例参数。</p></header><nav class="course-switch" aria-label="图解课程">'+['micro','macro','finance'].map(c=>'<a data-course="'+c+'" href="#atlas/'+c+'" aria-current="'+(c===k)+'">'+courses[c].name+'</a>').join('')+'</nav>'+(k==='macro'?macroCatalogLink():k==='finance'?financeNav():'')+'<p class="minor">'+courses[k].name+' · '+ms.filter(v=>v.controls).length+' 个交互图解 · '+ms.filter(v=>!v.controls).length+' 个独立推导 · '+fs.length+(k==='finance'?' 幅讲义原表与例题摘图':' 幅讲义图表')+'</p><div class="index-list">'+cards+'</div>'+foot;
+ main.innerHTML='<div class="breadbar breadcrumb"><a href="#home">首页</a>　/　图解与推导</div><header class="index-head"><h1>图解与推导</h1><p>从曲线变动、分步计算或课堂原图进入对应知识点。可调模型使用说明中列出的示例参数。</p></header><nav class="course-switch" aria-label="图解课程">'+['micro','macro','finance'].map(c=>'<a data-course="'+c+'" href="#atlas/'+c+'" aria-current="'+(c===k)+'">'+courses[c].name+'</a>').join('')+'</nav>'+(k==='micro'?microAtlasLinks():k==='macro'?macroCatalogLink():k==='finance'?financeNav():'')+'<p class="minor">'+courses[k].name+(k==='micro'?' · 主线新增 6 个交互图解。原章节另有 ':' · ')+ms.filter(v=>v.controls).length+' 个交互图解 · '+ms.filter(v=>!v.controls).length+' 个独立推导 · '+fs.length+(k==='finance'?' 幅讲义原表与例题摘图':' 幅讲义图表')+'</p><div class="index-list">'+cards+'</div>'+foot;
  document.title=courses[k].name+'图解与推导 · 经济学复习本';window.scrollTo(0,0);
 }
 const macroUnits=[
@@ -1326,7 +1353,423 @@ function indexMacroGuide(){
  for(const d of macroUnits)addItem('macro','note',d.title+' · '+d.question,[d.assume,...d.steps.flat(),d.draw,...d.quiz].join(' '),'宏观经济学 · 模型复习 · P'+d.pages,{url:macroURL(d.id)});
 }
 
+const microUnits=[
+{
+  id: "flow",
+  title: "消费与生产",
+  question: "为什么同一个家庭既是买方，又是卖方？",
+  refs: [[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]],
+  links: ["ppf"],
+  assume: "从家庭、企业和两个市场出发。家庭以要素换取收入，用收入购买商品；企业购买要素组织生产，靠销售收回成本。给定偏好、技术和资源禀赋，问价格如何协调双方的选择。",
+  steps: [
+    ["先分清两个市场","商品市场：企业 → 商品 → 家庭；要素市场：家庭 → 劳动等要素 → 企业","货币支付沿相反方向流动。面包价格属于商品市场，面包师的工资属于要素市场。企业扩大产量会提高对面包师的派生需求。"],
+    ["从稀缺得到机会成本","生产边界 y=f(x)，增加一单位 x 的边际机会成本为 −f′(x)","资源充分且有效使用时点在边界上；闲置时可在内部。边界外的组合按现有资源与技术不可行。沿示例边界向右，切线越来越陡，生产更多 x 的边际机会成本上升。"],
+    ["从单方最优走向协调","家庭比较边际收益与价格；价格接受企业在内点比较 P 与 MC","只知道家庭喜欢面包，无法得出面包的均衡价格。把每个价格下愿买与愿卖的数量分别汇总，才能说明相互兼容的交易量。"]
+  ],
+  draw: "以面包为横轴、另一商品为纵轴。沿边界增加面包会少产另一商品；只有面包技术改善时，面包截距向外移，另一商品截距可保持原位。",
+  use: ["工时如何分配？","同一小时可以烤面包或做糕点，已付而无法收回的培训费不会随本次选择改变。决策时应计入被放弃的最佳用途的收益。"],
+  quiz: ["若当前点在生产边界内部，多生产面包一定要减少糕点吗？","不一定。若能重新利用闲置资源，两种产出可以同时增加。边界上的斜率才描述有效生产时的边际取舍。"]
+},
+{
+  id: "market",
+  title: "供求与均衡",
+  question: "一项成本冲击怎样传给买方，又有多少留给卖方？",
+  refs: [[2,1],[2,2],[2,3],[2,4],[2,9]],
+  links: ["marketshift","cobweb"],
+  assume: "先只看一种产品，其他商品价格、收入和技术在给定曲线上固定。个人需求和企业供给按同一价格横向加总。均衡要求买方愿买的数量等于卖方愿卖的数量。",
+  steps: [
+    ["写出买卖双方的边际条件","反需求 Pᵦ=20−Q；短期反供给 Pₛ=2+0.5Q","反需求表示最后一单位的支付意愿，竞争反供给在成本解释下表示边际成本。无税时买卖价相同，解得 Q=12、P=8。"],
+    ["引入每单位 t 的税楔","Pᵦ−Pₛ=t ⇒ Q=(18−t)/1.5","在买方价格坐标中，含税供给向上移 t。若 t=3，新均衡 Q=10，买方付 10、卖方净得 7。买方每单位多付 2，卖方少收 1，税收为 30。"],
+    ["判断非均衡与政策约束","短缺=Qᴰ−Qˢ；过剩=Qˢ−Qᴰ","有约束力的最高限价低于均衡价，出现短缺，成交量还取决于配给。最低限价高于均衡价会有过剩，要交代政府是否收购。"],
+    ["区分交点与调整过程","若 Qˢₜ=a+bPₜ₋₁、Qᴰₜ=d−hPₜ，则 ΔPₜ=−(b/h)ΔPₜ₋₁","此处 ΔP 指相对均衡价格的偏差。供给滞后时价格可在均衡两侧往返；b/h 小于、等于、大于 1 对应收敛、等幅、发散。"]
+  ],
+  draw: "消费偏好上升使需求右移，沿原供给线到达新点；原材料变贵使供给左上移，沿原需求线到达新点。若两条线同时移动，先分别判断价与量，方向不确定时比较幅度。",
+  use: ["农户为何追着去年的价格种菜？","播种到收获有时滞。高价诱导扩大种植，新一季供给增加压低价格。一次横截面的供需交点说明不了波动是否会衰减。"],
+  quiz: ["若在基准均衡附近同时发生需求增加和成本上升，能确定什么？","两者都推高均衡价格，数量方向取决于哪条曲线移动得更多。只观察到价格上涨，不能识别冲击来自哪一边。"]
+},
+{
+  id: "elasticity",
+  title: "弹性与收入",
+  question: "沿同一条直线降价，为何一次增加销售额，另一次却减少？",
+  refs: [[2,5],[2,6],[2,7],[2,8],[2,10]],
+  links: ["elastic","tax"],
+  assume: "弹性衡量相对变化，先交代自变量、因变量与符号。需求价格弹性常以绝对值 e 报告，计算交叉弹性和收入弹性时保留正负号。",
+  steps: [
+    ["从斜率到点弹性","εₚ=(dQ/dP)·P/Q；若 Q=20−P，则 e=P/(20−P)","单位价格变化引起的数量变化恒为 −1，但同样一元占不同价格的比例不同。曲线中点 P=10 时 e=1；上半段富有弹性，下半段缺乏弹性。"],
+    ["两点之间用共同分母","弧弹性=[(Q₂−Q₁)/Q̄] ÷ [(P₂−P₁)/P̄]","用两端算术均值作基数，调换起终点也得到同一结果。从 (P,Q)=(12,8) 降到 (10,10)，弧弹性为 −11/9。"],
+    ["把弹性接到总收益","TR=PQ；dTR/dP=Q(1−e)；MR=P(1−1/e)","e>1 时小幅降价扩大销售额；e<1 时相反。MR 是再卖一单位带来的收益增量，这条式子稍后也解释垄断定价。"],
+    ["换一个冲击，换一种弹性","ηᵢ=(∂Q/∂I)I/Q；εₓᵧ=(∂Qₓ/∂Pᵧ)Pᵧ/Qₓ","收入弹性为负表示低档品；必需品可有正但小于一的收入弹性，收入上升时食品支出占比可下降。交叉弹性正值提示替代、负值提示互补。供给越容易扩产，同期供给弹性通常越高。"]
+  ],
+  draw: "在需求线上移动价格点，再把同一数量投到 TR=20Q−Q² 上。需求中点对应收益曲线最高点。比较小额从量税时，竞争市场中较缺乏弹性的一方通常负担更多。",
+  use: ["丰收为什么可能让农户减收？","市场供给右移，而粮食需求在相关区间缺乏弹性。价格降幅超过销量增幅，全行业销售收入可能下降。单个农户的利润还要扣除成本。"],
+  quiz: ["面包店从 12 元降到 10 元，再从 10 元降到 8 元。销量都增加 2，营业额怎样变？","依次为 12×8=96、10×10=100、8×12=96。两段价格变化和销量变化相同，收益方向相反；利润方向还要知道成本。"]
+},
+{
+  id: "utility",
+  title: "消费者与效用最大化",
+  question: "消费者怎样把最后一元花在最有价值的地方？",
+  refs: [[3,1],[3,2],[3,3],[3,4],[3,5],[3,6],[3,7]],
+  links: ["eng"],
+  assume: "消费者面对预算和偏好。基数分析描述边际效用；序数分析只需要商品组合的排序。下列切点要求偏好局部非饱和、凸，两种商品均取正且切点可求。",
+  steps: [
+    ["从基数条件到序数条件","MUₓ/pₓ=MUᵧ/pᵧ ⇒ MRSₓᵧ=MUₓ/MUᵧ=pₓ/pᵧ","若每元花在 x 上的边际效用较高，调整支出可以改善选择。预算耗尽时最优内点让两者相等。单一商品的边际效用递减与沿无差异曲线的边际替代率递减要分开判断。"],
+    ["由最优化得到个人需求","U=√(xy)，pₓx+pᵧy=m；MRS=y/x ⇒ x*=m/(2pₓ)，y*=m/(2pᵧ)","沿同一无差异曲线有 dU=0。其斜率为 −MUₓ/MUᵧ，预算线斜率为 −pₓ/pᵧ。m=12、两个价格均为 1 时选 (6,6)。完全替代品可能在轴上取最优点，完全互补品则可能落在折点。"],
+    ["把多个最优点连起来","固定收入，改变 pₓ ⇒ 价格—消费曲线 ⇒ (x*,pₓ) 需求曲线","换成改变收入、固定价格，得到收入—消费曲线；把收入与对应的最优数量画在另一平面，得到恩格尔曲线。市场需求要在同一价格上加总各人的数量。"],
+    ["读出货币化的净收益","CS=∫₀ᑫ Pᴰ(x)dx−Pq","需求曲线以下、价格线以上的面积给出通常使用的消费者剩余。把它解释为效用变化的精确货币度量需要额外条件，例如准线性效用。"]
+  ],
+  draw: "在 x–y 图上标收入截距。收入提高使预算线平行外移；只有 x 变贵时，纵截距保持不动、横截距向内收。新预算线能够接触的最高无差异曲线给出新选择。",
+  use: ["午餐预算怎么分？","同样是午餐预算，餐品涨价会改变搭配，增加餐补通常还会让可买的组合扩张。先画预算线，再判断是相对价格还是购买力发生变化。"],
+  quiz: ["若把 U 换成 2U，预算和相对价格保持相同，需求会变吗？","不会。效用排序保持，两个边际效用同倍放大，MRS 不变。这个例子说明了序数方法为何足以推出需求。"]
+},
+{
+  id: "effects",
+  title: "替代、收入与风险",
+  question: "涨价后少买多少来自相对价格，多少来自实际购买力？",
+  refs: [[3,8],[3,9],[3,10],[3,11]],
+  links: ["hicks"],
+  assume: "把旧选择 A 与新选择 B 之间的变化拆开。希克斯补偿点 H 按新价格达到原效用，名义收入允许调整。先求补偿选择，再恢复实际预算。",
+  steps: [
+    ["先固定福利，后恢复预算","xᴮ−xᴬ=(xᴴ−xᴬ)+(xᴮ−xᴴ)","第一次移动保留旧无差异曲线而换成新斜率。第二次保持新价格斜率而改变可支配的预算。前项为替代效应，后项为收入效应。"],
+    ["给涨价的方向定号","正常品：替代效应≤0、收入效应≤0；低档品的收入效应可为正","对自身价格而言，补偿需求弱向下。低档品若正的收入效应足以压过替代效应，总需求才会在该范围内向上，形成吉芬现象。"],
+    ["把闲暇和未来消费当作商品","c+wℓ=wT+V；c₁+c₂/(1+r)=现值财富","工资提高使闲暇变贵，替代效应鼓励劳动；若闲暇是正常品，收入效应鼓励更多闲暇。利率变动改变今天相对未来消费的价格，收入效应还取决于原来是储蓄者还是借款者。"],
+    ["风险选择先算各状态的效用","EU=Σpᵢu(Wᵢ)，u(CE)=EU","凹效用意味着确定性等价 CE 不高于预期财富，差额为风险溢价。相同的预期金额可以对应不同的风险与选择。"]
+  ],
+  draw: "从 A 画与新预算线平行、恰好碰到旧无差异曲线的辅助线。比较 A、H、B 的横坐标。补偿线只是用来分解变化的反事实。",
+  use: ["涨薪后减少加班合理吗？","若家庭更珍惜新增收入能换来的闲暇，收入效应可以超过看得见的加班费诱因。劳动供给向后弯曲并不违反最优化。"],
+  quiz: ["给定 U=√(xy)、m=12、pᵧ=1，pₓ 从 1 涨至 2，如何拆解 x 从 6 到 3？","旧效用为 6。按新斜率 y=2x 保持 xy=36，得到 xᴴ=6/√2≈4.24。替代效应约 −1.76，收入效应约 −1.24，合计 −3。"]
+},
+{
+  id: "technology",
+  title: "企业与生产技术",
+  question: "增加一名工人，同把工人和厂房都翻倍，是同一个问题吗？",
+  refs: [[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10]],
+  links: ["production","returns"],
+  assume: "厂商组织投入生产商品。短期至少一种要素固定，长期可调整全部投入。生产函数描述技术可达到的最大产量，还没有引入成本或售价。",
+  steps: [
+    ["只增加劳动","TP=f(L,K̄)，MPₗ=∂TP/∂L，APₗ=TP/L","TP 曲线切线的斜率给 MP，原点到 TP 上一点的射线斜率给 AP。dAP/dL=(MP−AP)/L，故 MP 穿过 AP 的最高点；MP=0 对应 TP 的内点极值。"],
+    ["识别投入的合理区间","劳动产出弹性=(∂q/∂L)L/q=MP/AP","传统三阶段中，第二阶段从 AP 最大延续到 MP 降至零。在正要素价格、追求利润等常规条件下进一步选投入，还需比较新增产量的收益与工资。"],
+    ["同时调整劳动和资本","dq=MPₗdL+MPₖdK=0 ⇒ MRTSₗₖ=−dK/dL=MPₗ/MPₖ","等产量线上的替代保持 q 不变。在两种投入的边际产量均为正的经济区间，增加劳动可节约资本；脊线标示边际产量为零的界限。"],
+    ["让所有投入同比例放大","q=ALᵅKᵝ ⇒ f(tL,tK)=tᵅ⁺ᵝq","α+β 大于、等于、小于 1 分别给出规模报酬递增、不变、递减。若 0<α<1，即便全部投入有递增规模报酬，固定 K 时劳动边际产量仍会递减。"]
+  ],
+  draw: "先固定厂房画 TP、AP、MP，再到 L–K 平面画等产量线。技术改善使生产同一产量所需的投入减少；工资变化影响选哪一组投入，既定技术的等产量线本身保持原位。",
+  use: ["同一家烘焙店为何会出现“人越多越拥挤”？","烤炉固定时增加助手，新增产量可能递减。另开一间店同时添炉、添人时才是在考察规模报酬。"],
+  quiz: ["若 q=L^(0.6) K^(0.6)，仅劳动翻倍和两种要素都翻倍，各带来多少产量？","仅劳动翻倍，产量乘 2^(0.6)≈1.52；两种要素都翻倍，产量乘 2^(1.2)≈2.30。两种问题的控制变量不同。"]
+},
+{
+  id: "cost",
+  title: "从生产到成本与利润",
+  question: "最低成本选哪组投入，最大利润又该生产多少？",
+  refs: [[5,1],[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[5,8]],
+  links: ["isocost","duality","costs","envelope"],
+  assume: "分两层求解。先给定目标产量 q，在技术可行的投入中寻找最低成本 C(q)。再把所得成本与收益比较，选择产量。经济成本包含显性成本和自有资源的机会成本。",
+  steps: [
+    ["等产量线与等成本线相切","C(q)=min(wL+rK)，约束 f(L,K)≥q；内点 MPₗ/MPₖ=w/r","若每元工资能买到的边际产量超过每元资本费用的边际产量，替换投入仍可降低成本。给定产量更换工资，会改变成本最小点和等成本线斜率。"],
+    ["把条件性投入写成成本函数","q=√(LK)，r=1 ⇒ L=q/√w，K=q√w，C(q)=2q√w","同一价格下连接各目标产量的最优投入，即扩展线。从扩展线上读出各产量的最低支出得到长期总成本。此算例规模报酬不变，长期平均成本为常数。"],
+    ["从技术读短期边际成本","短期 VC=wL(q)，MC=dVC/dq=w/MPₗ；AVC=w/APₗ","固定成本使 ATC=AVC+FC/q。边际成本低于平均成本时，平均成本下降；高于平均成本时则上升。P32 的曲线形状可用同页的产量图及此式校核。"],
+    ["把成本接回企业目标","π(q)=TR(q)−C(q)；内点 MR=MC，且 MR′−MC′<0 为局部极大的充分条件","先求候选产量，再同停产、容量上限等边界比较利润。会计利润还未扣除自有店面租金、业主时间等隐性成本。"]
+  ],
+  draw: "在 L–K 平面取同一条等产量线，向原点平移等成本线直到刚好可行。在 q–成本平面，每个厂房规模各有短期成本线，长期成本取可选规模中的最低值；包络切点未必是那条短期平均成本线的最低点。",
+  use: ["店面是自己的，租金该不该算？","若出租能得 3 万元，营业收入扣显性支出后为 2 万元，其他隐性成本忽略，则经营的经济利润为 −1 万元。已经付出且无法收回的装修费须另行判断。"],
+  quiz: ["工资翻倍时，为继续生产 6 单位，成本也会翻倍吗？","对 q=√(LK)、r=1，工资从 1 到 2，最低成本从 12 到 12√2≈16.97。企业以资本替代部分劳动，成本增幅小于工资增幅。"]
+},
+{
+  id: "scale",
+  title: "规模经济与范围经济",
+  question: "扩一座工厂、复制同样的工厂、联产两种产品，怎样比较？",
+  refs: [[5,9],[5,10]],
+  links: ["envelope","returns"],
+  assume: "先区分技术与成本。规模报酬描述投入同比增加后的产量反应；规模经济描述长期平均成本随产量下降。在要素价格既定、成本最小化等条件下，两者可以联系。",
+  steps: [
+    ["从总成本求平均成本的变化","LAC=C(q)/q；dLAC/dq=(LMC−LAC)/q","LMC 在 LAC 下方时平均成本仍下降。最低有效规模是首次达到长期最低平均成本的规模。长期允许重选生产规模。"],
+    ["给定同质技术，联结技术与成本","f(tL,tK)=tᵏf(L,K) ⇒ C(tᵏq)=tC(q)","在要素价格固定、无额外固定费用的条件下，k>1 时产量增长快于最低成本，单位成本下降。现实中的采购价格变化和组织协调成本也会改变观察到的 LAC。"],
+    ["辨别规模、外部条件和范围","范围经济：C(q₁,q₂)<C(q₁,0)+C(0,q₂)","企业内部规模扩大可能产生分工，也可能加重管理负担；行业集聚改善每家企业的投入条件属于外部经济。共用设备联产两种产品则要比较合并与分开生产的成本。"]
+  ],
+  draw: "横轴放产量、纵轴放平均成本。改变本厂规模是沿 LAC 找新点；整个产业的物流基础设施改善可以让成本线下移。把同一厂房的短期固定成本摊薄，不能单独证明长期规模经济。",
+  use: ["共用配送网络划算吗？","两条业务分开经营各花 8 和 7，合并经营花 12，则节省 3，存在范围经济。这个比较并未改变单一产品的产量，无法据此判断其规模报酬。"],
+  quiz: ["若 LAC 在某产量仍下降，LMC 与 LAC 的大小如何？","LMC<LAC。增加一单位的成本低于原平均值，会拉低新平均值。"]
+},
+{
+  id: "competition",
+  title: "完全竞争",
+  question: "市场决定价格之后，一家亏损的企业为何还可能开工？",
+  refs: [[6,1],[6,2],[6,3],[6,4],[6,5],[6,6],[6,7]],
+  links: ["shutdown","psurplus"],
+  assume: "许多买卖者交易同质品，单家企业接受市场价格；长期可自由进入退出。先在行业图决定价格，再把这一价格带到企业图。短期至少有一项固定投入。",
+  steps: [
+    ["从价格接受得到企业的边际收益","TR=Pq ⇒ AR=MR=P；π′=P−MC","市场需求向下，单个价格接受者面对水平需求。取 MC 上升段与水平价格线的交点作为内点候选，再检查开工是否合算。"],
+    ["把开工与停产放在一起算","π开=Pq−VC−FC；π停=−FC ⇒ 开工条件 Pq≥VC","若 P<min AVC，最优为停产。若 min AVC<P<ATC(q*)，收入仍可支付变动成本及一部分固定成本，亏损经营可能优于停产。在停产点可以无差异。"],
+    ["从一家企业汇总出行业","Qˢ(P)=Σqᵢ(P)；PS=TR−VC，π=PS−FC","给定投入价格，短期厂商供给取满足开工条件的 MC 上升部分。按相同 P 逐家加总。自由进入、成本相同的活跃企业在长期均衡满足 P=MC=min LAC，经济利润为零，正常利润已计入成本。"],
+    ["区分短期和长期的冲击","长期行业供给与投入价格反馈有关","需求右移先推高价格与在位企业利润，进入使行业供给右移。若扩产推高专用要素价格，长期价格可能高于原水平；成本不变行业的长期供给才水平。"]
+  ],
+  draw: "左边画行业供需，右边画企业的 MC、AVC、ATC，把行业均衡价投成水平线。先用 MC 读 q，再用 ATC 读利润矩形。固定成本单独上升会抬高 ATC，短期 MC 与 AVC 保持不变。",
+  use: ["淡季旅馆该不该营业？","每夜收入足以支付清洁、电费和增量人工，却不足以支付全年房租时，短期开房可以减少亏损；决定来年是否续租时，要重新计入可避免的租金。"],
+  quiz: ["若 P=9，最优开工量为 3，此处 AVC=7、ATC=11，开工比停产好多少？","开工利润 (9−11)×3=−6，固定成本为 (11−7)×3=12，停产利润为 −12。开工多保留 6，正好是生产者剩余。"]
+},
+{
+  id: "monopoly",
+  title: "垄断与定价",
+  question: "为何同一条需求线和边际成本线，在垄断下给出更少的成交量？",
+  refs: [[7,1],[7,2],[7,3]],
+  links: ["monopoly","disc"],
+  assume: "进入壁垒使单一厂商面对市场需求。先讨论统一定价且可以按约交易的情形。市场结构对照采用市场反需求 P=20−Q，恒定 MC=c，无固定成本、税收和外部性。",
+  steps: [
+    ["一条向下的需求线对应两种收益","TR=(20−Q)Q，AR=20−Q，MR=20−2Q","为多卖一件而降低统一价格，还需给原已能卖出的单位降价，故边际收益低于价格。由成本和需求共同决定售价及销量，垄断没有独立于需求的通常供给曲线。"],
+    ["先用 MR 定量，再用需求读价","MR=c ⇒ Qₘ=(20−c)/2，Pₘ=(20+c)/2","竞争基准由 P=c 给出 Qᶜ=20−c。当 c=4 时竞争为 (16,4)，垄断为 (8,12)。若在 MR 曲线上直接读售价，会错误地报出 4。"],
+    ["把转移和净损失分开","DWL=(Qᶜ−Qₘ)(Pₘ−c)/2","基准例中竞争总剩余为 128；垄断消费者剩余为 32，生产者剩余为 64，总剩余为 96。32 单位净损失来自未成交而支付意愿仍高于成本的交易。"],
+    ["从弹性解释加价与差别定价","(P−MC)/P=1/e；三级价格歧视的内点 MR₁=MR₂=MC","需有定价权、能识别群体并限制转售。同一边际成本下，弹性较小的市场加价率较高。一级按个体支付意愿收费，二级用菜单让顾客自选；差别定价的总福利还取决于覆盖与产量。"]
+  ],
+  draw: "画需求、MR 与 MC，在 MR 和 MC 的交点垂直向上找到需求，再水平读价。将竞争量与垄断量之间的需求和 MC 围成三角形，才是无谓损失。",
+  use: ["自然垄断为何难以直接照搬竞争价格？","管网有高固定成本，相关需求区间内 AC 可高于 MC。按 MC 定价能改善配置却可能亏损；按 AC 定价能平衡收支，但通常留下产量缺口。"],
+  quiz: ["若成本从 4 升至 6，这个线性垄断者会把价格提高 2 吗？","Q 从 8 减到 7，P 从 12 升至 13，涨了 1。成本传递比例来自该需求和成本函数，不能当作所有垄断市场的常数。"]
+},
+{
+  id: "variety",
+  title: "垄断竞争",
+  question: "为什么长期经济利润为零，价格仍能高于边际成本？",
+  refs: [[7,4],[7,5]],
+  links: [],
+  assume: "许多厂商经营相互替代而有差别的产品，品牌保有一定定价权，长期进入退出较容易。比较时要同时看厂商面对的需求形状和进入条件。",
+  steps: [
+    ["先做短期决策","π(q)=p(q)q−C(q) ⇒ MR=SMC","给定品种和对手行为，沿本厂商需求求利润最大化。短期可以盈利或亏损。课程图中的 d 表示单家调整价格、他家价格给定时的主观需求，D 表示各家同幅调价时的份额需求。"],
+    ["再加一致性条件","实际成交点应使 d 与 D 相交","单家降价会吸引其他店的顾客；若所有店都跟进，实际增加的销量可能低于单家原先预想。通常单家所想的 d 更平坦。"],
+    ["自由进入压低利润","π=0 ⇒ P=AC；最优定量仍要求 MR=MC","新品牌进入后，在位厂商的顾客被分走。长期内其需求在经营点与 LAC 相切。需求下倾意味着 P>MR=MC，通常在 LAC 最低点左侧经营，存在过剩生产能力。"]
+  ],
+  draw: "把完全竞争的水平需求线与垄断竞争的下倾需求线画在两张企业图上。自由进入使两者都可有 P=AC。只有水平线在 U 形 AC 最低点相切；下倾线的切点在下降段。",
+  use: ["大学周边咖啡店为什么一边打折，一边换菜单？","地段、口味与服务构成差异化，需求曲线因此向下。新店进入既会侵蚀利润，也会增加品种。评价福利时要权衡品种收益与产量、成本方面的损失。"],
+  quiz: ["若一家店长期有 P=AC=8、MC=5，能否仅凭“零利润”断言其是完全竞争厂商？","不能。P>MC 说明有价格加成；自由进入可以使垄断竞争厂商恰好收回全部经济成本。"]
+},
+{
+  id: "strategy",
+  title: "寡头与策略选择",
+  question: "企业数量相同，只改变行动顺序或决策变量，结果为什么会变？",
+  refs: [[7,6],[7,7],[7,8],[7,9],[7,10]],
+  links: ["cournot","leader"],
+  assume: "同质双寡头示例仍用 P=20−q₁−q₂、两家 MC=c、无产能约束。均衡是一组彼此最优的反应。比较古诺、斯塔克尔伯格与伯特兰时，每次只换一个策略假设。",
+  steps: [
+    ["同时选量：古诺","πᵢ=(20−c−qⱼ−qᵢ)qᵢ ⇒ qᵢ=max{0,(20−c−qⱼ)/2}","对称内点 q₁=q₂=(20−c)/3。c=4 时总量 32/3，价格 28/3。反应线相交表示双方给定对手行动都不想单独偏离。"],
+    ["先后选量：斯塔克尔伯格","q₂=(20−c−q₁)/2 ⇒ π₁=(20−c−q₁)q₁/2","先解追随者，再把其反应代回领导者目标。领导者供 (20−c)/2，追随者供 (20−c)/4；c=4 时分别为 8 和 4，总量 12、价格 8。"],
+    ["同时报价或合作限产","同质、同成本且任一家能服务全市场时，伯特兰均衡 P=c","高于成本的同价可被略微压低并夺取顾客。产品差异化或产能约束会改变结论。卡特尔按联合利润选择垄断总量，但既定配额下成员可能想偷偷增产。"],
+    ["分辨另外两种“领导”与价格刚性","主导厂商剩余需求 Qʳ(P)=Qᴰ(P)−Qˢ边缘(P)","价格领导者先扣除边缘企业的竞争供给，再按剩余需求求 MR=MC。斯威齐模型中，对手跟降不跟涨使需求出现折点、MR 出现间断，这能解释一定成本范围内的价格刚性。"]
+  ],
+  draw: "在 q₁–q₂ 图上先画两条反应函数。古诺取交点；先行动者在追随者反应线上选对自己最有利的点。再把总量放回市场需求图读价格，不能从反应图纵轴直接读价。",
+  use: ["运输企业该比较“班次”还是“票价”？","提前承诺班次时可用数量决策作近似；线路与体验接近、可随时改价且运力充足时，价格竞争的推论更贴切。先辨认实际可承诺的变量。"],
+  quiz: ["两家厂商、成本 4，若联合选择总量 8 再各供 4，这是古诺均衡吗？","给定对手供 4，本方的古诺最优反应为 (16−4)/2=6，高于配额 4。各供 4 虽使联合利润最大，却不能在单期非合作数量博弈中自我维持。"]
+},
+{
+  id: "factors",
+  title: "要素价格与收入分配",
+  question: "卖面包的企业，最多愿意为下一小时劳动付多少钱？",
+  refs: [[8,1],[8,2],[8,3],[8,4],[8,5],[8,6],[8,7],[8,8],[8,9],[8,10]],
+  links: ["labor","lorenz","euler"],
+  assume: "企业对劳动、资本或土地的需求派生于最终产品。区分商品市场的竞争程度与要素市场的竞争程度。再从家庭一侧看劳动、储蓄和固定要素的供给。",
+  steps: [
+    ["把产量增量换成收入增量","MRPₗ=MR×MPₗ；最优内点 MRPₗ=MFCₗ","商品和劳动市场均完全竞争时，P×MPₗ=w。若商品有定价权，应使用 MR；若新增雇工还推高既有员工工资，边际要素成本可以高于工资。"],
+    ["推导要素供给","劳动供给：多工作一小时带来工资，也放弃一小时闲暇","工资上升的替代效应和收入效应方向可能相反。资本供给联系跨期选择；土地供给若完全固定，地租主要由需求决定。经济租是实际报酬超过使要素留在该用途所必需的最低报酬。"],
+    ["从要素价格到分配","规模报酬不变且可微：Y=MPₗL+MPₖK","若按边际产品付酬，欧拉定理给出产品分配净尽的技术条件。洛伦兹曲线和基尼系数回答收入分布有多不均，不能单独判断某项变化是否改善福利。"]
+  ],
+  draw: "劳动需求曲线由 MRP 的相应下降段给出。产品价格提高会使竞争企业的劳动需求右移；工资本身改变则沿曲线取点。考察最低工资，先画供需，再说明竞争或买方势力假设。",
+  use: ["烘焙店要不要增聘一小时？","竞争产品价格为 4 元，新增一小时可多产 3 个，边际收入产量为 12 元。工资为 10 元且无其他增量成本时，这一小时有利可图。"],
+  quiz: ["一小时多产 3 个，售价 4 元，但 MR 只有 2 元。工资 10 元时还能用上题结论吗？","此时 MRP=2×3=6 元，低于工资。多产一件增加多少收入取决于 MR，不能直接以零售价代替。"]
+},
+{
+  id: "welfare",
+  title: "一般均衡与福利",
+  question: "一个市场供求相等，足以说明全社会的配置有效吗？",
+  refs: [[9,1],[9,2],[9,3],[9,4],[9,5],[9,6],[9,7],[9,8],[6,8]],
+  links: ["exchange","psurplus"],
+  assume: "局部均衡暂时固定其他市场的价格和收入。一般均衡要求各市场同时出清，家庭、企业预算与资源约束一致。福利分析进一步问是否还能在不损害他人的条件下改善某人的处境。",
+  steps: [
+    ["检查交换效率","内点契约曲线：MRSᴬₓᵧ=MRSᴮₓᵧ","在埃奇沃思盒中两人的坐标原点相反。若两人对 x 的边际评价不同，可能存在互利交换；契约曲线上的点满足交换效率，初始禀赋限制双方愿意接受的范围。"],
+    ["把消费、生产两侧合起来","生产效率要求各厂商的 MRTS 相等；产品组合效率要求 MRS=MRT","有效生产落在生产可能性边界上。竞争价格在适当条件下使消费者的 MRS、产品相对价格与生产的边际转换率相等，将开篇的消费和生产连起来。"],
+    ["政策评价先算总剩余再看分配","TS=CS+PS+政府净收入（无外部性等简化条件下）","单位税减少部分交易；税款是转移，少成交的有益交易才构成无谓损失。限价分析还须说明谁得到了稀缺商品。"],
+    ["说明福利定理的前提","第一定理连接竞争均衡与帕累托效率；第二定理讨论用初始禀赋再分配支持有效配置","完全竞争、市场完备、无外部性等是关键条件，第二定理另需适当凸性等条件。效率无法独自决定公平，社会福利函数引入了分配价值判断。"]
+  ],
+  draw: "先在交换盒的初始点画两条穿过初始禀赋的无差异曲线，找出双方都能改善的区域。两条无差异曲线相切时，双方再沿任一方向交换已难以同时获益。",
+  use: ["一项税的收入能直接算作社会损失吗？","在标准局部均衡例中，先把消费者、生产者和政府三方相加。若存在污染等外部效应，还须加入环境损益，原来的税收三角形不再是完整评价。"],
+  quiz: ["某配置已经帕累托有效，是否意味着每个人都分得一样多？","不意味着。不同禀赋可支持不同的有效配置。由一个有效点转向另一个有效点，可能有人得益、有人受损。"]
+},
+{
+  id: "failure",
+  title: "市场失灵与政策工具",
+  question: "价格没有反映社会成本，或质量信息掌握不对称时，怎样选工具？",
+  refs: [[10,1],[10,2],[10,3],[10,4],[10,5],[10,6],[10,7],[10,8],[10,9],[10,10]],
+  links: ["external","public"],
+  assume: "先定位私人激励与社会目标的差距，再讨论税、补贴、规制、产权安排或信息机制。不同失灵即使都表现为交易量偏少或偏多，解决方法也不同。",
+  steps: [
+    ["让污染损害进入边际成本","MSC=MPC+MD；有效量满足 MB=MSC；庇古税 t=MD(Q*)","对竞争性污染产业，若每单位有外部损害，私人均衡通常过量生产。按有效产量处的边际损害定税，可以使私人选择与社会目标对齐。"],
+    ["分清产权交易与公共品供给","纯公共品有效供给：ΣMBᵢ(Q)=MC(Q)","同一座灯塔的照明数量对各人相同，应在相同数量上纵向加总边际支付意愿。非排他性诱发搭便车。产权清晰、交易成本低时可协商外部影响；参与者很多时要考虑执行成本和许可交易。"],
+    ["检查市场势力与规制","勒纳指数 (P−MC)/P；自然垄断常需比较 MC 定价与 AC 定价","市场势力可损害配置效率；为获取或保持特权而投入的真实资源可能进一步形成寻租损失。价格规制还要考虑成本信息与成本回收。"],
+    ["确定信息缺口出现在哪一刻","签约前的隐藏类型 → 逆向选择；签约后的隐藏行动 → 道德风险","旧车买卖可用保修、检验或合同菜单改善筛选。保险合同可用免赔额、共同保险改善激励。委托代理要同时考虑参与约束与激励相容。"]
+  ],
+  draw: "负外部性图中将 MSC 画在 MPC 上面，有效点在需求与 MSC 的交点。若改为正外部收益，应画社会边际收益高于私人边际收益，分析政策方向也要随之改变。",
+  use: ["燃油税与车辆质量检测为何不能互换？","前者改变每多开一程的私人成本，可用于矫正环境损害；后者帮助买方判断签约前无法观察的质量。先说失灵的来源，再说工具如何改变边际决策。"],
+  quiz: ["公园中的一条步道在高峰期拥挤，能否直接套用纯公共品的加总公式？","先检查排他性与竞争性。拥挤使一位使用者的进入影响他人的使用，需计入拥挤成本；把它当纯公共品会漏掉这个外部影响。"]
+}
+];
+const microLabs={
+ choices:{label:'把第一种商品的价格与劳动工资同时调到同一数值',range:['相对价格（原值为 1）',0.5,3,.25,2],draw(p){
+  const a=panel('商品 x','商品 y',[0,19],[0,19]),b=panel('劳动 L','资本 K',[0,19],[0,19]);a.square=b.square=true;
+  const x=6/p,y=6,l=6/Math.sqrt(p),k=6*Math.sqrt(p),cost=2*k;
+  fn(a,'原无差异曲线',u=>36/u,'mute','6 4',.75,19);fn(a,'原预算线',u=>12-u,'mute','2 3');
+  fn(b,'原等成本线',u=>12-u,'mute','2 3');
+  fn(a,'新预算线',u=>12-p*u,'red');fn(a,'达到的新效用',u=>x*y/u,'blue','',.75,19);
+  fn(b,'目标产量 6',u=>36/u,'blue','',.75,19);fn(b,'最低等成本线',u=>cost-p*u,'red');
+  comparePoints(a,6,6,x,y);comparePoints(b,6,6,l,k);
+  return {graphs:[['家庭：预算固定为 12',a],['企业：目标产量固定为 6',b]],headers:['比较项','家庭的商品组合','企业的投入组合'],rows:[['选择结果','x='+fmt(x)+'，y=6','L='+fmt(l)+'，K='+fmt(k)],['支出','12',fmt(cost)],['达到的目标','效用 '+fmt(Math.sqrt(x*y)),'产量 6']],note:'家庭维持预算，能够达到的效用随之改变。若改问“维持旧效用 6 至少需要多少钱”，家庭就与右图面对同一个最小支出问题，答案同为 '+fmt(cost)+'。'};
+ }},
+ structures:{label:'保持需求和成本相同，比较不同竞争规则',range:['边际成本 c',2,10,.5,4],draw(c){
+  const a=20-c, cases=[['完全竞争',a],['伯特兰双寡头',a],['斯塔克尔伯格双寡头',3*a/4],['古诺双寡头',2*a/3],['统一定价垄断或卡特尔',a/2]];
+  const g=panel('市场总量 Q','每单位价格或成本',[0,20],[0,21]);fn(g,'市场需求',q=>20-q,'blue');fn(g,'垄断 MR',q=>20-2*q,'red','5 3');fn(g,'MC',()=>c,'ink');
+  patchArea(g,[[a/2,20-a/2],[a/2,c],[a,c]]);point(g,'垄断',a/2,20-a/2);point(g,'竞争',a,c,'ink');
+  const rows=cases.map(([name,q])=>{const price=20-q;return [name,fmt(q),fmt(price),fmt(q*q/2),fmt((price-c)*q),fmt((a-q)**2/2)]});
+  return {graphs:[['阴影为垄断相对竞争基准的无谓损失',g]],headers:['市场规则','总量 Q','价格 P','消费者剩余','行业利润','无谓损失'],rows,note:'同质品、无固定成本且边际成本恒定。消费者剩余=Q²/2，行业利润=(P−c)Q，总剩余损失=(20−c−Q)²/2。竞争与伯特兰在这些假设下重合。垄断竞争依赖产品差别，另用下方的长期相切图分析。'};
+ }},
+ wedge:{label:'从量税改变买价和卖价',range:['单位税 t',0,9,.5,3],draw(t){
+  const q=(18-t)/1.5,p=20-q,r=p-t,g=panel('交易量 Q','价格',[0,20],[0,22]);
+  fn(g,'支付意愿',x=>20-x,'blue');fn(g,'税前供给',x=>2+.5*x,'ink');
+  if(t){fn(g,'含税供给',x=>2+.5*x+t,'red','5 3');patchArea(g,[[q,r],[q,p],[12,8]]);curve(g,'税楔',[[q,r],[q,p]],'gold');point(g,'净价',q,r,'red')}
+  point(g,'买价',q,p,'blue');return {graphs:[['基准均衡 Q=12、P=8',g]],note:'买价 '+fmt(p)+'，卖方净价 '+fmt(r)+'，成交 '+fmt(q)+'。政府收税 '+fmt(t*q)+'，无谓损失 '+fmt(t*(12-q)/2)+'。在本例线性曲线上，买方负担每单位税额的 2/3。'};
+ }},
+ response:{label:'把需求上的点投到总收益曲线上',range:['价格 P',1,19,.5,12],draw(p){
+  const q=20-p,e=p/q,g=panel('销量 Q','价格 P',[0,20],[0,20]),h=panel('销量 Q','总收益',[0,20],[0,110]);
+  fn(g,'需求 P=20−Q',x=>20-x,'blue');patchArea(g,[[0,0],[0,p],[q,p],[q,0]]);point(g,'当前',q,p);
+  fn(h,'TR=(20−Q)Q',x=>x*(20-x),'ink');point(h,'当前',q,p*q);return {graphs:[['矩形面积为 P×Q',g],['同一销量对应的总收益',h]],note:'Q='+fmt(q)+'，需求弹性绝对值 '+fmt(e)+'，总收益 '+fmt(q*p)+'，MR='+fmt(20-2*q)+'。'+(p>10?'在当前点小幅降价可提高营业额。':p<10?'在当前点小幅降价会减少营业额。':'总收益已达到最高点。')};
+ }},
+ scale:{label:'单位成本在什么产量最低？',range:['计划产量 q',1,16,.25,8],draw(q){
+  const av=x=>16/x+2+x/4,mc=x=>2+x/2,g=panel('计划产量 q','成本／单位',[0,17],[0,21]);fn(g,'LAC',av,'blue','',1,17);fn(g,'LMC',mc,'red');point(g,'LAC',q,av(q),'blue');point(g,'LMC',q,mc(q));
+  return {graphs:[['教学设例：开业后长期最低成本 C(q)=16+2q+q²/4',g]],note:'正产量时 16 是一次设立成本。q='+fmt(q)+'，LAC='+fmt(av(q))+'，LMC='+fmt(mc(q))+'。'+(q<8?'再扩产能降低单位成本。':q>8?'再扩产会提高单位成本。':'两线相交，长期平均成本最低。')};
+ }},
+ variety:{label:'进入怎样把在位企业的利润压回零？',range:['需求截距相对长期值的增量 a',0,3,.25,1.5],draw(a){
+  const q=2+Math.sqrt(1+2*a/3),p=7.5+a-q,ac=x=>4+(x-4)**2/2,mc=x=>ac(x)+x*(x-4),g=panel('单家企业销量 q','价格与单位成本',[0,6],[0,13]);
+  fn(g,'长期平均成本',ac,'ink');fn(g,'长期边际成本',mc,'gold','4 3');fn(g,'企业需求 d',x=>7.5+a-x,'blue');fn(g,'MR',x=>7.5+a-2*x,'red','5 3');point(g,'售价',q,p,'blue');point(g,'定量',q,mc(q));point(g,'最低 AC',4,4,'gold');
+  return {graphs:[['给定成本和竞争对手行为；沿滑块向 0 模拟新店进入',g]],note:'q='+fmt(q)+'，P='+fmt(p)+'，AC='+fmt(ac(q))+'，经济利润='+fmt(q*(p-ac(q)))+'。a=0 时企业需求与 LAC 在 q=3 相切，最低 LAC 位于 q=4。多处满足 MR=MC 时取利润更高的产量，并与退出比较。滑块比较进入前后的均衡。'};
+ }}
+};
+function microTable(headers,rows){
+ return '<div class="mi-table" tabindex="0" role="region" aria-label="'+esc(headers.join('、'))+'"><table class="mg-compare"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((x,i)=>i?'<td>'+esc(x)+'</td>':'<th scope="row">'+esc(x)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function microLab(id){
+ const spec=microLabs[id],[label,min,max,step,value]=spec.range;
+ return '<section class="mg-lab" data-mi-lab="'+id+'"><h3>'+esc(spec.label)+'</h3><div class="mg-controls"><label><span>'+esc(label)+' <output>'+value+'</output></span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label><button type="button" data-mi-reset>恢复例题参数</button></div><div class="mi-result-body"></div><p class="mg-result" aria-live="polite"></p></section>';
+}
+function drawMicroLab(box){
+ const id=box.dataset.miLab,el=box.querySelector('input'),v=Number(el.value),result=microLabs[id].draw(v);
+ box.querySelector('output').textContent=String(v);box.querySelector('.mg-result').textContent=result.note;
+ box.querySelector('.mi-result-body').innerHTML='<div class="mi-charts">'+result.graphs.map(([title,g],i)=>'<div><h4>'+esc(title)+'</h4>'+renderPanel(g,'mi-'+id+'-'+i)+'</div>').join('')+'</div>'+(result.rows?microTable(result.headers,result.rows):'');
+}
+document.addEventListener('input',e=>{const box=e.target.closest('[data-mi-lab]');if(box&&e.target.matches('input[type=range]'))drawMicroLab(box)});
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-mi-reset]');if(!btn)return;const box=btn.closest('[data-mi-lab]');box.querySelector('input').value=microLabs[box.dataset.miLab].range[4];drawMicroLab(box)});
+
+
+const microGroups=[
+ ['消费、生产与价格形成',['flow','market','elasticity']],
+ ['消费者选择与生产者理论',['utility','effects','technology','cost','scale']],
+ ['完全竞争与不完全竞争',['competition','monopoly','variety','strategy']],
+ ['分配、效率与市场失灵',['factors','welfare','failure']]
+];
+const microSymbols={
+ flow:'P 为商品价格，MC 为每多生产一单位增加的成本。',
+ market:'Q 为成交量，Pᵦ 为买方支付的价格，Pₛ 为卖方净得价格，t 为每单位税额。',
+ elasticity:'P 为价格，Q 为销量，I 为收入，TR 为总收益，MR 为边际收益。带横线的量为两个端点的算术均值。',
+ utility:'U 为总效用，MU 为边际效用，MRS 为边际替代率，m 为收入，CS 为消费者剩余。',
+ effects:'A、H、B 依次为原选择、补偿选择、新选择。ℓ 是闲暇，T 是总可用时间，V 是非劳动收入，CE 是确定性等价。',
+ technology:'L 是劳动，K 是资本，TP、AP、MP 分别是总产量、平均产量、边际产量。MRTS 是边际技术替代率。',
+ cost:'w 为工资，r 为资本租价，C 为总成本，VC、FC 为变动成本、固定成本；AVC、ATC 为单位变动成本、单位总成本。',
+ scale:'LAC 与 LMC 分别是长期平均成本与长期边际成本，q 是计划产量。',
+ competition:'小写 q 指单家企业产量，大写 Q 指市场总量。AR 是平均收益，PS 是生产者剩余，π 是经济利润。',
+ monopoly:'MR 为边际收益，MC 为边际成本，c 为恒定的单位成本，DWL 为无谓损失，e 为需求价格弹性绝对值。',
+ variety:'d 为单家改价时预计的需求，D 为同行同幅调价时的份额需求；SMC、LAC 分别为短期边际成本、长期平均成本。',
+ strategy:'q₁、q₂ 为两家企业的产量，c 为共同的边际成本，πᵢ 为第 i 家的经济利润。',
+ factors:'MP 是边际产量，MRP 是边际收益产量，MFC 是边际要素成本，w 表示工资。',
+ welfare:'MRS 指消费中的边际替代率，MRTS 指生产中的边际技术替代率，MRT 指两种产品之间的边际转换率。',
+ failure:'MB 为边际收益，MPC 为边际私人成本，MD 为边际损害，MSC 为边际社会成本，Q* 为社会有效量。'
+};
+const microByKey=Object.fromEntries(microUnits.map(d=>[d.id,d]));
+const microURL=(key='')=>'#micro'+(key?'/'+key:'');
+function microLink(key,label){return '<a href="'+microURL(key)+'">'+esc(label||microByKey[key].title)+'</a>'}
+const microHomeLink=microLink('','微观复习总览');
+const microLabFor={market:'wedge',elasticity:'response',utility:'choices',scale:'scale',variety:'variety'};
+function mappedTopics(d){
+ return d.refs.map(([chapter,topic])=>({chapter,topic,record:chapters.micro[chapter-1].topics[topic-1]}));
+}
+function microStudyNav(current){
+ return '<nav class="mi-nav" aria-label="微观学习顺序">'+microGroups.map(([title,ids])=>'<section><h3>'+esc(title)+'</h3><div>'+ids.map(id=>'<a href="'+microURL(id)+'"'+(id===current?' aria-current="page"':'')+'>'+esc(microByKey[id].title)+'</a>').join('')+'</div></section>').join('')+'</nav>';
+}
+function microAtlasLinks(){
+ const links=[['market','单位税与供求均衡'],['elasticity','需求弹性与总收益'],['choices','家庭与企业的切点'],['scale','长期平均成本'],['variety','进入与长期相切'],['structures','竞争规则与社会福利']];
+ return '<nav class="mg-entry" aria-label="微观主线图解">'+microHomeLink+links.map(([key,label])=>microLink(key,label)).join('')+'</nav>';
+}
+function microChapterEntry(i){
+ return '<nav class="mg-entry" aria-label="本章所属微观专题">'+microHomeLink+microUnits.filter(d=>d.refs.some(([c])=>c===i+1)).map(d=>microLink(d.id)).join('')+'</nav>';
+}
+function microCompareLinks(){
+ return '<nav class="mi-pair" aria-label="两组重点对照"><a href="#micro/choices"><b>消费者 ↔ 生产者</b><span>预算固定与产量固定，切点有何不同？</span></a><a href="#micro/structures"><b>完全竞争 ↔ 不完全竞争</b><span>固定需求和成本，比较价格、产量与福利。</span></a></nav>';
+}
+function microChecklist(d){
+ const ts=mappedTopics(d);
+ return '<details class="mi-coverage"><summary>展开对应讲义的 '+ts.length+' 个知识点</summary><div class="mi-topics">'+ts.map(({chapter,topic,record})=>'<details><summary>'+esc(record.title)+' <small>P'+record.p+'</small></summary><p>'+esc(record.body)+'</p>'+(record.formula?'<div class="equation">'+esc(record.formula)+'</div>':'')+'<a href="'+readURL('micro',chapter-1)+'/t'+topic+'">回到原章 · '+esc(record.title)+' →</a></details>').join('')+'</div></details>';
+}
+function microGuideHome(){
+ return '<header class="mg-head"><p class="meta">微观经济学 · 复习主线</p><h1>从一笔交易到整个市场</h1><p>家庭用收入购买商品，企业把要素变成产出。先让买卖双方在一个市场相遇，再用弹性衡量反应；回到双方各自的最优化问题，最后看市场规则怎样改变价格、利润和福利。</p></header>'+microStudyNav('')+microCompareLinks()+
+ '<section class="mg-pick"><h2>先判断问题属于哪一层</h2>'+[
+ ['面粉涨价，面包销量变少。能否断定顾客不爱吃面包了？','market','先画供给左移。如果偏好、收入等不变，销量减少是沿原需求线移动。'],
+ ['同样多卖了两件，为什么降价促销有时反而减收？','elasticity','比较价格变化前后的 P×Q；边际判断看需求价格弹性是否大于 1。'],
+ ['工资提高会改变等产量线、等成本线，还是二者都变？','cost','技术给定，同一产量的等产量线保持原位。每一条给定支出的等成本线转动，最低成本组合随之改变。'],
+ ['企业都实现零经济利润，市场结果就一样吗？','variety','自由进入可带来零经济利润；只有弄清厂商面对的需求，才能判断价格是否等于边际成本。'],
+ ['价格等于私人边际成本，就已达到社会有效产量吗？','failure','若生产伴随污染，边际社会成本更高。比较边际社会收益与边际社会成本。']
+ ].map(([q,id,a])=>'<details><summary>'+q+'</summary><p>'+a+'　'+microLink(id,'回到模型 →')+'</p></details>').join('')+'</section>'+
+ '<div class="mg-bottom"><a href="#toc/micro">按笔记原十章查阅 →</a>　<a href="#atlas/micro">查看图解与推导索引 →</a></div>';
+}
+function microComparison(id){
+ const choice=id==='choices',title=choice?'消费者与企业：相似的切点，不同的约束':'市场结构：同一需求下，谁决定价格和数量？';
+ const headers=choice?['比较项','消费者','生产者']:['结构','单家厂商面对的需求','进入与长期利润','产量和效率'];
+ const rows=choice?[
+ ['目标','在给定预算下最大化效用','在给定产量下最小化支出，再选利润最大的产量'],
+ ['等值线','无差异曲线上的组合给出同一效用','等产量线上的组合生产同一物理产量'],
+ ['直线','pₓx+pᵧy=m，收入已知','wL+rK=C，寻找最低的可行 C'],
+ ['光滑内点','MRS=pₓ/pᵧ，每元边际效用相等','MRTS=w/r，每元边际产量相等'],
+ ['代入本页算例','y/x=p，px+y=12，解得 x=6/p、y=6','K/L=p，LK=36，解得 L=6/√p、K=6√p'],
+ ['改变一个价格','重新选择的数量给出普通需求；还会有收入效应','固定产量得到条件要素需求；放开产量还会出现规模调整']
+ ]:[
+ ['完全竞争','水平，单家取市场价格','自由进入；同成本厂商长期经济利润归零','常规长期均衡 P=MC=min LAC'],
+ ['垄断竞争','差异化品种，下倾','可进入；长期需求与 LAC 相切，经济利润归零','通常 P>MC，产量在最低 LAC 左侧；有品种收益'],
+ ['寡头','取决于对手的价格或产量反应','常有进入障碍，利润与博弈规则有关','同时选量、先后选量与同时报价可给出不同结果'],
+ ['垄断','单家面对整个市场需求','壁垒可维持正利润；盈利仍取决于成本与需求','统一定价用 MR=MC 选量，通常 P>MC，有交易缺口']
+ ];
+ return '<header class="mg-head"><p class="meta">微观经济学 · 对照分析</p><h1>'+title+'</h1><p>'+(choice?'设家庭的效用 U=√(xy)、预算 12，企业的技术 q=√(LK)、目标产量 6。起初所有价格均为 1，两张图的选择都是 (6,6)。用 p 表示左图中 x 的价格、右图中劳动的工资。拖动同一滑块，比较两种约束怎样改变选择。':'四类市场的利润目标相同。先看单家厂商能否影响价格，再看能否进入、对手如何行动，最后比较产品和价格。')+'</p></header>'+microTable(headers,rows)+microLab(id)+(choice?'':'<details class="mi-coverage"><summary>垄断竞争如何达到长期均衡？展开相切图</summary>'+microLab('variety')+'</details>')+
+ '<section class="mg-pick"><h2>用结论检验假设</h2><details><summary>'+(choice?'当相对价格从 1 升至 2，为什么左图买 3 单位 x，而右图用约 4.24 单位劳动？':'为什么双寡头既可能有正利润，也可能得到竞争价格？')+'</summary><p>'+(choice?'家庭仍只有 12 元，买 (3,6)，效用降至 √18。企业必须完成原产量，其条件最优为 (6/√2,6√2)，最低成本增加到 12√2。消费者若获得维持旧效用所需的补偿，也会选右图相同的数量组合。':'古诺厂商在对方数量给定时选自己的数量，减少自己的销量可以支撑价格。伯特兰模型中，同质品、相同恒定边际成本且任何一家能供全市场，高于成本的同价会遭到压价竞争。这些假设改变后，行业集中度本身无法给出唯一价格。')+'</p></details></section>'+
+ '<div class="mg-bottom">'+(choice?['utility','effects','technology','cost','scale']:['competition','monopoly','variety','strategy']).map(key=>microLink(key)).join('　')+'　'+(choice?microLink('competition','接着复习 · 完全竞争 →'):microLink('factors','接着复习 · 要素价格与收入分配 →'))+'　'+microHomeLink+'</div>';
+}
+function microDetail(d){
+ const ts=mappedTopics(d),next=microUnits[microUnits.indexOf(d)+1];
+ const figs=lessons.figures.filter(f=>f.course==='micro'&&ts.some(t=>t.chapter===f.chapter&&t.topic===f.topic));
+ const cards=d.links.map(id=>mathById[id]),custom=microLabFor[d.id],first=custom?null:cards.find(v=>v.controls);
+ const paired=['utility','effects','technology','cost','scale'].includes(d.id)?'choices':['competition','monopoly','variety','strategy'].includes(d.id)?'structures':'';
+ return '<header class="mg-head"><p class="meta">'+esc(d.title)+' · 微观经济学</p><h1>'+esc(d.question)+'</h1><p>'+esc(d.assume)+'</p></header><div class="mg-reader"><aside>'+microStudyNav(d.id)+'</aside><article>'+
+ '<h2>从假设推到结论</h2><p class="mi-symbols">'+esc(microSymbols[d.id])+'</p><ol class="mg-steps">'+d.steps.map(([h,eq,p])=>'<li><h3>'+esc(h)+'</h3><div class="mg-eq">'+esc(eq)+'</div><p>'+esc(p)+'</p></li>').join('')+'</ol>'+
+ '<section class="mg-draw"><h2>自己画一遍</h2><p>'+esc(d.draw)+'</p></section>'+
+ (custom?microLab(custom):first?mathBox(first):'')+
+ '<section class="mi-use"><h2>'+esc(d.use[0])+'</h2><p>'+esc(d.use[1])+'</p></section><section class="mg-pick"><h2>随堂检验</h2><details><summary>'+esc(d.quiz[0])+'</summary><p>'+esc(d.quiz[1])+'</p></details></section>'+
+ (paired?'<div class="mg-cross">'+microLink(paired,paired==='choices'?'对照家庭与企业的两张选择图 →':'对照四类市场与同条件数值算例 →')+'</div>':'')+
+ cards.filter(v=>v!==first).map(v=>'<details class="mi-coverage"><summary>'+esc(v.title)+'</summary>'+mathBox(v)+'</details>').join('')+
+ (figs.length?'<details class="mi-coverage"><summary>对照课堂图表（'+figs.length+' 幅）</summary>'+figureCard(figs)+'</details>':'')+microChecklist(d)+
+ '<nav class="mg-bottom">'+microHomeLink+(d.id==='scale'?'　'+microLink('choices','接着比较 · 家庭与企业 →'):d.id==='strategy'?'　'+microLink('structures','接着比较 · 四种市场结构 →'):next?'　'+microLink(next.id,'接着复习 · '+next.title+' →'):'')+'</nav></article></div>';
+}
+function microGuide(key){
+ const d=Object.hasOwn(microByKey,key)?microByKey[key]:null,pair=key==='choices'||key==='structures';
+ document.title=(d?d.title:pair?'微观对照分析':'微观复习总览')+' · 经济学复习本';
+ main.innerHTML='<div class="mg mi"><div class="breadbar breadcrumb"><a href="#home">首页</a>　/　'+(d||pair?microHomeLink:'微观经济学')+'</div>'+(d?microDetail(d):pair?microComparison(key):microGuideHome())+'</div>'+foot;
+ main.querySelectorAll('[data-mi-lab]').forEach(drawMicroLab);renderUnitMath();window.scrollTo(0,0);
+}
+function indexMicroGuide(){
+ addItem('micro','note','微观经济学 · 复习总览','消费 生产 均衡 弹性 家庭选择 企业选择 市场结构 福利','微观经济学 · 复习主线',{url:microURL()});
+ for(const d of microUnits)addItem('micro','note',d.title+' · '+d.question,[d.assume,...d.steps.flat(),d.draw,...d.use,...d.quiz].join(' '),'微观经济学 · 模型复习',{url:microURL(d.id)});
+ addItem('micro','note','消费者与生产者对照','效用最大化 成本最小化 MRS MRTS 补偿需求 条件要素需求','微观经济学 · 重点对照',{url:microURL('choices')});
+ addItem('micro','note','完全竞争与不完全竞争对照','垄断竞争 寡头 古诺 伯特兰 斯塔克尔伯格 福利 无谓损失','微观经济学 · 重点对照',{url:microURL('structures')});
+}
+
 function indexMath(){
+ indexMicroGuide();
  indexMacroGuide();
  for(const v of allMath){addItem(v.course,'note',v.title,[v.assume,...v.searchSteps,v.take].join(' '),courses[v.course].name+' · '+(v.controls?'交互图解':'数理推导')+' · P'+v.page,{url:readURL(v.course,v.chapter-1)+'/math-'+v.id});}
  for(const f of lessons.figures){addItem(f.course,'note',f.title,'讲义图表 '+f.title,courses[f.course].name+' · 讲义原图 P'+f.p,{url:readURL(f.course,f.chapter-1)+'/fig-'+f.id});}
@@ -1353,10 +1796,10 @@ function catalog(k){
   const page=k==='bridge'?'三科对读':'<span><span class="filename">'+esc(getSource(k))+' · </span>P'+ch.start+(ch.end===ch.start?'':'–'+ch.end)+'</span>';
   return '<a class="toc-item" href="'+readURL(k,i)+'"><span class="seq">'+(k==='bridge'?'专题':'单元')+' '+String(i+1).padStart(2,'0')+'</span><strong>'+esc(ch.title)+(completed.has(doneId(k,i))?' ✓':'')+'</strong><span class="pagecol">'+page+'<span aria-hidden="true">↗</span></span></a>';
  }).join('');
- return (k==='macro'?macroCatalogLink():k==='finance'?financeNav():'')+'<div class="section-head"><h2>课程目录</h2><label>选择栏目　<select id="catalog-course" aria-label="选择目录栏目">'+options(k)+'</select></label></div><div class="toc-head"><span>章节标题</span><span>'+(k==='bridge'?'对读范围':'来源页码')+'</span></div>'+rows;
+ return (k==='micro'?'<div class="mg-entry">'+microHomeLink+'</div>':k==='macro'?macroCatalogLink():k==='finance'?financeNav():'')+'<div class="section-head"><h2>课程目录</h2><label>选择栏目　<select id="catalog-course" aria-label="选择目录栏目">'+options(k)+'</select></label></div><div class="toc-head"><span>章节标题</span><span>'+(k==='bridge'?'对读范围':'来源页码')+'</span></div>'+rows;
 }
 function home(k){
- const cards=keys.map(c=>'<a href="'+(c==='macro'?macroURL():readURL(c,0))+'" class="course-card" data-course="'+c+'"><span class="course-title">'+courses[c].name+'</span><p>'+courses[c].desc+'</p><span class="more">'+(c==='bridge'?'进入专题':'进入课程')+' →</span></a>').join('');
+ const cards=keys.map(c=>'<a href="'+(c==='micro'?microURL():c==='macro'?macroURL():readURL(c,0))+'" class="course-card" data-course="'+c+'"><span class="course-title">'+courses[c].name+'</span><p>'+courses[c].desc+'</p><span class="more">'+(c==='bridge'?'进入专题':'进入课程')+' →</span></a>').join('');
  main.innerHTML='<section class="hero"><div><h1>经济学课程复习本</h1><p>三门课，208 页课堂资料。按章节复习，也可以从一个问题读通三科。</p></div>'+heroGraph()+'</section><nav class="course-grid" aria-label="四个复习栏目">'+cards+'</nav><div class="atlas-home"><a href="#atlas/micro">图解与推导 →</a><span>调参数、比均衡，按讲义页码查图和公式。</span></div><section class="catalog" id="catalog">' +catalog(k)+'</section>'+foot;
 }
 const supplements={
@@ -1378,7 +1821,7 @@ function ref(k,p){
 }
 function chapter(k,i){
  active={k,i};const ch=chapters[k][i],bridge=k==='bridge',url=readURL(k,i);
- const nav=keys.map(c=>'<a data-course="'+c+'" href="'+(c==='macro'?macroURL():c===k?url:readURL(c,0))+'" aria-current="'+(c===k)+'">'+courses[c].name+'</a>').join('');
+ const nav=keys.map(c=>'<a data-course="'+c+'" href="'+(c==='micro'?microURL():c==='macro'?macroURL():c===k?url:readURL(c,0))+'" aria-current="'+(c===k)+'">'+courses[c].name+'</a>').join('');
  const rail=chapters[k].map((c,j)=>'<a href="'+readURL(k,j)+'" '+(j===i?'aria-current="page"':'')+'>'+String(j+1).padStart(2,'0')+'　'+esc(c.title)+'</a>').join('');
  const sel=chapters[k].map((c,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(j+1)+'　'+esc(c.title)+'</option>').join('');
  const topics=ch.topics.map((t,j)=>{
@@ -1392,7 +1835,7 @@ function chapter(k,i){
  const done=completed.has(doneId(k,i));
  const cross=bridge?'<div class="refs">'+ch.refs.map(r=>ref(r.course,r.p)).join('')+'</div>':'';
  const summary=ch.summary?'<aside id="summary" class="summary-box"><strong>学习总结</strong>'+esc(ch.summary)+'</aside>':'';
- main.innerHTML='<div class="breadbar breadcrumb"><a href="#home">首页</a>　/　<a href="#atlas/'+(k==='bridge'?'micro':k)+'">图解与推导</a>　/　<a href="#toc/'+k+'">'+courses[k].name+'目录</a></div><nav class="course-switch" aria-label="切换栏目">'+nav+'</nav><div class="reader" data-course="'+k+'"><aside class="rail"><h2>'+courses[k].name+'</h2><nav aria-label="本栏章节">'+rail+'</nav></aside><article class="read-main"><label class="mobile-chapters">本栏章节<select id="jump-chapter">'+sel+'</select></label><header class="chapter-head"><p class="meta">'+meta+'</p><h1>'+esc(ch.title)+'</h1><p class="lead">'+esc(ch.lead)+'</p>'+cross+'<div class="actions"><a href="'+url+'/check">本章自测</a><button id="mark-chapter" aria-pressed="'+done+'">'+(done?'✓ 已复习':'标记已复习')+'</button></div></header>'+(k==='macro'?macroChapterEntry(i):k==='finance'&&i===0?financeNav():'')+'<div id="chapter-focus">'+studyFocus(k,i)+'</div><div class="topics">'+topics+'</div>'+supplement(k,ch)+summary+lab(k,ch)+'<section class="self-check" id="check"><h2>本章自测</h2><p class="minor">先独立作答，再展开题目核对思路。</p>'+questions+'</section><nav class="pager" aria-label="相邻章节">'+prev+next+'</nav></article></div>'+foot;
+ main.innerHTML='<div class="breadbar breadcrumb"><a href="#home">首页</a>　/　<a href="#atlas/'+(k==='bridge'?'micro':k)+'">图解与推导</a>　/　<a href="#toc/'+k+'">'+courses[k].name+'目录</a></div><nav class="course-switch" aria-label="切换栏目">'+nav+'</nav><div class="reader" data-course="'+k+'"><aside class="rail"><h2>'+courses[k].name+'</h2><nav aria-label="本栏章节">'+rail+'</nav></aside><article class="read-main"><label class="mobile-chapters">本栏章节<select id="jump-chapter">'+sel+'</select></label><header class="chapter-head"><p class="meta">'+meta+'</p><h1>'+esc(ch.title)+'</h1><p class="lead">'+esc(ch.lead)+'</p>'+cross+'<div class="actions"><a href="'+url+'/check">本章自测</a><button id="mark-chapter" aria-pressed="'+done+'">'+(done?'✓ 已复习':'标记已复习')+'</button></div></header>'+(k==='micro'?microChapterEntry(i):k==='macro'?macroChapterEntry(i):k==='finance'&&i===0?financeNav():'')+'<div id="chapter-focus">'+studyFocus(k,i)+'</div><div class="topics">'+topics+'</div>'+supplement(k,ch)+summary+lab(k,ch)+'<section class="self-check" id="check"><h2>本章自测</h2><p class="minor">先独立作答，再展开题目核对思路。</p>'+questions+'</section><nav class="pager" aria-label="相邻章节">'+prev+next+'</nav></article></div>'+foot;
  updateLab();
  renderUnitMath();
 }
@@ -1421,6 +1864,7 @@ function updateLab(){
 }
 function route(){
  const parts=location.hash.slice(1).split('/');
+ if(parts[0]==='micro'){microGuide(parts[1]);return;}
  if(parts[0]==='macro'){macroGuide(parts[1]);return;}
  if(parts[0]==='atlas'){atlas(['micro','macro','finance'].includes(parts[1])?parts[1]:'micro');return;}
  if(parts[0]==='read'&&isCourse(parts[1])&&safeNumber(parts[2],1,chapters[parts[1]].length)){
