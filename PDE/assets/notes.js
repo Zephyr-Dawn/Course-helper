@@ -508,36 +508,242 @@ window.addEventListener("afterprint", () => {
 });
 byId("print")?.addEventListener("click", () => window.print());
 
-const readerMenu = document.querySelector(".reader-menu");
-if (readerMenu) {
+function setupReader(menu) {
+  const root = document.documentElement;
+  const top = document.querySelector(".top");
+  const bar = top.querySelector(".bar");
+  const aside = menu.closest("aside");
+  const main = document.querySelector("main");
+  const chapter = main.querySelector(".chapter");
+  const panel = menu.querySelector(".menu-panel");
   const mobile = window.matchMedia("(max-width: 870px)");
-  const adaptMenu = () => { readerMenu.open = !mobile.matches; };
+  const storagePrefix = "course-helper.pde.reader.";
+  function preference(name) {
+    try { return localStorage.getItem(storagePrefix + name) === "1"; }
+    catch { return false; }
+  }
+  function save(name, enabled) {
+    try { localStorage.setItem(storagePrefix + name, enabled ? "1" : "0"); }
+    catch { /* Private and file-based contexts can still use the controls. */ }
+  }
+  let collapsed = preference("collapsed");
+  let largeType = preference("large-type");
+
+  function keepReadingPosition(change) {
+    if (!chapter || window.scrollY <= top.offsetHeight) { change(); return; }
+    const edge = top.getBoundingClientRect().bottom + 12;
+    const blocks = chapter.querySelectorAll("h1,h2,h3,p,.formula,figure,li,summary");
+    let anchor;
+    for (const block of blocks) {
+      const box = block.getBoundingClientRect();
+      if (box.height && box.bottom >= edge && box.top < window.innerHeight) {
+        anchor = block;
+        break;
+      }
+    }
+    if (!anchor) { change(); return; }
+    const before = anchor.getBoundingClientRect().top;
+    root.classList.add("anchored-reflow");
+    change();
+    window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+    requestAnimationFrame(() => root.classList.remove("anchored-reflow"));
+  }
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "reader-menu-toggle";
+  toggle.innerHTML = '<span class="panel-glyph" aria-hidden="true"></span><span class="toggle-label">目录</span>';
+  bar.prepend(toggle);
+  const label = toggle.querySelector(".toggle-label");
+  const tools = document.createElement("div");
+  tools.className = "reader-actions";
+  bar.append(tools);
+  let locationLabel;
+  let meter;
+  if (chapter) {
+    locationLabel = document.createElement("span");
+    locationLabel.className = "reading-location";
+    bar.insertBefore(locationLabel, tools);
+    const font = document.createElement("button");
+    font.type = "button";
+    font.className = "type-toggle";
+    font.textContent = "大字";
+    font.title = "切换正文与公式字号";
+    font.setAttribute("aria-label", "大字阅读");
+    tools.append(font);
+    function applyType() {
+      root.classList.toggle("large-type", largeType);
+      font.setAttribute("aria-pressed", String(largeType));
+    }
+    applyType();
+    font.addEventListener("click", () => keepReadingPosition(() => {
+      largeType = !largeType;
+      applyType();
+      save("large-type", largeType);
+      fitInlineMath();
+      scheduleMark();
+    }));
+    const print = byId("print");
+    if (print) tools.append(print);
+    meter = document.createElement("progress");
+    meter.className = "reading-progress";
+    meter.max = 100;
+    meter.value = 0;
+    meter.setAttribute("aria-label", "本页阅读位置");
+    top.append(meter);
+  }
+
+  const drawer = document.createElement("dialog");
+  drawer.id = "reader-drawer";
+  drawer.className = "reader-drawer";
+  drawer.setAttribute("aria-labelledby", "drawer-heading");
+  drawer.innerHTML = '<div class="drawer-head"><h2 id="drawer-heading">学习目录</h2><button type="button" class="drawer-close" aria-label="关闭目录">关闭</button></div>';
+  document.body.append(drawer);
+  drawer.querySelector(".drawer-close").addEventListener("click", () => drawer.close());
+  drawer.addEventListener("click", event => {
+    if (event.target !== drawer) return;
+    const rect = drawer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) drawer.close();
+  });
+  drawer.addEventListener("close", () => {
+    root.classList.remove("drawer-open");
+    syncToggle();
+  });
+  panel.addEventListener("click", event => {
+    const anchor = event.target.closest("a");
+    if (!drawer.open || !anchor) return;
+    drawer.close();
+    if (anchor.getAttribute("href").startsWith("#")) {
+      const target = byId(anchor.hash.slice(1));
+      if (target) {
+        if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    }
+  });
+
+  function syncToggle() {
+    const open = mobile.matches ? drawer.open : !collapsed;
+    const text = open ? "收起目录" : "展开目录";
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", text);
+    toggle.title = text;
+    label.textContent = mobile.matches ? "目录" : text;
+  }
+  aside.id = "reader-sidebar";
+  function adaptMenu() {
+    if (drawer.open) drawer.close();
+    menu.open = true;
+    const compact = mobile.matches;
+    root.classList.toggle("sidebar-collapsed", !compact && collapsed);
+    aside.inert = compact || collapsed;
+    if (compact) drawer.append(panel);
+    else menu.append(panel);
+    toggle.setAttribute("aria-controls", compact ? drawer.id : aside.id);
+    if (compact) toggle.setAttribute("aria-haspopup", "dialog");
+    else toggle.removeAttribute("aria-haspopup");
+    syncToggle();
+  }
+  toggle.addEventListener("click", () => {
+    if (mobile.matches) {
+      drawer.showModal();
+      root.classList.add("drawer-open");
+      syncToggle();
+    } else {
+      collapsed = !collapsed;
+      save("collapsed", collapsed);
+      keepReadingPosition(adaptMenu);
+    }
+  });
+  root.classList.add("reader-enhanced");
   adaptMenu();
   mobile.addEventListener("change", adaptMenu);
-  readerMenu.addEventListener("click", event => {
-    if (mobile.matches && event.target.closest("a")) readerMenu.open = false;
+  window.addEventListener("pagehide", () => { if (drawer.open) drawer.close(); });
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    collapsed = preference("collapsed");
+    largeType = preference("large-type");
+    if (chapter) {
+      root.classList.toggle("large-type", largeType);
+      tools.querySelector(".type-toggle").setAttribute("aria-pressed", String(largeType));
+    }
+    adaptMenu();
+    scheduleMark();
   });
-  const sections = [...readerMenu.querySelectorAll('.page-map a[href^="#"]')]
-    .map(anchor => ({ anchor, section: byId(anchor.hash.slice(1)) }))
-    .filter(entry => entry.section);
-  if (sections.length) {
-    let queued = false;
-    function markSection() {
-      let current = null;
-      for (const entry of sections) {
-        if (entry.section.getBoundingClientRect().top <= 135) current = entry;
-      }
-      for (const entry of sections) {
-        if (entry === current) entry.anchor.setAttribute("aria-current", "location");
-        else entry.anchor.removeAttribute("aria-current");
-      }
-      queued = false;
+
+  const sections = [...panel.querySelectorAll('.page-map a[href^="#"]')]
+    .map(anchor => ({ anchor, target: byId(anchor.hash.slice(1)) }))
+    .filter(entry => entry.target);
+  const title = chapter?.querySelector("h1")?.textContent.trim() || "";
+  let current;
+  let queued = false;
+  function mark() {
+    queued = false;
+    if (!chapter) return;
+    const edge = top.offsetHeight + 66;
+    let next = null;
+    for (const section of sections) {
+      if (section.target.getBoundingClientRect().top <= edge) next = section;
     }
-    function scheduleMark() {
-      if (!queued) { queued = true; requestAnimationFrame(markSection); }
+    if (next !== current) {
+      current?.anchor.removeAttribute("aria-current");
+      next?.anchor.setAttribute("aria-current", "location");
+      current = next;
+      locationLabel.textContent = next ? next.anchor.textContent : title;
     }
-    window.addEventListener("scroll", scheduleMark, { passive: true });
-    window.addEventListener("resize", scheduleMark);
-    markSection();
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    meter.value = range > 0 ? Math.max(0, Math.min(100, 100 * window.scrollY / range)) : 100;
   }
+  function scheduleMark() {
+    if (!queued) { queued = true; requestAnimationFrame(mark); }
+  }
+
+  // MathML is atomic inside a line. Give only an oversized expression its own
+  // scroll area, preserving native math layout and normal wrapping elsewhere.
+  const inlineMath = [...main.querySelectorAll('math[display="inline"]')].filter(
+    math => !math.closest(".table-wrap,.formula")
+  );
+  function fitInlineMath() {
+    for (const math of inlineMath) {
+      if (!math.getClientRects().length) continue;
+      const block = math.closest("p,li,h1,h2,h3,h4,summary,figcaption,label,td,th");
+      if (!block) continue;
+      const parent = math.parentElement;
+      const wide = math.getBoundingClientRect().width > block.clientWidth;
+      if (parent.classList.contains("wide-inline")) {
+        if (!wide) parent.replaceWith(math);
+        continue;
+      }
+      if (!wide) continue;
+      const wrapper = document.createElement("span");
+      wrapper.className = "wide-inline";
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute("role", "region");
+      wrapper.setAttribute("aria-label", "可横向滚动的公式");
+      math.before(wrapper);
+      wrapper.append(math);
+    }
+  }
+  if (chapter) {
+    window.addEventListener("scroll", scheduleMark, { passive: true });
+    const observer = new ResizeObserver(() => {
+      fitInlineMath();
+      updateFormulaFocus();
+      scheduleMark();
+    });
+    observer.observe(chapter);
+    document.addEventListener("toggle", event => {
+      if (event.target.open && chapter.contains(event.target)) {
+        fitInlineMath();
+        scheduleMark();
+      }
+    }, true);
+  }
+  mark();
+}
+
+const readerMenu = document.querySelector(".reader-menu");
+if (readerMenu && typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) {
+  setupReader(readerMenu);
 }
