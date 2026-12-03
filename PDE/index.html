@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="偏微分方程离线学习讲义，按课程顺序收录基础知识、行波法和分离变量法。">
+  <meta name="description" content="偏微分方程离线学习讲义，按课程顺序收录基础知识、行波法、分离变量法和常微分方程的级数解法。">
   <title>偏微分方程学习笔记</title>
   <link rel="stylesheet" href="assets/notes.css">
   <script defer src="assets/notes.js"></script>
@@ -17,7 +17,7 @@
     </div>
   </header>
   <div class="layout">
-    <aside>
+    <aside><details class="reader-menu" open><summary>浏览目录</summary><div class="menu-panel">
       <nav class="contents" aria-label="课程目录">
         <h2>目录</h2>
         <ul>
@@ -25,18 +25,20 @@
 <li><a href="chapters/basics.html">第一章　基础知识</a></li>
 <li><a href="chapters/waves.html">第二章　行波法</a></li>
 <li><a href="chapters/separation.html">第三章　分离变量法</a></li>
+<li><a href="chapters/series-method.html">第三章番外　级数法</a></li>
+<li><a href="chapters/drum.html">第四周　特殊函数</a></li>
 <li><a href="chapters/laplacian.html">附录　坐标变换</a></li>
 <li><a href="chapters/review.html">自测与速查</a></li>
         </ul>
       </nav>
-    </aside>
+</div></details></aside>
     <main id="main-content" tabindex="-1">
 
       <section class="hero" id="overview" aria-labelledby="title">
   <div>
     <h1 id="title">偏微分方程</h1>
-    <p>按课程顺序学习方程建模、行波传播与特征函数展开。每章配推导、例题和自测入口。</p>
-    <a class="button primary" href="#course-index">查看课程索引</a>
+    <p>从方程、边界和初值出发，逐步推导行波、分离变量和特殊函数解。</p>
+    <div class="hero-actions"><a class="button primary" href="chapters/drum.html">学习本讲 · 圆形鼓膜</a><a class="button" href="#course-index">课程索引</a></div>
   </div>
   <canvas id="hero-plot" aria-hidden="true"></canvas>
 </section>
@@ -63,7 +65,7 @@
     </li>
     <li>
       <h3><a href="chapters/separation.html">第三章　分离变量法</a></h3>
-      <p><strong>本周重点。</strong> 先用边界条件求空间模态，再分别处理初始数据、方程源项和非零边界。</p>
+      <p>先用边界条件求空间模态，再分别处理初始数据、方程源项和非零边界。</p>
       <ol class="index-links">
         <li><a href="chapters/separation.html#separation-flow">三类题型流程对照</a></li>
         <li><a href="chapters/separation.html#sturm-liouville">预备　Sturm–Liouville 固有值问题</a></li>
@@ -72,20 +74,37 @@
         <li><a href="chapters/separation-boundary.html">3.2　非齐次边界条件</a><span class="topic-detail">时变端点、边界齐次化与静态解</span><span class="topic-detail"><a href="chapters/separation-boundary.html#multi-mode-example">多模态综合例</a></span></li>
       </ol>
     </li>
+    <li>
+      <h3><a href="chapters/series-method.html">第三章番外　常微分方程的级数解法</a></h3>
+      <p><strong>第四周 · 11 月 30 日课堂。</strong> 对齐同次幂求递推，再看正则奇点如何决定解的首项。</p>
+      <ol class="index-links">
+        <li><a href="chapters/series-method.html">先判中心　普通幂级数还是 Frobenius？</a><span class="topic-detail">同一道题换中心，两套通用步骤</span></li>
+        <li><a href="chapters/series.html">常点　从初值到幂级数</a><span class="topic-detail">两道手写例题、换中心与<a href="chapters/series.html#series-lab">截断误差实验</a></span></li>
+        <li><a href="chapters/frobenius.html">正则奇点　Frobenius 法</a><span class="topic-detail">指标方程、整数差与<a href="chapters/frobenius.html#last-board">板书末题续算</a></span></li>
+        <li><a href="chapters/series-applications.html">应用选读　球内稳态与圆盘传热</a><span class="topic-detail">Legendre 多项式、Bessel 函数与边界条件</span></li>
+      </ol>
+    </li>
+    <li><h3><a href="chapters/drum.html">第四周　特殊函数与分离变量</a></h3>
+      <p>12 月 3 日课堂。用圆膜的振动和实心球的稳态温度追踪边界条件如何选出模态。</p>
+      <ol class="index-links"><li><a href="chapters/drum.html">圆形鼓膜与 Bessel 函数</a><span class="topic-detail"><a href="chapters/drum.html#drum-lab">节线实验</a></span></li>
+      <li><a href="chapters/sphere-heat.html">实心球与 Legendre 多项式</a><span class="topic-detail"><a href="chapters/sphere-heat.html#ball-lab">温度截面</a></span></li>
+      <li><a href="chapters/sphere-heat.html#comparison">两道题的解法规律对照</a></li></ol></li>
   </ol>
 </section>
 <div class="index-extra">
   <a href="chapters/laplacian.html"><strong>附录　拉普拉斯算子的坐标变换</strong><span>极坐标链式法则，球坐标通量推导</span></a>
-  <a href="chapters/review.html"><strong>自测与速查</strong><span>按题型选择解法，15 道可展开解析的练习</span></a>
+  <a href="chapters/review.html"><strong>自测与速查</strong><span>按题型选择解法，20 道可展开解析的练习</span></a>
 </div>
 <footer class="sources" id="sources">
   <h2>课程材料</h2>
-  <p>以下资料名称和页码供对照，原始文件可通过课程渠道获取。</p>
-  <p>2026-11-26 学习版 · 浙江大学 MATH2132F 偏微分方程</p>
+  <p>第四周学习版 · 浙江大学 MATH2132F 偏微分方程</p>
   <ul>
     <li>第一周讲义（<cite>2026w_PDEnotes_beamer_w1.pdf</cite>），PDF 第 8–51 页。</li>
     <li>第二周讲义（<cite>2026w_PDEnotes_beamer_w2.pdf</cite>），PDF 第 5–35 页。</li>
     <li>第三周讲义（<cite>2026w_PDEnotes_beamer_w3.pdf</cite>），PDF 第 1–63 页。</li>
+    <li>11 月 30 日课堂手写讲义（<cite>偏微分方程-2026-11-30第1-2节.pdf</cite>），两道常点例题与正则奇点推导见第 20–54、61–99 页。</li>
+    <li>级数法讲义（<cite>级数法.pdf</cite>），书页 188 起。第四周课件（<cite>pde_beamer_w4.pdf</cite>）补充 Airy、Legendre 与 Bessel 应用。</li>
+    <li>12 月 3 日课件（<cite>偏微分方程-2026-12-03第1-2节.pdf</cite>），圆形鼓膜第 15–75 页，实心球稳态温度与对照第 76–108 页。</li>
     <li>几道行波法例题（<cite>几道行波法例题.pdf</cite>），PDF 第 1–8 页。</li>
     <li>高维波动方程（<cite>高维波动方程.pdf</cite>），物理意义见 PDF 第 13–18 页。</li>
     <li>极坐标拉普拉斯推导（<cite>laplacian1_en.pdf</cite>）与球坐标拉普拉斯推导（<cite>laplacian1.pdf</cite>）。</li>

@@ -205,11 +205,47 @@ function renderFourier() {
   });
 }
 
+function renderSeries() {
+  const degree = byId("series-degree").valueAsNumber;
+  const probe = byId("series-probe").valueAsNumber;
+  const exact = x => 1 / Math.sqrt(1 - x * x / 4);
+  function partial(x) {
+    let sum = 1;
+    let term = 1;
+    for (let n = 0; n < degree; n += 2) {
+      term *= (n + 1) * x * x / (4 * (n + 2));
+      sum += term;
+    }
+    return sum;
+  }
+
+  const approximation = partial(probe);
+  const reference = exact(probe);
+  const error = Math.abs(approximation - reference);
+  const errorText = (probe === 0) ? "0" : (error < 1e-12 ? "小于 10⁻¹²" : "约 " + error.toPrecision(3));
+  byId("series-degree-value").value = degree;
+  byId("series-probe-value").value = probe.toFixed(2);
+  byId("series-reading").value = "在 x = " + probe.toFixed(2) + "，截断值约 " +
+    approximation.toFixed(5) + "，精确解约 " + reference.toFixed(5) + "，绝对误差" +
+    (probe === 0 ? "为 " : "") + errorText + "。";
+  drawChart(byId("series-plot"), {
+    xRange: [-1.95, 1.95], yRange: [-.1, 4.8], yLabel: "E(x)",
+    xTicks: [[-1.9, "−1.9"], [-1, "−1"], [0, "0"], [1, "1"], [1.9, "1.9"]],
+    yTicks: [[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]],
+    curves: [{ value: exact, color: colors.warm, dashed: true },
+      { value: partial, color: colors.green }],
+    dots: [{ x: probe, y: reference, color: colors.warm },
+      { x: probe, y: approximation, color: colors.green }]
+  });
+}
+
+byId("series-degree")?.addEventListener("input", renderSeries);
+byId("series-probe")?.addEventListener("input", renderSeries);
 byId("wave-t")?.addEventListener("input", renderWave);
 byId("fourier-n")?.addEventListener("input", renderFourier);
 
 const charts = [[renderHero, "hero-plot"], [renderWave, "wave-plot"],
-  [renderFourier, "fourier-plot"]];
+  [renderFourier, "fourier-plot"], [renderSeries, "series-plot"]];
 for (const [render, id] of charts) {
   const plot = byId(id);
   if (!plot) continue;
@@ -471,3 +507,37 @@ window.addEventListener("afterprint", () => {
   detailsToRestore = null;
 });
 byId("print")?.addEventListener("click", () => window.print());
+
+const readerMenu = document.querySelector(".reader-menu");
+if (readerMenu) {
+  const mobile = window.matchMedia("(max-width: 870px)");
+  const adaptMenu = () => { readerMenu.open = !mobile.matches; };
+  adaptMenu();
+  mobile.addEventListener("change", adaptMenu);
+  readerMenu.addEventListener("click", event => {
+    if (mobile.matches && event.target.closest("a")) readerMenu.open = false;
+  });
+  const sections = [...readerMenu.querySelectorAll('.page-map a[href^="#"]')]
+    .map(anchor => ({ anchor, section: byId(anchor.hash.slice(1)) }))
+    .filter(entry => entry.section);
+  if (sections.length) {
+    let queued = false;
+    function markSection() {
+      let current = null;
+      for (const entry of sections) {
+        if (entry.section.getBoundingClientRect().top <= 135) current = entry;
+      }
+      for (const entry of sections) {
+        if (entry === current) entry.anchor.setAttribute("aria-current", "location");
+        else entry.anchor.removeAttribute("aria-current");
+      }
+      queued = false;
+    }
+    function scheduleMark() {
+      if (!queued) { queued = true; requestAnimationFrame(markSection); }
+    }
+    window.addEventListener("scroll", scheduleMark, { passive: true });
+    window.addEventListener("resize", scheduleMark);
+    markSection();
+  }
+}
