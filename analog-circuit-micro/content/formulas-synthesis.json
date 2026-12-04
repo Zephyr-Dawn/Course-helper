@@ -1,0 +1,149 @@
+[
+  {
+    "id": "KS-01",
+    "section": "synthesis-s01",
+    "title": "圈出器件的工作区",
+    "tex": "g_{m,B}=\\frac{I_C}{V_T},\\quad g_{m,M}=\\frac{2I_D}{V_{OV}}",
+    "use": "从静态电流求增量跨导，作为后面每一级放大的起点。",
+    "conditions": "BJT 正向放大；长沟道增强型 MOS 强反型饱和。",
+    "pitfall": "先回代结电压或夹断条件，再采用小信号模型。",
+    "refs": [
+      "KF7-03",
+      "KF8-01",
+      "KF8-03"
+    ],
+    "pages": [
+      "ch07/38",
+      "ch08/10"
+    ]
+  },
+  {
+    "id": "KS-02",
+    "section": "synthesis-s02",
+    "title": "辨认六种基本接法",
+    "tex": "A_{v,\\mathrm{inv}}\\simeq-g_mR',\\quad A_{v,\\mathrm{fol}}\\simeq\\frac{g_mR'}{1+g_mR'}",
+    "use": "区分反相电压级、同相电流传输级和跟随级。",
+    "conditions": "中频、忽略体效应和输出电导，反相式假定发射极或源极交流接地；跟随式取大电流增益。",
+    "pitfall": "输入、输出端相对于交流参考点来判，电源在小信号图里属于交流地。",
+    "refs": [
+      "KF7-06",
+      "KF7-08",
+      "KF8-07",
+      "KF8-08"
+    ],
+    "pages": [
+      "ch07/32",
+      "ch08/24"
+    ]
+  },
+  {
+    "id": "KS-03",
+    "section": "synthesis-s03",
+    "title": "带上负载再算增益",
+    "tex": "G_v=\\frac{R_{i1}}{R_{\\rm sig}+R_{i1}}\\prod_k A_{vk,L}",
+    "use": "从信号源到末端负载逐级传递电压。",
+    "conditions": "单向中频级联，各级增益均按实际后级输入阻抗计算。",
+    "pitfall": "若各级已带载，不再把同一个分压因子乘一次。",
+    "refs": [
+      "KF7-05",
+      "KF7-09",
+      "KF8-09"
+    ],
+    "pages": [
+      "ch07/64",
+      "ch08/39"
+    ]
+  },
+  {
+    "id": "KS-04",
+    "section": "synthesis-s04",
+    "title": "定位通带的两个边界",
+    "tex": "f_p=\\frac{1}{2\\pi R_{\\rm seen}C},\\quad C_{\\rm Mi}=(1-A_v)C_f",
+    "use": "先看耦合，再检查跨接电容与高阻节点。",
+    "conditions": "单时间常数关系；密勒近似中的增益是跨接电容两端节点之间的中频增益。",
+    "pitfall": "多个临近极点要解完整幅频方程，不能直接取其中一个。",
+    "refs": [
+      "KF10-04",
+      "KF10-06",
+      "KF10-07"
+    ],
+    "pages": [
+      "ch10/37",
+      "ch10/60"
+    ]
+  },
+  {
+    "id": "KS-05",
+    "section": "synthesis-s05",
+    "title": "判反馈与稳定裕度",
+    "tex": "T=AF,\\quad A_f=\\frac A{1+T},\\quad {\\rm PM}=180^\\circ+\\angle T(j\\omega_u)",
+    "use": "从反馈量的单位、接法和环路相位判别闭环行为。",
+    "conditions": "净输入定义为源输入减反馈量；相位裕度在环路增益幅值为 1 处读。",
+    "pitfall": "中频为负反馈不能保证高频稳定。",
+    "refs": [
+      "KF11-01",
+      "KF11-04",
+      "KF11-08"
+    ],
+    "pages": [
+      "ch11/23",
+      "ch11/38"
+    ]
+  },
+  {
+    "id": "KS-06",
+    "section": "synthesis-s06",
+    "title": "由输出摆幅推功耗",
+    "tex": "P_L=\\frac{V_p^2}{2R_L},\\quad P_{S,B}=\\frac{2V_{CC}V_p}{\\pi R_L},\\quad \\eta=\\frac{P_L}{P_S}",
+    "use": "从正弦峰值算有效值、供电功率、效率与管耗。",
+    "conditions": "第二式限理想乙类、对称双电源和纯电阻负载。",
+    "pitfall": "AB 类有静态耗电；实际整机效率还须计入前级和驱动。",
+    "refs": [
+      "KF12-02",
+      "KF12-03",
+      "KF12-04",
+      "KF12-06"
+    ],
+    "pages": [
+      "ch12/14",
+      "ch12/17"
+    ]
+  },
+  {
+    "id": "KS-07",
+    "section": "synthesis-s07",
+    "title": "算通一台放大器",
+    "tex": "G_M\\simeq-\\frac{R_G}{R_{\\rm sig}+R_G}\\frac{g_m R_D}{1+g_mR_S}",
+    "use": "在同一张原理图上标出静态电压、放大倍数、输入与输出极点和负载功率。",
+    "conditions": "缓冲驱动理想，输出跟随近似为 1；源电阻未旁路，忽略沟道长度调制。",
+    "pitfall": "源电阻控制电压级的电流；末级向负载供电的电流由另一对管提供。",
+    "refs": [
+      "KF8-07",
+      "KF10-02",
+      "KF12-07"
+    ],
+    "pages": [
+      "ch08/31",
+      "ch10/68",
+      "ch12/19"
+    ]
+  },
+  {
+    "id": "KS-08",
+    "section": "synthesis-s08",
+    "title": "用实验定位故障",
+    "tex": "|G(f)|\\simeq\\frac{|G_M|}{\\sqrt{1+(f_L/f)^2}\\sqrt{1+(f/f_H)^2}}",
+    "use": "用两个独立的一阶网络预测测试点的幅度，并区分电压变化与负载电流变化。",
+    "conditions": "工作点、小信号条件、理想隔离驱动均与整机算例相同。",
+    "pitfall": "实验显示线性正弦稳态；削顶、交越和温漂要另用大信号模型判断。",
+    "refs": [
+      "KF10-01",
+      "KF10-02",
+      "KF12-01"
+    ],
+    "pages": [
+      "ch10/9",
+      "ch12/13"
+    ]
+  }
+]

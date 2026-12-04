@@ -10,9 +10,10 @@
 
   /* ---------- 学习记录 ---------- */
   const KEY = 'ac2-review-v1';
+  const readingUnits = [...D.chapters, D.synthesis];
   const EX_IDS = new Set(D.exercises.map(e => e.id));
-  const SEC_IDS = new Set(D.chapters.flatMap(c => c.sections.map(s => s.id)));
-  const CH_IDS = new Set(D.chapters.map(c => c.id));
+  const SEC_IDS = new Set(readingUnits.flatMap(c => c.sections.map(s => s.id)));
+  const CH_IDS = new Set(readingUnits.map(c => c.id));
   function blank() { return { v: 1, ex: {}, fav: [], chDone: {}, quiz: {}, font: 17, last: '' }; }
   function clean(s) {
     const o = blank();
@@ -120,7 +121,7 @@
   function renderNav() {
     const r = location.hash || '#/home';
     let h = '<h4>开始</h4>' + link('#/home', '学习导览') +
-      link('#/topics', '专题索引', D.meta.counts.sections) + link('#/atlas', '讲义完整原页') + '<h4>讲义</h4>' + D.chapters.map(c => link('#/ch/' + c.id, c.title, S.chDone[c.id] ? '✓' : '')).join('') +
+      link('#/topics', '专题索引', D.meta.counts.sections) + link('#/atlas', '讲义完整原页') + '<h4>讲义</h4>' + readingUnits.map(c => link('#/ch/' + c.id, c.title, S.chDone[c.id] ? '✓' : '')).join('') +
       '<h4>练习</h4>' + link('#/ex', '习题总览', D.exercises.length) +
       D.sets.map(s => link('#/ex/set/' + s.name, (s.chapter ? s.chapter + ' · ' : '') + s.title, s.count)).join('') +
       link('#/quiz', '概念快测', D.quizzes.length) +
@@ -133,26 +134,47 @@
     }
   }
   $('#menu-btn').onclick = () => { const o = document.body.classList.toggle('nav-open'); $('#menu-btn').setAttribute('aria-expanded', o); };
-  nav.addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('nav-open'); });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { document.body.classList.remove('nav-open'); $('#menu-btn').setAttribute('aria-expanded', 'false'); } });
 
   function setToc(items) {
     toc.innerHTML = items.length ? '<div class="muted" style="font-weight:600;margin:0 6px 6px">本页目录</div>' +
       items.map(i => `<a href="${i.href}" class="l${i.level}" data-tid="${i.id}">${esc(i.title)}</a>`).join('') : '';
+    scrollSpy();
   }
-  let spy = null;
+  let spyEntries = [], spyFrame = 0, currentEntry = null;
+  function updateActiveHeading() {
+    spyFrame = 0;
+    if (!spyEntries.length) return;
+    const top = document.querySelector('.topbar').getBoundingClientRect().bottom + 30;
+    // Headings are in document order. A large jump can cross many sections in one frame.
+    let lo = 0, hi = spyEntries.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (spyEntries[mid].target.getBoundingClientRect().top <= top) lo = mid + 1;
+      else hi = mid;
+    }
+    const entry = spyEntries[Math.max(0, lo - 1)].link;
+    if (entry === currentEntry) return;
+    if (currentEntry) { currentEntry.classList.remove('on'); currentEntry.removeAttribute('aria-current'); }
+    entry.classList.add('on'); entry.setAttribute('aria-current', 'location'); currentEntry = entry;
+  }
+  function scheduleHeading() {
+    if (!spyFrame) spyFrame = requestAnimationFrame(updateActiveHeading);
+  }
   function scrollSpy() {
-    if (spy) spy.disconnect();
-    const hs = $$('#main h2[id], #main h3[id]');
-    if (!hs.length || !('IntersectionObserver' in window)) return;
-    spy = new IntersectionObserver(ents => {
-      ents.forEach(en => { if (en.isIntersecting) { $$('#toc a').forEach(a => a.classList.toggle('on', a.dataset.tid === en.target.id)); } });
-    }, { rootMargin: '-60px 0px -70% 0px' });
-    hs.forEach(h => spy.observe(h));
+    currentEntry = null;
+    spyEntries = $$('#toc a[data-tid]').map(link => ({link, target: document.getElementById(link.dataset.tid)}))
+      .filter(entry => entry.target && main.contains(entry.target));
+    scheduleHeading();
   }
+  window.addEventListener('scroll', scheduleHeading, {passive:true});
+  window.addEventListener('resize', scheduleHeading);
+  if (window.ResizeObserver) new ResizeObserver(scheduleHeading).observe(main);
 
   /* ---------- 视图 ---------- */
   const counts = D.meta.counts;
   const chapterInfo = {
+    synthesis: ['综合专题', '从晶体管到整机', [1, 2, 5, 7, 8]],
     ch06: ['二极管', '从导通假设到整流、稳压与限幅', [5,7,8,9]],
     ch07: ['三极管 BJT', '从两个 PN 结到偏置、负载线与共射放大', [2,3,7,5,10]],
     ch08: ['场效应管 MOS', '从反型沟道到夹断、跨导与共源放大', [2,3,4,10,6,11]],
@@ -175,6 +197,7 @@
       <div class="course-grid">${D.chapters.map(c => `<section class="course-entry"><div class="entry-head"><span>第 ${c.num} 章</span><small>${topics(c).length} 个专题</small></div>
         <h3><a href="#/ch/${c.id}">${chapterInfo[c.id][0]}</a></h3><p>${chapterInfo[c.id][1]}</p>
         <div class="entry-links"><a href="#/topics/${c.id}">专题目录</a><a href="#/ch/${c.id}">阅读本章</a></div></section>`).join('')}</div>
+      <section class="syn-entry"><div><h2>综合专题 · 从晶体管到整机</h2><p>沿一张原理图，从静态偏置算到 8 Ω 负载的输出功率。</p></div><a href="#/ch/synthesis">阅读综合专题 →</a></section>
       <div class="home-heading"><h2>器件动画</h2><a href="#/labs">查看全部实验</a></div>
       <div class="device-links"><div><h3>三极管为什么能放大？</h3><a href="#/ch/ch07/motion-bjt">看负载线上的工作点</a><a href="#/ch/ch07/scope-bjt">看共射输入与输出的波形</a></div>
       <div><h3>MOS 管夹断后为何还有电流？</h3><a href="#/ch/ch08/motion-mos">看沟道与漏极电流</a><a href="#/ch/ch08/scope-mos">看共源输入与输出的波形</a></div></div>
@@ -183,10 +206,10 @@
     setToc([]);
   }
   function viewTopics(id) {
-    const chapters = id ? D.chapters.filter(c=>c.id===id) : D.chapters;
+    const chapters = id ? readingUnits.filter(c=>c.id===id) : readingUnits;
     if (!chapters.length) return viewNotFound();
     main.innerHTML = `<h1>专题索引</h1><p class="lead">按要解决的问题选一节，进入正文即可看到核心公式、成立条件和对应讲义页。</p>
-      <div class="quick-links"><a href="#/topics">全部章节</a>${D.chapters.map(c=>`<a href="#/topics/${c.id}">${chapterInfo[c.id][0]}</a>`).join('')}</div>` +
+      <div class="quick-links"><a href="#/topics">全部章节</a>${readingUnits.map(c=>`<a href="#/topics/${c.id}">${chapterInfo[c.id][0]}</a>`).join('')}</div>` +
       chapters.map(c=>`<h2 id="topics-${c.id}">${esc(c.title)}</h2><div class="topic-list">${topics(c).map(topic=>
         `<a href="#/ch/${c.id}/${topic.id}"><b>${esc(topic.title)}</b><span>${esc(topic.focus)}</span></a>`).join('')}</div>`).join('');
     setToc(chapters.map(c=>({id:'topics-'+c.id, level:2, title:c.title, href:'#/topics/'+c.id})));
@@ -198,16 +221,17 @@
   }
 
   function viewChapter(id, anchor) {
-    const c = D.chapters.find(x => x.id === id);
+    const c = readingUnits.find(x => x.id === id);
     if (!c) return viewNotFound();
-    const i = D.chapters.indexOf(c);
-    const prev = D.chapters[i - 1], next = D.chapters[i + 1];
+    const i = readingUnits.indexOf(c);
+    const prev = readingUnits[i - 1], next = readingUnits[i + 1];
+    const collection = c === D.synthesis ? 'synthesis' : c.num;
     const exCount = D.exercises.filter(e => e.chapter === c.num).length;
     const set = D.sets.find(s => s.chapter === c.num);
     main.innerHTML = `<h1>${esc(c.title)}</h1>
       <div class="toolbar no-print"><button class="btn ${S.chDone[c.id] ? 'on' : ''}" id="ch-done">${S.chDone[c.id] ? '已标记掌握 ✓' : '标记本章已掌握'}</button>
       ${set ? `<a class="btn" href="#/ex/set/${set.name}">本章习题 ${exCount} 道</a>` : ''}
-      <a class="btn" href="#/formulas?ch=${c.num}">本章公式</a><button class="btn" id="print-all-btn">打印全部讲义</button></div>
+      <a class="btn" href="#/formulas?ch=${collection}">${c === D.synthesis ? '专题公式' : '本章公式'}</a><button class="btn" id="print-all-btn">打印全部讲义</button></div>
       <section class="chapter-path"><b>本章重点</b><div>${chapterLinks(c)}</div>
       <details><summary>展开本章 ${topics(c).length} 个专题</summary><div class="local-toc">${topics(c).map(s=>`<a href="#/ch/${c.id}/${s.id}">${esc(s.title)}</a>`).join('')}</div></details></section>
       <article class="chapter-body">${c.html}</article>
@@ -215,13 +239,14 @@
     $('#ch-done').onclick = () => { S.chDone[c.id] = !S.chDone[c.id]; if (!S.chDone[c.id]) delete S.chDone[c.id]; save(); route(); };
     $('#print-all-btn').onclick = printAll;
     setToc(c.sections.map(s => ({ id: s.id, level: s.level, title: s.title, href: `#/ch/${c.id}/${s.id}` })));
-    mountLabs(main); markFavs(main); DeviceMotion.mount(main); GainScope.mount(main); enableVectorZoom(main);
+    mountLabs(main); markFavs(main); SynthesisBench.mount(main); DeviceMotion.mount(main); GainScope.mount(main); enableVectorZoom(main);
     if (anchor) scrollToId(anchor);
   }
 
   function markFavs(root) {
     $$('.fav-btn', root).forEach(b => {
       const on = S.fav.includes(b.dataset.fav);
+      b.setAttribute('aria-pressed', String(on));
       b.classList.toggle('on', on); b.textContent = on ? '★' : '☆';
       b.onclick = () => { toggleFav(b.dataset.fav); markFavs(root); };
     });
@@ -304,23 +329,25 @@
   function chTitle(n) { const c = D.chapters.find(x => x.num === n); return c ? c.title : '第 ' + n + ' 章'; }
   function viewFormulas(focus, q) {
     const chs = [...new Set(D.formulas.map(f => f.chapter))];
-    const want = Number(new URLSearchParams(q || '').get('ch')) || 0;
+    const group = new URLSearchParams(q || '').get('ch');
+    const want = group === 'synthesis' ? group : Number(group) || 0;
+    const filterValue = b => b.dataset.ch === 'synthesis' ? 'synthesis' : Number(b.dataset.ch);
     main.innerHTML = `<h1>重点公式速查</h1><p class="lead">只收反复用到的关系。每条写清用途、适用条件和易错点；完整推导与例题点“正文”回讲义。</p>
-      <div class="toolbar no-print"><button class="btn ${want ? '' : 'on'}" data-ch="0">全部 ${D.formulas.length}</button>${chs.map(n => `<button class="btn ${want === n ? 'on' : ''}" data-ch="${n}">第 ${n} 章 ${D.formulas.filter(f => f.chapter === n).length}</button>`).join('')}<button class="btn" id="fx-print">打印本页</button></div><div id="fx-list"></div>`;
+      <div class="toolbar no-print"><button class="btn ${want ? '' : 'on'}" data-ch="0">全部 ${D.formulas.length}</button>${chs.map(n => `<button class="btn ${want === n ? 'on' : ''}" data-ch="${n}">${n === 'synthesis' ? '综合专题' : '第 ' + n + ' 章'} ${D.formulas.filter(f => f.chapter === n).length}</button>`).join('')}<button class="btn" id="fx-print">打印本页</button></div><div id="fx-list"></div>`;
     const draw = n => {
       const L = D.formulas.filter(f => !n || f.chapter === n);
       $('#fx-list').innerHTML = L.map(f => `<div class="formula" id="formula-${f.id}"><h3>${esc(f.title)} <span class="chip">${f.id}</span></h3><div class="fx">${f.texHtml}</div>
         <dl><dt>用途</dt><dd>${f.useHtml}</dd><dt>条件</dt><dd>${f.condHtml}</dd><dt>易错</dt><dd>${f.pitfallHtml}</dd></dl>
         ${f.section ? `<p class="no-print" style="margin:4px 0 0;font-size:.88em"><a href="#/ch/${f.section.split('-')[0]}/${f.section}">正文 ${esc(sectionTitle(f.section))} →</a></p>` : ''}</div>`).join('');
-      $$('.toolbar [data-ch]').forEach(b => b.classList.toggle('on', Number(b.dataset.ch) === n));
+      $$('.toolbar [data-ch]').forEach(b => b.classList.toggle('on', filterValue(b) === n));
       setToc(L.map(f => ({ id: 'formula-' + f.id, level: 2, title: f.title, href: '#/formulas/' + f.id })));
     };
-    $$('.toolbar [data-ch]').forEach(b => b.onclick = () => draw(Number(b.dataset.ch)));
+    $$('.toolbar [data-ch]').forEach(b => b.onclick = () => draw(filterValue(b)));
     $('#fx-print').onclick = printCurrent;
     draw(want);
     if (focus) scrollToId('formula-' + focus);
   }
-  function sectionTitle(sid) { for (const c of D.chapters) for (const s of c.sections) if (s.id === sid) return s.title; return sid; }
+  function sectionTitle(sid) { for (const c of readingUnits) for (const s of c.sections) if (s.id === sid) return s.title; return sid; }
 
   function viewQuiz() {
     main.innerHTML = `<h1>概念快测</h1><p class="lead">点选一个选项即显示解释。每题对应一个容易混淆的概念。</p>
@@ -348,7 +375,7 @@
   function viewLabs(focus) {
     const L = window.LABS || {};
     const ids = Object.keys(L);
-    main.innerHTML = `<h1>互动实验</h1><div class="quick-links"><a href="#/ch/ch07/motion-bjt">三极管工作区动画</a><a href="#/ch/ch08/motion-mos">MOS 沟道动画</a><a href="#/ch/ch07/scope-bjt">共射波形实验</a><a href="#/ch/ch08/scope-mos">共源波形实验</a></div><p class="lead">每个实验都是理想化的解析模型：先预测，再拖动参数，看图和读数怎么变，最后回到正文对照条件。</p>` +
+    main.innerHTML = `<h1>互动实验</h1><div class="quick-links"><a href="#/ch/ch07/motion-bjt">三极管工作区动画</a><a href="#/ch/ch08/motion-mos">MOS 沟道动画</a><a href="#/ch/ch07/scope-bjt">共射波形实验</a><a href="#/ch/ch08/scope-mos">共源波形实验</a><a href="#/ch/synthesis/synthesis-s08">整机交流测量台</a></div><p class="lead">每个实验都是理想化的解析模型：先预测，再拖动参数，看图和读数怎么变，最后回到正文对照条件。</p>` +
       D.chapters.map(c => {
         const mine = ids.filter(id => L[id].chapter === c.num);
         return mine.length ? `<h2 id="labs-${c.id}">${esc(c.title)}</h2>` + mine.map(id => `<div class="lab-mount" data-lab="${id}"></div>`).join('') : '';
@@ -484,6 +511,7 @@
       default: viewNotFound();
     }
     fillImages(main); renderNav(); scrollSpy();
+    document.dispatchEvent(new Event('course:render'));
     if (!seg[2] && !(seg[0] === 'ex' && seg[1] && seg[1] !== 'set') && !(seg[0] === 'formulas' && seg[1]) && !(seg[0] === 'labs' && seg[1])) window.scrollTo(0, 0);
     if (seg[0] !== 'home') { S.last = h; save(); }
     main.focus({ preventScroll: true });
@@ -530,8 +558,8 @@
   function printCurrent() { expandAll(main); window.print(); }
   function printAll() {
     const box = $('#print-all');
-    box.innerHTML = D.chapters.map(c => `<section class="chapter"><h1>${esc(c.title)}</h1>${c.html}</section>`).join('');
-    fillImages(box); expandAll(box);
+    box.innerHTML = readingUnits.map(c => `<section class="chapter"><h1>${esc(c.title)}</h1>${c.html}</section>`).join('');
+    fillImages(box); expandAll(box); SynthesisBench.mount(box);
     $$('.lab-mount', box).forEach(m => (m.innerHTML = '<p class="muted">［互动实验：请在网页中使用］</p>'));
     document.body.classList.add('printing-all');
     window.print();

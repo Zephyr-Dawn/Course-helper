@@ -119,7 +119,7 @@ const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info 
     return { n: cards.length, leak: (txt.match(/\\[a-zA-Z]+|\$|<\/?[a-z]+|data:image|base64/g) || []).slice(0, 5), math: cards.filter(c => c.querySelector('dd .katex')).length,
       overflow: cards.filter(c => c.scrollWidth > c.clientWidth + 2).length };
   });
-  ok('52 formula cards', fx.n === 52, fx.n);
+  ok('60 formula cards including capstone', fx.n === 60, fx.n);
   ok('formula small text has no raw TeX/HTML', fx.leak.length === 0, fx.leak.join(' '));
   ok('formula small text math rendered', fx.math > 30, fx.math);
   ok('formula cards do not overflow', fx.overflow === 0, fx.overflow);
@@ -127,7 +127,7 @@ const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info 
   // 7. whole-site raw TeX leakage in chapters (text outside .katex containing $ or \cmd)
   const leaks = await page.evaluate(() => {
     const D = window.__APP__.D, out = [];
-    for (const c of D.chapters) {
+    for (const c of [...D.chapters, D.synthesis]) {
       const div = document.createElement('div'); div.innerHTML = c.html;
       div.querySelectorAll('.katex, code, pre').forEach(k => k.remove());
       const m = div.textContent.match(/.{0,20}(\$|\\(frac|mathrm|left|right|Omega|alpha|beta)).{0,20}/g);
@@ -175,7 +175,7 @@ const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info 
   const filled = await page.evaluate(() => ({ n: document.querySelectorAll('#print-all .chapter').length, cls: document.body.classList.contains('printing-all') }));
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   const cleared = await page.evaluate(() => document.getElementById('print-all').innerHTML === '' && !document.body.classList.contains('printing-all'));
-  ok('print-all builds 6 chapters then clears', filled.n === 6 && filled.cls && cleared, JSON.stringify(filled));
+  ok('print-all builds 6 chapters and capstone then clears', filled.n === 7 && filled.cls && cleared, JSON.stringify(filled));
 
   // 10. image zoom dialog
   await page.click('#main figure img.zoomable');
@@ -184,6 +184,21 @@ const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info 
   await page.keyboard.press('Escape');
   await page.waitForTimeout(200);
   ok('zoom dialog closes with Esc', !(await page.evaluate(() => document.getElementById('zoom-dlg').open)));
+
+  await page.click('#main .toolbar a[href="#/ch/synthesis"]');
+  await page.locator('.syn-bench').waitFor({state:'attached'});
+  ok('all capstone sections have a formula index', await page.locator('h2 + .section-guide').count() === 8);
+  await page.click('[data-pair="1"]');
+  ok('CB and CG diagrams visible as a pair', await page.locator('[data-topology="1"]:visible img').count() === 2 &&
+    await page.locator('[data-topology]:visible').count() === 1);
+  const power = () => page.locator('[data-reading="power"]').innerText().then(parseFloat);
+  const midPower = await power();
+  await page.click('[data-at="low"]');
+  const lowPower = await power();
+  await page.click('[data-at="reset"]');
+  await page.selectOption('[data-param="ohms"]', '16');
+  ok('cutoff and twice the load each halve power', Math.abs(midPower - 31.2) < 0.1 &&
+    Math.abs(lowPower - midPower / 2) < 0.1 && Math.abs(await power() - midPower / 2) < 0.1);
 
   ok('no console errors', errors.length === 0, errors.slice(0, 5).join(' | '));
   ok('no http(s) requests', requests.length === 0, requests.slice(0, 5).join(' '));
