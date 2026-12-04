@@ -15,6 +15,7 @@ SITE = Path(__file__).resolve().parent
 sys.path.insert(0, str(SITE / "src"))
 from mdconv import MathStore, md_to_html, inline_md as _inline_md  # noqa: E402
 
+from synthesis import assemble as assemble_synthesis
 from example_circuits import lab_drawings
 from review_guide import add_example_figures, attach_guides, page_library, read_guides
 
@@ -126,6 +127,15 @@ def main():
         h = attach_guides(h, ch, secs, guide, store, imgs, load_json(CONTENT / f"formulas-{ch}.json", []))
         chapters.append({"id": ch, "num": int(ch[2:]), "title": title, "html": h, "sections": secs})
 
+    capstone = load_json(CONTENT / "formulas-synthesis.json", [])
+    formula_titles = {f["id"]: f["title"] for ch in CHAPTERS for f in load_json(CONTENT / f"formulas-{ch}.json", [])}
+    formula_titles.update({f["id"]: f["title"] for f in capstone})
+    body = md_to_html((CONTENT / "synthesis.md").read_text(encoding="utf-8"), store, ctx)
+    body, sections = section_ids(body, "synthesis")
+    synthesis = {"id": "synthesis", "title": "综合专题 · 从晶体管到整机", "sections": sections,
+                 "html": assemble_synthesis(body, sections, capstone, formula_titles, store, ctx)}
+    reading_units = [*chapters, synthesis]
+
     # exercises
     exercises, sets = [], []
     for s in SETS:
@@ -148,10 +158,10 @@ def main():
                          "kps": list(dict.fromkeys(r["kp"] for r in base))})
 
     formulas, quizzes = [], []
-    for ch in CHAPTERS:
+    for ch in [*CHAPTERS, "synthesis"]:
         for f in load_json(CONTENT / f"formulas-{ch}.json", []):
             formulas.append({
-                "id": f["id"], "chapter": int(ch[2:]), "section": f.get("section", ""), "title": f["title"],
+                "id": f["id"], "chapter": (ch if ch == "synthesis" else int(ch[2:])), "section": f.get("section", ""), "title": f["title"],
                 "texHtml": md_to_html("$$" + f["tex"] + "$$", store),
                 "useHtml": _inline_md(f.get("use", ""), store), "condHtml": _inline_md(f.get("conditions", ""), store),
                 "pitfallHtml": _inline_md(f.get("pitfall", ""), store),
@@ -181,7 +191,7 @@ def main():
         t = re.sub(r"\\([A-Za-z]+)", lambda m: GREEK.get(m.group(1), ""), t)
         return re.sub(r"[{}\\]", "", t).replace("_", "").replace("^", "").strip()
 
-    for c in chapters:
+    for c in reading_units:
         c["html"] = R(c["html"])
         for s in c["sections"]:  # 目录用纯文本标题
             s["title"] = re.sub(r"QMATHQ(\d+)QEND", lambda m: tex_plain(store.items[int(m.group(1))][0]), s["title"])
@@ -203,7 +213,7 @@ def main():
 
     # search index
     search = []
-    for c in chapters:
+    for c in reading_units:
         parts = re.split(r'(?=<h2 id=")', c["html"])
         for part in parts:
             m = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', part, re.S)
@@ -223,11 +233,11 @@ def main():
         raise SystemExit(f"missing images: {img_missing[:10]}")
 
     meta = {"built": __import__("datetime").date.today().isoformat(),
-            "counts": {"chapters": len(chapters), "sections": sum(1 for c in chapters for s in c["sections"] if s["level"] == 2),
+            "counts": {"chapters": len(chapters), "sections": sum(1 for c in reading_units for s in c["sections"] if s["level"] == 2),
                        "figures": len(figs_used), "exercises": len(exercises),
                        "reviewed": sum(1 for e in exercises if e["solutionHtml"] or e["checkHtml"]),
                        "formulas": len(formulas), "quizzes": len(quizzes), "images": len(image_data)}}
-    data = {"labDrawings": lab_drawings(), "library": library, "chapters": chapters, "exercises": exercises, "sets": sets, "formulas": formulas,
+    data = {"labDrawings": lab_drawings(), "library": library, "chapters": chapters, "synthesis": synthesis, "exercises": exercises, "sets": sets, "formulas": formulas,
             "quizzes": quizzes, "search": search, "meta": meta}
 
     # KaTeX css with embedded woff2 fonts
@@ -244,12 +254,12 @@ def main():
         return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     shell = (SITE / "src" / "shell.html").read_text(encoding="utf-8")
-    src = {n: (SITE / "src" / n).read_text(encoding="utf-8") for n in ("style.css", "models.js", "labs.js", "app.js", "device-motion.js", "device-motion.css", "scope.js")}
-    out = (shell.replace("/*KATEX_CSS*/", kcss).replace("/*STYLE_CSS*/", src["style.css"] + "\n" + src["device-motion.css"])
+    src = {n: (SITE / "src" / n).read_text(encoding="utf-8") for n in ("style.css", "models.js", "labs.js", "app.js", "device-motion.js", "device-motion.css", "scope.js", "synthesis.js", "synthesis.css", "reading-ui.css", "reading-ui.js")}
+    out = (shell.replace("/*KATEX_CSS*/", kcss).replace("/*STYLE_CSS*/", "\n".join(src[f] for f in ("style.css", "device-motion.css", "synthesis.css", "reading-ui.css")))
            .replace("/*COURSE_DATA*/", js_json(data)).replace("/*IMAGE_DATA*/", js_json(image_data))
            .replace("/*MODELS_JS*/", src["models.js"]).replace("/*LABS_JS*/", src["labs.js"])
-           .replace("/*DEVICE_JS*/", src["device-motion.js"] + "\n" + src["scope.js"])
-           .replace("/*APP_JS*/", src["app.js"]))
+           .replace("/*DEVICE_JS*/", src["device-motion.js"] + "\n" + src["scope.js"] + "\n" + src["synthesis.js"])
+           .replace("/*APP_JS*/", src["app.js"] + "\n" + src["reading-ui.js"]))
     target = Path(OUT_ARG).resolve() if OUT_ARG else DIST / OUT_NAME
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(out.encode("utf-8"))  # 固定 LF 字节，便于与仓库中的 Pages 产物逐字节比对

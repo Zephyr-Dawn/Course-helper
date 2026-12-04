@@ -1,16 +1,16 @@
 {
- "built": "2026-11-26",
+ "built": "2026-12-03",
  "counts": {
   "chapters": 6,
-  "sections": 89,
+  "sections": 97,
   "figures": 157,
   "exercises": 191,
   "reviewed": 191,
-  "formulas": 52,
+  "formulas": 60,
   "quizzes": 38,
   "images": 645
  },
  "unusedFigures": [],
- "sha256": "2fdedb0c71d90291a43ee583789b122feb90e5bb2b10d1cda7a59a6963bfde8b",
- "bytes": 62943415
+ "sha256": "bb1adeab6e5d1b280b7230de8a9fadd32279d279cd6b0fefc16d476116bd2ddb",
+ "bytes": 63716787
 }

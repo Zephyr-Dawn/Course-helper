@@ -1,0 +1,21 @@
+.syn-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;margin:1.4rem 0;padding:1.15rem 1.35rem;background:#e2efea;border:1px solid #a8c7ba;border-left:4px solid #20705c;border-radius:12px;color:#163c33}
+.syn-entry h2{margin:0 0 .35rem!important;color:inherit}.syn-entry p{margin:0}.syn-entry a{font-weight:700}
+.syn-chain,.syn-plot{margin:1.1rem 0;background:#f6faf7;border:1px solid #bfcfc7;border-radius:10px;padding:clamp(.55rem,2vw,1.2rem);color:#173e35}
+.syn-chain svg,.syn-plot svg{display:block;width:100%;height:auto;max-width:none}.syn-chain figcaption,.syn-plot figcaption{font-size:.86em;line-height:1.6}
+.syn-chain.example-schematic{max-width:none}.syn-chain.example-schematic svg{max-height:none}
+.syn-picks{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}.syn-picks button{border:1px solid #95b3a6;border-radius:.55rem;background:#fff;color:#174b3e;padding:.46rem .78rem;font:inherit;font-size:.9em;cursor:pointer}
+.syn-picks button[aria-pressed=true],.syn-picks button:hover{background:#195847;color:white}
+.syn-gallery>[data-topology]{margin:.65rem 0 1.45rem}.syn-gallery h4{margin:.35rem 0}.syn-gallery p{margin:.25rem 0 .6rem}
+.syn-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.syn-pair .fig{margin:0;min-width:0}.syn-pair .fig img{max-width:100%;height:auto}
+.syn-bench{margin:1rem 0 1.6rem;padding:clamp(.8rem,2vw,1.35rem);border:1px solid #9ebbad;border-radius:14px;background:#f4f8f5;color:#173d32}
+.syn-bench>h3{margin:0 0 1rem}.syn-controls,.syn-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr));gap:.8rem}
+.syn-controls label{font-weight:600;color:#254e40}.syn-controls output{display:block;color:#176049;font-variant-numeric:tabular-nums}.syn-controls input,.syn-controls select{display:block;width:100%;margin:.4rem 0;accent-color:#205f4f}
+.syn-controls select{font:inherit;border:1px solid #8cac9f;border-radius:.35rem;padding:.28rem;background:white;color:#163e31}
+.syn-plot{margin:1rem 0;background:white}.syn-plot svg{max-height:250px}.syn-plot svg text{fill:#355b4c;font:12px sans-serif}
+.syn-plot .grid{stroke:#d7e2db;stroke-width:1}.syn-plot .reference{stroke:#896126;stroke-dasharray:5 4;fill:none}
+.syn-plot .trace{stroke:#176955;stroke-width:3;fill:none}.syn-plot .cursor{fill:#aa4a21;stroke:white;stroke-width:1.6}
+.syn-meters{margin:.75rem 0}.syn-meters div{border-top:2px solid #b4cfc0;padding-top:.4rem}.syn-meters dt{font-size:.78em}.syn-meters dd{font-weight:700;font-variant-numeric:tabular-nums;margin:0}
+.syn-check{border-bottom:1px solid #b8c9c0;padding:.65rem .3rem}.syn-check summary{font-weight:650;cursor:pointer}
+@media(max-width:700px){.syn-entry,.syn-pair{grid-template-columns:1fr}.syn-chain figcaption{font-size:.83em}}
+@media print{.syn-bench{break-inside:avoid}.syn-controls{display:none}.syn-gallery [data-topology][hidden]{display:block!important}.syn-pair{grid-template-columns:1fr 1fr}.syn-chain,.syn-gallery .fig{break-inside:avoid}}
+
