@@ -457,6 +457,346 @@
           ]
         };
       }
+    },
+    {
+      id: 'double-slit-film',
+      ch: 'ch16',
+      title: '实验 16A · 杨氏双缝薄膜平移与薄膜等倾干涉半波损失',
+      desc: '切换“杨氏双缝(例16.2)”调节遮盖薄膜折射率与厚度观察零级条纹平移，或切换“薄膜等倾”检验折射率排序导致的半波损失与 MgF₂ 增透膜厚度。',
+      modes: [
+        { val: 'double-slit', label: '杨氏双缝与加片平移(例16.2)' },
+        { val: 'thin-film', label: '薄膜等倾与半波损失(增透/高反)' }
+      ],
+      controls: [
+        { key: 'lambda_nm', label: '波长 λ (nm)', min: 400, max: 700, step: 10, def: 480 },
+        { key: 'n2', label: 'n₂ (S₂薄片 或 膜层折射率)', min: 1.0, max: 2.4, step: 0.02, def: 1.7 },
+        { key: 'e_val', label: '双缝膜厚 e (μm) / 薄膜厚 e×10 (nm)', min: 0, max: 30, step: 0.5, def: 8.0 },
+        { key: 'x_or_i', label: '屏坐标 x (mm) / 入射角 i (°)', min: -10, max: 30, step: 0.5, def: 0 }
+      ],
+      compute: function (st) {
+        var mode = st.mode || 'double-slit', xs = [], ys = [];
+        if (mode === 'double-slit') {
+          var res = M.calcDoubleSlitFilm({ mode: mode, lambda_nm: st.lambda_nm, d_mm: 0.5, D_m: 2.0, n1: 1.4, n2: st.n2, e_um: st.e_val, x_mm: st.x_or_i });
+          for (var i = 0; i <= 60; i++) {
+            var xk = -10 + 40 * (i / 60);
+            xs.push(xk);
+            ys.push(M.calcDoubleSlitFilm({ mode: mode, lambda_nm: st.lambda_nm, d_mm: 0.5, D_m: 2.0, n1: 1.4, n2: st.n2, e_um: st.e_val, x_mm: xk }).I_rel);
+          }
+          return {
+            svg: svgCurvePlot({ xs: xs, ys1: ys, markerX: st.x_or_i, markerY: res.I_rel, vLineX: res.xCentral * 1e3, yMin: 0, yMax: 4.2, xLabel: '屏位置 x (mm) [虚线: 零级中心]', yLabel: '相对光强 I / I₀' }),
+            metrics: [
+              { label: '条纹间距 Δx = Dλ/d', val: (res.dx * 1e3).toFixed(2) + ' mm' },
+              { label: '零级条纹平移 Δk', val: res.shiftOrders.toFixed(2) + ' 级' },
+              { label: '零级明纹新位置 x₀', val: (res.xCentral * 1e3).toFixed(2) + ' mm' },
+              { label: '当前位置光强 I / I₀', val: res.I_rel.toFixed(2) }
+            ]
+          };
+        }
+        var eNm = Math.max(20, st.e_val * 10), iDeg = Math.max(0, st.x_or_i);
+        var resF = M.calcDoubleSlitFilm({ mode: mode, lambda_nm: st.lambda_nm, n1: 1.0, n2: st.n2, n3: 1.5, e_nm: eNm, i_deg: iDeg });
+        for (var j = 0; j <= 50; j++) {
+          var ek = 20 + 300 * (j / 50);
+          xs.push(ek);
+          ys.push(M.calcDoubleSlitFilm({ mode: mode, lambda_nm: st.lambda_nm, n1: 1.0, n2: st.n2, n3: 1.5, e_nm: ek, i_deg: iDeg }).I_rel);
+        }
+        return {
+          svg: svgCurvePlot({ xs: xs, ys1: ys, markerX: eNm, markerY: resF.I_rel, yMin: 0, yMax: 1.1, xLabel: '薄膜厚度 e (nm)', yLabel: '反射干涉因子 cos²(πδ/λ)' }),
+          metrics: [
+            { label: '半波损失判别 (n₁=1, n₃=1.5)', val: resF.hasHalfWave ? '存在净半波损失 (+λ/2)' : '无净半波损失 (0)' },
+            { label: '总光程差 δ', val: (resF.delta * 1e9).toFixed(1) + ' nm' },
+            { label: '最小增透膜参考厚度 λ/(4n₂)', val: (resF.eAR * 1e9).toFixed(1) + ' nm' },
+            { label: '反射干涉因子', val: resF.I_rel.toFixed(3) }
+          ]
+        };
+      }
+    },
+    {
+      id: 'wedge-newton',
+      ch: 'ch16',
+      title: '实验 16B · 劈尖干涉测微与牛顿环（浸液/平移例16.5）',
+      desc: '调节金属丝直径 D 测量空气劈尖条纹间距，或调节牛顿环间隙折射率 n 与平玻璃下移量 e₀，验证同级暗环半径收缩。',
+      modes: [
+        { val: 'wedge', label: '空气劈尖干涉(例16.7)' },
+        { val: 'newton', label: '牛顿环浸液与平移(例16.5)' }
+      ],
+      controls: [
+        { key: 'lambda_nm', label: '波长 λ (nm)', min: 400, max: 700, step: 10, def: 500 },
+        { key: 'n', label: '介质折射率 n', min: 1.0, max: 1.6, step: 0.05, def: 1.0 },
+        { key: 'D_or_e0', label: '丝径 D (μm) / 平移 e₀ (μm)', min: 0, max: 80, step: 0.5, def: 5.0 },
+        { key: 'R_or_L', label: '劈长 L(mm) 或 R×20(m) [默认16→0.8m]', min: 10, max: 40, step: 1, def: 16 }
+      ],
+      compute: function (st) {
+        var mode = st.mode || 'wedge';
+        if (mode === 'wedge') {
+          var L = st.R_or_L, D = Math.max(5, st.D_or_e0);
+          var resW = M.calcWedgeNewton({ mode: mode, lambda_nm: st.lambda_nm, n: st.n, L_mm: L, D_um: D });
+          var xs = [], ys = [];
+          for (var i = 0; i <= 40; i++) {
+            var dk = 5 + 75 * (i / 40);
+            xs.push(dk);
+            ys.push(M.calcWedgeNewton({ mode: mode, lambda_nm: st.lambda_nm, n: st.n, L_mm: L, D_um: dk }).l * 1e3);
+          }
+          return {
+            svg: svgCurvePlot({ xs: xs, ys1: ys, markerX: D, markerY: resW.l * 1e3, yMin: 0, xLabel: '细丝直径 D (μm)', yLabel: '相邻条纹间距 l (mm)' }),
+            metrics: [
+              { label: '劈尖夹角 θ ≈ D/L', val: (resW.theta * 1e3).toFixed(3) + ' mrad' },
+              { label: '条纹间距 l = λ/(2nθ)', val: (resW.l * 1e3).toFixed(3) + ' mm' },
+              { label: '全长内暗纹总数', val: resW.countDark + ' 条' }
+            ]
+          };
+        }
+        var R = st.R_or_L / 20, e0 = st.D_or_e0;
+        var resN = M.calcWedgeNewton({ mode: mode, lambda_nm: st.lambda_nm, n: st.n, R_m: R, e0_um: e0, k: 40 });
+        var xs2 = [], ys2 = [];
+        for (var j = 1; j <= 40; j++) {
+          xs2.push(j);
+          ys2.push(M.calcWedgeNewton({ mode: mode, lambda_nm: st.lambda_nm, n: st.n, R_m: R, e0_um: e0, k: j }).r_k * 1e3);
+        }
+        return {
+          svg: svgCurvePlot({ xs: xs2, ys1: ys2, markerX: 40, markerY: resN.r_k * 1e3, yMin: 0, xLabel: '暗环级次 k', yLabel: '暗环半径 r_k (mm)' }),
+          metrics: [
+            { label: '空气紧贴基准半径 (k=40)', val: (resN.r_air * 1e3).toFixed(2) + ' mm' },
+            { label: '当前状态第40级暗环半径', val: (resN.r_k * 1e3).toFixed(2) + ' mm' },
+            { label: '中心空气隙厚度 e₀', val: e0.toFixed(1) + ' μm' }
+          ]
+        };
+      }
+    },
+    {
+      id: 'single-slit-diffraction',
+      ch: 'ch17',
+      title: '实验 17A · 单缝夫琅禾费衍射光强曲线与半波带（例17.1/例17.2）',
+      desc: '调节缝宽 a、波长 λ 与斜入射角 φ，观察中央明纹反比于缝宽展宽、次极大位置与半波带数目变化。',
+      controls: [
+        { key: 'a_mm', label: '缝宽 a (mm)', min: 0.05, max: 0.40, step: 0.01, def: 0.15 },
+        { key: 'lambda_nm', label: '波长 λ (nm)', min: 380, max: 760, step: 10, def: 500 },
+        { key: 'phi_deg', label: '入射角 φ (°)', min: -6, max: 6, step: 0.5, def: 0 },
+        { key: 'theta_deg', label: '探测衍射角 θ (°)', min: -2.0, max: 2.0, step: 0.05, def: 0 }
+      ],
+      compute: function (st) {
+        var res = M.calcSingleSlit({ a_mm: st.a_mm, lambda_nm: st.lambda_nm, f_mm: 400, phi_deg: st.phi_deg, theta_deg: st.theta_deg });
+        var xs = [], ys = [];
+        for (var i = 0; i <= 120; i++) {
+          var th = -2.0 + 4.0 * (i / 120);
+          xs.push(th);
+          ys.push(M.calcSingleSlit({ a_mm: st.a_mm, lambda_nm: st.lambda_nm, f_mm: 400, phi_deg: st.phi_deg, theta_deg: th }).I_rel);
+        }
+        return {
+          svg: svgCurvePlot({ xs: xs, ys1: ys, markerX: st.theta_deg, markerY: res.I_rel, vLineX: res.theta0Deg, yMin: 0, yMax: 1.08, xLabel: '衍射角 θ (°) [虚线: 零级中心]', yLabel: '相对光强 I / I₀' }),
+          metrics: [
+            { label: '当前光强 I / I₀', val: res.I_rel.toFixed(4) },
+            { label: '单缝所含半波带数 N_半波', val: res.halfWaveZones.toFixed(2) },
+            { label: '中央明纹全宽 (f=400mm)', val: (res.dx0 * 1e3).toFixed(2) + ' mm' },
+            { label: '两第3级暗纹间距 Δx₃', val: (res.dx3 * 1e3).toFixed(2) + ' mm' }
+          ]
+        };
+      }
+    },
+    {
+      id: 'grating-diffraction',
+      ch: 'ch17',
+      title: '实验 17B · 光栅衍射主极大、缺级现象与斜入射（例17.4）',
+      desc: '默认参数即课件例17.4（d=2.1μm, a=0.7μm, λ=500nm）。观察多缝干涉受单缝包络线（虚线）调制，并对比正入射与 30° 斜入射下实际可见谱线级次。',
+      controls: [
+        { key: 'd_um', label: '光栅常数 d (μm)', min: 1.0, max: 4.0, step: 0.1, def: 2.1 },
+        { key: 'a_um', label: '单缝宽度 a (μm)', min: 0.2, max: 2.0, step: 0.05, def: 0.7 },
+        { key: 'N', label: '有效缝数 N', min: 2, max: 16, step: 1, def: 6 },
+        { key: 'i_deg', label: '入射角 i (°)', min: 0, max: 45, step: 5, def: 0 }
+      ],
+      compute: function (st) {
+        var res = M.calcGrating({ d_um: st.d_um, a_um: st.a_um, N: st.N, lambda_nm: 500, i_deg: st.i_deg, theta_deg: 0 });
+        var xs = [], ysTot = [], ysEnv = [];
+        for (var j = 0; j <= 160; j++) {
+          var th = -85 + 170 * (j / 160);
+          var pt = M.calcGrating({ d_um: st.d_um, a_um: st.a_um, N: st.N, lambda_nm: 500, i_deg: st.i_deg, theta_deg: th });
+          xs.push(th);
+          ysTot.push(pt.I_tot);
+          ysEnv.push(pt.I_diff);
+        }
+        return {
+          svg: svgCurvePlot({ xs: xs, ys1: ysTot, ys2: ysEnv, yMin: 0, yMax: 1.08, xLabel: '衍射角 θ (°)', yLabel: '实线:总光强 / 虚线:单缝包络' }),
+          metrics: [
+            { label: '实际可见主极大级次 (' + res.visibleOrders.length + '条)', val: res.visibleOrders.join(', ') || '无' },
+            { label: '缺级级次 (k = k\'d/a)', val: res.missingOrders.length ? res.missingOrders.join(', ') : '无整数缺级' },
+            { label: 'd / a 比值', val: (res.d / res.a).toFixed(2) },
+            { label: '第2级分辨本领 R = 2N', val: String(res.R_k2) }
+          ]
+        };
+      }
+    },
+    {
+      id: 'malus-brewster',
+      ch: 'ch18',
+      title: '实验 18A · 马吕斯定律（三偏振片例18.5）与布儒斯特角反射偏振（例18.2/18.3）',
+      desc: '在马吕斯模式中验证两正交偏振片间插入 P₃ 后的透射光强；在布儒斯特模式中观测 R_p 与 R_s 随入射角变化，检验 R_p(i_B)=0。',
+      modes: [
+        { val: 'malus', label: '三偏振片马吕斯定律(例18.5)' },
+        { val: 'brewster', label: '布儒斯特角与反射率曲线' }
+      ],
+      controls: [
+        { key: 'p1', label: 'P₃ 倾角 θ₁₃ (°) / 介质折射率 n₂×30', min: 10, max: 90, step: 1, def: 45 },
+        { key: 'p2', label: 'P₁P₂ 夹角或入射角 i (°)', min: 0, max: 90, step: 1, def: 90 }
+      ],
+      compute: function (st) {
+        var mode = st.mode || 'malus', xs = [], ys1 = [], ys2 = [];
+        if (mode === 'malus') {
+          var th13 = st.p1, th32 = st.p2 - st.p1;
+          var resM = M.calcMalusBrewster({ mode: mode, I_nat: 1.0, I_lin: 0.0, theta13_deg: th13, theta32_deg: th32 });
+          for (var i = 0; i <= 72; i++) {
+            var a = i * 5;
+            xs.push(a);
+            ys1.push(M.calcMalusBrewster({ mode: mode, I_nat: 1.0, I_lin: 0.0, theta13_deg: a, theta32_deg: st.p2 - a }).I2);
+          }
+          return {
+            svg: svgCurvePlot({ xs: xs, ys1: ys1, markerX: th13, markerY: resM.I2, yMin: 0, yMax: 0.55, xLabel: '中间片 P₃ 方位角 θ₁₃ (°)', yLabel: '透射光强 I₂ / I₀' }),
+            metrics: [
+              { label: '经 P₁ 后 I₁ / I₀', val: resM.I1.toFixed(3) },
+              { label: '经 P₃ 后 I₃ / I₀', val: resM.I3.toFixed(3) },
+              { label: '最终透射 I₂ / I₀', val: resM.I2.toFixed(4) }
+            ]
+          };
+        }
+        var n2 = Math.max(1.1, st.p1 / 30), iDeg = Math.min(89, st.p2);
+        var resB = M.calcMalusBrewster({ mode: mode, n1: 1.0, n2: n2, i_deg: iDeg });
+        for (var j = 0; j <= 89; j++) {
+          var pt = M.calcMalusBrewster({ mode: mode, n1: 1.0, n2: n2, i_deg: j });
+          xs.push(j); ys1.push(pt.Rs); ys2.push(pt.Rp);
+        }
+        return {
+          svg: svgCurvePlot({ xs: xs, ys1: ys1, ys2: ys2, markerX: iDeg, markerY: resB.Rp, vLineX: resB.iB_deg, yMin: 0, yMax: 1.0, xLabel: '入射角 i (°) [虚线: i_B]', yLabel: '实线:R_s / 虚线:R_p' }),
+          metrics: [
+            { label: '折射率 n₂', val: n2.toFixed(3) },
+            { label: '布儒斯特角 i_B', val: resB.iB_deg.toFixed(2) + '° (折射角 ' + (90 - resB.iB_deg).toFixed(2) + '°)' },
+            { label: 'R_s / R_p', val: resB.Rs.toFixed(3) + ' / ' + resB.Rp.toFixed(4) }
+          ]
+        };
+      }
+    },
+    {
+      id: 'waveplate-pol',
+      ch: 'ch18',
+      title: '实验 18B · 波晶片、偏振态轨迹与偏振光干涉（例18.4/例18.8）',
+      desc: '调节石英晶片厚度 d 与线偏振光-光轴夹角 α，实时绘制出射光电矢量末端 Lissajous 轨迹（线偏振/圆偏振/椭圆偏振），并计算正交与平行检偏器的干涉透射率。',
+      controls: [
+        { key: 'lambda_nm', label: '波长 λ (nm)', min: 400, max: 1100, step: 10, def: 589.3 },
+        { key: 'd_um', label: '波片厚度 d (μm)', min: 1.0, max: 40.0, step: 0.2, def: 16.2 },
+        { key: 'alpha_deg', label: '入射偏振与光轴夹角 α (°)', min: 0, max: 90, step: 5, def: 45 }
+      ],
+      compute: function (st) {
+        var res = M.calcWaveplatePol({ lambda_nm: st.lambda_nm, no: 1.5443, ne: 1.5534, d_um: st.d_um, alpha_deg: st.alpha_deg });
+        var cx = 220, cy = 95, R = 68, ax = R * Math.cos(res.alphaRad), ay = R * Math.sin(res.alphaRad);
+        var pts = [];
+        for (var k = 0; k <= 64; k++) {
+          var t = (2 * Math.PI * k) / 64;
+          var x = cx + ax * Math.cos(t);
+          var y = cy - ay * Math.cos(t + res.dPhi);
+          pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+        }
+        var svg = '<svg viewBox="0 0 440 190" class="lab-svg">' +
+          '<line x1="120" y1="95" x2="320" y2="95" stroke="var(--border)" stroke-dasharray="4,3"/>' +
+          '<line x1="220" y1="15" x2="220" y2="175" stroke="var(--border)" stroke-dasharray="4,3"/>' +
+          '<text x="326" y="99" font-size="11" fill="var(--text-muted)">e 轴</text>' +
+          '<text x="225" y="22" font-size="11" fill="var(--text-muted)">o 轴</text>' +
+          '<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' + pts.join(' ') + '"/>' +
+          '</svg>';
+        return {
+          svg: svg,
+          metrics: [
+            { label: '相位差 Δφ (mod 2π)', val: (((res.dPhi % (2 * Math.PI)) / Math.PI)).toFixed(2) + ' π' },
+            { label: '1/4 波片最小厚度 d₁/₄', val: (res.dQuarter * 1e6).toFixed(2) + ' μm' },
+            { label: '正交检偏 I_⊥ / I₁', val: res.I_perp.toFixed(3) },
+            { label: '平行检偏 I_∥ / I₁', val: res.I_para.toFixed(3) }
+          ]
+        };
+      }
+    },
+    {
+      id: 'tir-spherical',
+      ch: 'ch19',
+      title: '实验 19A · 全内反射临界角与玻璃球双表面连续折射（例19.1）',
+      desc: '切换“玻璃球逐次折射(例19.1)”实时求解第一与第二球面的物像共轭位置 s₁′、s₂、s₂′；或切换“全内反射”测定临界角与光纤数值孔径 NA。',
+      modes: [
+        { val: 'sphere-refract', label: '玻璃球连续折射(例19.1)' },
+        { val: 'tir', label: '全内反射与光纤 NA' }
+      ],
+      controls: [
+        { key: 'n1', label: '玻璃球 / 纤芯折射率 n', min: 1.2, max: 1.9, step: 0.05, def: 1.5 },
+        { key: 'R_or_n2', label: '球半径 R(cm) / 包层 n₂×10', min: 5, max: 18, step: 1, def: 10 },
+        { key: 's_or_th', label: '物距 s₁ (cm) / 入射角 θ (°)', min: 15, max: 85, step: 1, def: 40 }
+      ],
+      compute: function (st) {
+        var mode = st.mode || 'sphere-refract';
+        if (mode === 'tir') {
+          var n2 = Math.min(st.n1 - 0.02, st.R_or_n2 / 10);
+          var resT = M.calcTIRAndSphere({ mode: 'tir', n1: st.n1, n2: n2, theta_deg: st.s_or_th });
+          return {
+            svg: '<svg viewBox="0 0 440 160" class="lab-svg"><rect x="20" y="80" width="400" height="70" fill="var(--accent-soft)"/><line x1="20" y1="80" x2="420" y2="80" stroke="var(--accent)" stroke-width="2"/><text x="220" y="55" text-anchor="middle" font-weight="700" fill="var(--text)">' + (resT.isTIR ? '⚡ 已发生全内反射 (θ ≥ θ_c)' : '↗ 发生界面折射 (θ_2=' + resT.refr_deg.toFixed(1) + '°)') + '</text></svg>',
+            metrics: [
+              { label: '临界角 θ_c = arcsin(n₂/n₁)', val: isNaN(resT.thetaC_deg) ? '无' : resT.thetaC_deg.toFixed(2) + '°' },
+              { label: '数值孔径 NA = √(n₁²-n₂²)', val: resT.NA.toFixed(3) },
+              { label: '最大孔径接收角 θ_max', val: resT.thetaAccept_deg.toFixed(2) + '°' }
+            ]
+          };
+        }
+        var R = st.R_or_n2 * 0.01, s1 = st.s_or_th * 0.01;
+        var resS = M.calcTIRAndSphere({ mode: 'sphere-refract', n_out: 1.0, n_sphere: st.n1, R: R, s1: s1 });
+        var svgS = '<svg viewBox="0 0 440 160" class="lab-svg">' +
+          '<line x1="15" y1="80" x2="425" y2="80" stroke="var(--text-muted)" stroke-dasharray="4,3"/>' +
+          '<circle cx="220" cy="80" r="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>' +
+          '<text x="220" y="146" text-anchor="middle" font-size="11" fill="var(--text-secondary)">直径 d = ' + (resS.d * 100).toFixed(0) + ' cm | s₁′ = ' + (resS.s1p * 100).toFixed(1) + ' cm → 虚物 s₂ = ' + (resS.s2 * 100).toFixed(1) + ' cm</text></svg>';
+        return {
+          svg: svgS,
+          metrics: [
+            { label: '第一次成像 s₁′', val: isFinite(resS.s1p) ? (resS.s1p * 100).toFixed(2) + ' cm' : '∞' },
+            { label: '第二次物距 s₂ = d - s₁′', val: isFinite(resS.s2) ? (resS.s2 * 100).toFixed(2) + ' cm' : '∞' },
+            { label: '最终像距 s₂′ (相对后顶点)', val: isFinite(resS.s2p) ? (resS.s2p * 100).toFixed(2) + ' cm' : '∞' }
+          ]
+        };
+      }
+    },
+    {
+      id: 'mirror-lens-imaging',
+      ch: 'ch19',
+      title: '实验 19B · 球面镜反射与薄透镜磨镜者公式主光线成像',
+      desc: '严格遵循教材符号法则（实物 s>0、实像 s′>0，凸透镜 R₁>0, R₂<0），调节物距 s 与浸没介质折射率 n₀，观察焦距变化、实虚正倒与横向放大率 m = -s′/s。',
+      modes: [
+        { val: 'lens', label: '薄透镜(磨镜者公式)' },
+        { val: 'mirror', label: '球面反射镜(凹/凸)' }
+      ],
+      controls: [
+        { key: 's_cm', label: '物距 s (cm)', min: 5, max: 80, step: 1, def: 30 },
+        { key: 'R_cm', label: '第一曲率半径 R (cm, 负为凸面镜)', min: -40, max: 40, step: 2, def: 20 },
+        { key: 'n0', label: '环境折射率 n₀ (1.0空气, 1.33水)', min: 1.0, max: 1.45, step: 0.05, def: 1.0 }
+      ],
+      compute: function (st) {
+        var mode = st.mode || 'lens', R = Math.abs(st.R_cm) < 4 ? (st.R_cm >= 0 ? 4 : -4) : st.R_cm;
+        var res = mode === 'mirror'
+          ? M.calcMirrorLens({ mode: 'mirror', R: R * 0.01, s: st.s_cm * 0.01 })
+          : M.calcMirrorLens({ mode: 'lens', n_lens: 1.5, n0: st.n0, R1: R * 0.01, R2: -R * 0.01, s: st.s_cm * 0.01 });
+        var fCm = res.f * 100, spCm = res.sp * 100;
+        var cx = 220, cy = 90, sc = 2.0;
+        var ox = Math.max(20, cx - st.s_cm * sc), oy = cy - 28;
+        var ix = isFinite(spCm) ? Math.min(420, Math.max(20, (mode === 'mirror' ? cx - spCm * sc : cx + spCm * sc))) : 420;
+        var iy = isFinite(res.m) ? Math.min(165, Math.max(15, cy - 28 * res.m)) : cy;
+        var svg = '<svg viewBox="0 0 440 180" class="lab-svg">' +
+          '<line x1="15" y1="' + cy + '" x2="425" y2="' + cy + '" stroke="var(--text-muted)" stroke-dasharray="4,3"/>' +
+          '<line x1="' + cx + '" y1="20" x2="' + cx + '" y2="160" stroke="var(--accent)" stroke-width="3"/>' +
+          '<line x1="' + ox.toFixed(1) + '" y1="' + cy + '" x2="' + ox.toFixed(1) + '" y2="' + oy + '" stroke="var(--ok)" stroke-width="3"/>' +
+          (isFinite(spCm) ? '<line x1="' + ix.toFixed(1) + '" y1="' + cy + '" x2="' + ix.toFixed(1) + '" y2="' + iy.toFixed(1) + '" stroke="var(--warn)" stroke-width="3" ' + (spCm < 0 ? 'stroke-dasharray="4,3"' : '') + '/>' : '') +
+          '<line x1="' + ox.toFixed(1) + '" y1="' + oy + '" x2="' + cx + '" y2="' + oy + '" stroke="var(--accent)" stroke-width="1.4"/>' +
+          (isFinite(spCm) ? '<line x1="' + cx + '" y1="' + oy + '" x2="' + ix.toFixed(1) + '" y2="' + iy.toFixed(1) + '" stroke="var(--accent)" stroke-width="1.4"/>' : '') +
+          '</svg>';
+        var nature = !isFinite(spCm) ? '无穷远成像' : ((spCm > 0 ? '实像' : '虚像') + ' · ' + (res.m < 0 ? '倒立' : '正立') + (Math.abs(res.m) > 1 ? '放大' : '缩小'));
+        return {
+          svg: svg,
+          metrics: [
+            { label: '焦距 f', val: isFinite(fCm) ? fCm.toFixed(2) + ' cm' : '∞' },
+            { label: '像距 s′', val: isFinite(spCm) ? spCm.toFixed(2) + ' cm' : '∞' },
+            { label: '横向放大率 m = -s′/s', val: isFinite(res.m) ? res.m.toFixed(2) : '∞' },
+            { label: '像的性质', val: nature }
+          ]
+        };
+      }
     }
   ];
 

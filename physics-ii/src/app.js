@@ -142,11 +142,17 @@
     var totalSecs = Object.keys(SECTION_MAP).length;
     var doneCount = Object.keys(state.doneSections).filter(function (k) { return SECTION_MAP[k] && state.doneSections[k]; }).length;
     var pct = totalSecs ? Math.round((doneCount / totalSecs) * 100) : 0;
-    var chLinks = (DATA.chapters || []).map(function (ch) {
+    var emLinks = (DATA.chapters || []).filter(function (ch) { return ch.module !== 'optics'; }).map(function (ch) {
       var chDone = (ch.sections || []).filter(function (s) { return state.doneSections[s.id]; }).length;
       var cls = activeRoute === ch.id ? 'side-link active' : 'side-link';
       return '<a href="#' + ch.id + '" class="' + cls + '"><span>' + ch.shortTitle + '</span><span style="font-size:0.76rem;color:var(--text-muted)">' + chDone + '/' + ch.sections.length + '</span></a>';
     }).join('');
+    var opticsLinks = (DATA.chapters || []).filter(function (ch) { return ch.module === 'optics'; }).map(function (ch) {
+      var chDone = (ch.sections || []).filter(function (s) { return state.doneSections[s.id]; }).length;
+      var cls = activeRoute === ch.id ? 'side-link active' : 'side-link';
+      return '<a href="#' + ch.id + '" class="' + cls + '"><span>' + ch.shortTitle + '</span><span style="font-size:0.76rem;color:var(--text-muted)">' + chDone + '/' + ch.sections.length + '</span></a>';
+    }).join('');
+    var labCount = (window.LAB_SPECS || []).length;
 
     var html =
       '<div class="side-group">' +
@@ -154,11 +160,12 @@
       '<div style="height:8px;background:var(--bg-elev);border-radius:4px;overflow:hidden;margin-bottom:0.6rem"><div style="width:' + pct + '%;height:100%;background:var(--accent)"></div></div>' +
       '<a href="#home" class="side-link' + (activeRoute === 'home' ? ' active' : '') + '"><span>🏠 课程首页与路线图</span></a>' +
       '</div>' +
-      '<div class="side-group"><div class="side-group-title">期中电磁学讲义 (第9～14章)</div>' + chLinks + '</div>' +
+      '<div class="side-group"><div class="side-group-title">电磁学讲义 (第9～14章)</div>' + emLinks + '</div>' +
+      (opticsLinks ? '<div class="side-group"><div class="side-group-title">光学讲义 (第16～19章)</div>' + opticsLinks + '</div>' : '') +
       '<div class="side-group"><div class="side-group-title">专项强化与工具</div>' +
       '<a href="#exercises" class="side-link' + (activeRoute === 'exercises' ? ' active' : '') + '"><span>📝 课堂例题与练习精解</span><span>' + (DATA.exercises || []).length + '</span></a>' +
       '<a href="#formulas" class="side-link' + (activeRoute === 'formulas' ? ' active' : '') + '"><span>📐 重点公式速查卡片</span><span>' + (DATA.formulas || []).length + '</span></a>' +
-      '<a href="#labs" class="side-link' + (activeRoute === 'labs' ? ' active' : '') + '"><span>🧪 12个互动物理实验室</span><span>12</span></a>' +
+      '<a href="#labs" class="side-link' + (activeRoute === 'labs' ? ' active' : '') + '"><span>🧪 ' + labCount + '个互动物理实验室</span><span>' + labCount + '</span></a>' +
       '<a href="#quiz" class="side-link' + (activeRoute === 'quiz' ? ' active' : '') + '"><span>⚡ 概念快测与错题本</span><span>' + (DATA.quizzes || []).length + '</span></a>' +
       '<button type="button" id="print-all-btn" class="btn-ghost" style="width:100%;margin-top:0.5rem">🖨️ 打印全部章节讲义</button>' +
       '</div>';
@@ -168,43 +175,55 @@
   }
 
   function renderHomeView(root) {
-    var chCards = (DATA.chapters || []).map(function (ch) {
-      var exCount = (DATA.exercises || []).filter(function (e) { return e.ch === ch.id; }).length;
-      var fmCount = (DATA.formulas || []).filter(function (f) { return f.ch === ch.id; }).length;
-      return (
-        '<a href="#' + ch.id + '" class="ch-overview-card" style="text-decoration:none;color:inherit">' +
-        '<div><span class="fig-id">' + ch.badge + '</span><h3 style="margin:0.45rem 0 0.35rem;font-size:1.12rem">' + ch.title + '</h3>' +
-        '<p style="margin:0 0 0.8rem;font-size:0.88rem;color:var(--text-secondary)">' + ch.subtitle + '</p></div>' +
-        '<div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:0.55rem">' +
-        '<span>' + ch.sections.length + ' 讲义小节 · ' + exCount + ' 道例题</span><span>' + fmCount + ' 组核心公式 →</span></div></a>'
-      );
-    }).join('');
+    function buildChCards(list) {
+      return list.map(function (ch) {
+        var exCount = (DATA.exercises || []).filter(function (e) { return e.ch === ch.id; }).length;
+        var fmCount = (DATA.formulas || []).filter(function (f) { return f.ch === ch.id; }).length;
+        return (
+          '<a href="#' + ch.id + '" class="ch-overview-card" style="text-decoration:none;color:inherit">' +
+          '<div><span class="fig-id">' + ch.badge + '</span><h3 style="margin:0.45rem 0 0.35rem;font-size:1.12rem">' + ch.title + '</h3>' +
+          '<p style="margin:0 0 0.8rem;font-size:0.88rem;color:var(--text-secondary)">' + ch.subtitle + '</p></div>' +
+          '<div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:0.55rem">' +
+          '<span>' + ch.sections.length + ' 讲义小节 · ' + exCount + ' 道例题</span><span>' + fmCount + ' 组核心公式 →</span></div></a>'
+        );
+      }).join('');
+    }
+    var emCards = buildChCards((DATA.chapters || []).filter(function (c) { return c.module !== 'optics'; }));
+    var opticsCards = buildChCards((DATA.chapters || []).filter(function (c) { return c.module === 'optics'; }));
+    var labCount = (window.LAB_SPECS || []).length;
 
     root.innerHTML =
       '<section class="hero-card">' +
-      '<span class="brand-badge">ZJU 大学物理甲-II · 仅进行到期中内容，历年题待补</span>' +
-      '<h1 class="hero-title" style="margin-top:0.5rem">大学物理甲-II（电磁学 · 期中复习讲义）</h1>' +
-      '<p class="hero-sub"><strong>进度说明：当前仅进行到期中内容（第 9～14 章 / 第 1～14 讲，502 页课件全覆盖），期末章节与历年题待补。</strong>涵盖全部物理定义、定理推导、适用条件、原版配图、60 道课堂例题/思考题独立复算解析、12 个实时物理仿真实验与 40 组重点公式速查。</p>' +
+      '<span class="brand-badge">ZJU 大学物理甲-II · 电磁学 (9～14章) + 光学 (16～19章)</span>' +
+      '<h1 class="hero-title" style="margin-top:0.5rem">大学物理甲-II（电磁学与光学 · 互动复习讲义）</h1>' +
+      '<p class="hero-sub">基于《大学物理甲-II 第1至23讲》716 页完整课件精编：涵盖<strong>电磁学（第 9～14 章）</strong>与<strong>光学（第 16～19 章：干涉 → 衍射 → 偏振 → 几何光学）</strong>全部物理定义、定理推导、原版配图、' + (DATA.exercises || []).length + ' 道例题精解、' + labCount + ' 个实时物理实验与 ' + (DATA.formulas || []).length + ' 组重点公式速查。（注：第 15 章电磁波、量子力学与历年题待后续补充。）</p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:0.6rem">' +
-      '<a href="#ch09" class="btn-primary" style="text-decoration:none">🚀 从第 9 章开始系统复习</a>' +
-      '<a href="#exercises" class="btn-ghost" style="text-decoration:none">📝 浏览全部课堂例题精解 (' + (DATA.exercises || []).length + ' 题)</a>' +
-      '<a href="#formulas" class="btn-ghost" style="text-decoration:none">📐 考前重点公式速查 (' + (DATA.formulas || []).length + ' 组)</a>' +
-      '<a href="#labs" class="btn-ghost" style="text-decoration:none">🧪 进入互动物理实验室 (12 组)</a>' +
+      '<a href="#ch16" class="btn-primary" style="text-decoration:none">🔬 直接进入光学专题（第 16～19 章）</a>' +
+      '<a href="#ch09" class="btn-ghost" style="text-decoration:none">⚡ 从第 9 章电磁学开始</a>' +
+      '<a href="#exercises" class="btn-ghost" style="text-decoration:none">📝 全部课堂例题精解 (' + (DATA.exercises || []).length + ' 题)</a>' +
+      '<a href="#formulas" class="btn-ghost" style="text-decoration:none">📐 重点公式速查 (' + (DATA.formulas || []).length + ' 组)</a>' +
+      '<a href="#labs" class="btn-ghost" style="text-decoration:none">🧪 互动物理实验室 (' + labCount + ' 组)</a>' +
       '</div></section>' +
-      '<h2 style="margin:1.4rem 0 0.6rem;font-size:1.25rem">📚 期中复习章节导航（第 9～14 章 / 第 1～14 讲）</h2>' +
-      '<div class="chapter-grid">' + chCards + '</div>' +
+      '<h2 style="margin:1.4rem 0 0.6rem;font-size:1.25rem">🔬 光学复习章节导航（第 16～19 章：干涉 · 衍射 · 偏振 · 几何光学）</h2>' +
+      '<div class="chapter-grid">' + opticsCards + '</div>' +
+      '<h2 style="margin:1.4rem 0 0.6rem;font-size:1.25rem">⚡ 电磁学复习章节导航（第 9～14 章 / 第 1～14 讲）</h2>' +
+      '<div class="chapter-grid">' + emCards + '</div>' +
       '<section class="section-card">' +
-      '<div class="sec-header"><h3 class="sec-title">🗺️ 课程总体架构与后续内容扩展路线图（预留接口已就绪）</h3></div>' +
-      '<p style="margin-top:0;color:var(--text-secondary)">本系统采用模块化单文件编译架构（<code>physics-ii/</code> 源码工程），当前已完成<strong>期中及之前全部内容（第 1～14 讲 / PDF p1–p502）</strong>，并为期末阶段课件与历年真题预留了无缝扩展槽位：</p>' +
+      '<div class="sec-header"><h3 class="sec-title">🗺️ 课程总体架构与内容更新状态</h3></div>' +
+      '<p style="margin-top:0;color:var(--text-secondary)">本系统采用模块化单文件编译架构（<code>physics-ii/</code> 源码工程），当前已完成<strong>电磁学（第 9～14 章，502 页）</strong>与<strong>光学（第 16～19 章，214 页）</strong>全部讲义整理，并为剩余章节与真题预留了扩展槽位：</p>' +
       '<table><thead><tr><th>模块阶段</th><th>章节 / 专题范围</th><th>状态与数据源</th></tr></thead><tbody>' +
-      '<tr><td><strong>第一模块：电磁学（期中范围）</strong></td><td>第9章 静电场 · 第10章 导体与电介质 · 第11章 稳恒电流 · 第12章 稳恒磁场 · 第13章 磁介质 · 第14章 电磁感应</td><td><span class="fig-id">✅ 已完成 (502页PDF全覆盖)</span></td></tr>' +
+      '<tr><td><strong>第一模块：电磁学（第 9～14 章）</strong></td><td>静电场 · 导体与电介质 · 稳恒电流 · 稳恒磁场 · 磁介质 · 电磁感应</td><td><span class="fig-id">✅ 已完成 (502页PDF全覆盖)</span></td></tr>' +
       '<tr><td><strong>第二模块：电磁场与电磁波（待补充）</strong></td><td>第15章 位移电流、麦克斯韦方程组、电磁波的产生与传播、坡印廷矢量</td><td><span class="fig-src">⏳ 预留扩展槽 (ch15)</span></td></tr>' +
-      '<tr><td><strong>第三模块：光学（几何光学与波动光学）</strong></td><td>费马原理、薄透镜成像、杨氏干涉、薄膜等厚/等倾干涉、单缝衍射、光栅衍射、偏振</td><td><span class="fig-src">⏳ 预留扩展槽 (ch16–ch18)</span></td></tr>' +
-      '<tr><td><strong>第四模块：量子物理基础與历年真题卷</strong></td><td>黑体辐射、光电效应、康普顿散射、德布罗意波、薛定谔方程 + 期中/期末历年真题精解</td><td><span class="fig-src">⏳ 预留扩展槽 (exams)</span></td></tr>' +
+      '<tr><td><strong>第三模块：光学（第 16～19 章）</strong></td><td>第16章 光的干涉 · 第17章 光的衍射 · 第18章 光的偏振 · 第19章 几何光学</td><td><span class="fig-id">✅ 已完成 (第17～23讲 214页PDF)</span></td></tr>' +
+      '<tr><td><strong>第四模块：量子物理基础与历年真题</strong></td><td>黑体辐射、光电效应、康普顿散射、德布罗意波、薛定谔方程 + 小测/历年真题精解</td><td><span class="fig-src">⏳ 预留扩展槽 (quantum/exams)</span></td></tr>' +
       '</tbody></table></section>';
 
     document.getElementById('toc-content').innerHTML =
       '<div class="side-group-title">快速入口</div>' +
+      '<a href="#ch16" class="toc-link">第16章 光的干涉</a>' +
+      '<a href="#ch17" class="toc-link">第17章 光的衍射</a>' +
+      '<a href="#ch18" class="toc-link">第18章 光的偏振</a>' +
+      '<a href="#ch19" class="toc-link">第19章 几何光学</a>' +
       '<a href="#ch09" class="toc-link">第9章 真空中的静电场</a>' +
       '<a href="#ch10" class="toc-link">第10章 导体和电介质</a>' +
       '<a href="#ch11" class="toc-link">第11章 稳恒电流</a>' +
@@ -304,7 +323,7 @@
       '<section class="hero-card">' +
       '<span class="fig-id">精选习题库 · 课件例题与思考题独立精解</span>' +
       '<h1 class="hero-title" style="margin-top:0.4rem">课堂例题、练习与思考题全解 (' + list.length + ' 题)</h1>' +
-      '<p class="hero-sub">当前阶段暂无单列历年真题卷；本模块完整收录第 9～14 章 PDF 课件内的全部典型例题、随堂练习与深度思考题，每道题均配有原题配图、审题提示、独立分步推导、量纲极限验算及原课件对照勘误。</p>' +
+      '<p class="hero-sub">完整收录第 9～14 章（电磁学）与第 16～19 章（光学）PDF 课件内的全部典型例题、随堂练习与深度思考题，每道题均配有原题配图、审题提示、独立分步推导、量纲/极限验算及原课件对照勘误。</p>' +
       renderFilterPills(ch, 'exercises') +
       '</section>' +
       list.map(renderExCardHtml).join('');
@@ -318,8 +337,8 @@
     root.innerHTML =
       '<section class="hero-card">' +
       '<span class="fig-id">人工精选 · 重点公式速查</span>' +
-      '<h1 class="hero-title" style="margin-top:0.4rem">第 9～14 章核心公式与适用边界卡片 (' + list.length + ' 组)</h1>' +
-      '<p class="hero-sub">拒绝机械堆砌中间推导式：每张卡片人工提炼核心定律、物理用途、严格适用条件（对称性/介质线性/稳恒性）与考场高频陷阱。</p>' +
+      '<h1 class="hero-title" style="margin-top:0.4rem">第 9～14、16～19 章核心公式与适用边界卡片 (' + list.length + ' 组)</h1>' +
+      '<p class="hero-sub">拒绝机械堆砌中间推导式：每张卡片人工提炼核心定律、物理用途、严格适用条件（对称性/近轴/相干/波片相位差）与考场高频陷阱。</p>' +
       renderFilterPills(ch, 'formulas') +
       '</section>' +
       '<div class="formula-grid">' + list.map(renderFormulaCardHtml).join('') + '</div>';
@@ -331,9 +350,9 @@
     var specs = (window.LAB_SPECS || []).filter(function (sp) { return ch === 'all' || sp.ch === ch; });
     root.innerHTML =
       '<section class="hero-card">' +
-      '<span class="fig-id">12 组实时物理仿真实验</span>' +
+      '<span class="fig-id">' + (window.LAB_SPECS || []).length + ' 组实时物理仿真实验</span>' +
       '<h1 class="hero-title" style="margin-top:0.4rem">大学物理甲-II 互动物理实验室</h1>' +
-      '<p class="hero-sub">拖动滑块实时改变电荷、介电常数、桥臂电阻、螺线管匝数或磁导率，直观检验远场近似、高斯分布、惠斯通电桥平衡与互感耦合定律。</p>' +
+      '<p class="hero-sub">拖动滑块实时改变电荷、介电常数、桥臂电阻、磁场参数、双缝/薄膜厚度、光栅参数、波片厚度或球面镜物距，直观检验物理定律与多解临界条件。</p>' +
       renderFilterPills(ch, 'labs') +
       '</section>' +
       specs.map(function (sp) { return '<div class="lab-mount" data-lab="' + sp.id + '"></div>'; }).join('');
@@ -351,8 +370,8 @@
     root.innerHTML =
       '<section class="hero-card">' +
       '<span class="fig-id">概念辨析与错题追踪</span>' +
-      '<h1 class="hero-title" style="margin-top:0.4rem">电磁学核心概念快测 (' + list.length + ' 题)</h1>' +
-      '<p class="hero-sub">针对静电场高斯定理、导体接地、介质边界条件、安培环路定律、铁磁磁滞与动生/感生电动势的高频概念辨析。</p>' +
+      '<h1 class="hero-title" style="margin-top:0.4rem">电磁学与光学核心概念快测 (' + list.length + ' 题)</h1>' +
+      '<p class="hero-sub">涵盖静电场高斯定理、介质边界、安培环路、电磁感应，以及薄膜半波损失、等倾/等厚条纹移动、光栅缺级分辨、布儒斯特角/波片手性与几何成像符号法则等高频概念辨析。</p>' +
       renderFilterPills(ch, 'quiz') +
       '<div style="display:flex;gap:0.6rem"><a href="#quiz/mistakes" class="btn-ghost" style="text-decoration:none">📕 仅看错题本 (' + mistakeCount + ')</a>' +
       '<button type="button" id="reset-quiz-btn" class="btn-ghost">🔄 重置快测作答记录</button></div>' +

@@ -404,6 +404,227 @@
     };
   }
 
+  /**
+   * 13. Ch16 Lab 13: Young double-slit & thin-film equal-inclination interference (例16.1, 例16.2).
+   */
+  function calcDoubleSlitFilm(params) {
+    var mode = params.mode || 'double-slit';
+    var lambda = Math.max(200, Number(params.lambda_nm || 500)) * 1e-9;
+    if (mode === 'double-slit') {
+      var d = Math.max(0.05, Number(params.d_mm || 0.5)) * 1e-3;
+      var D = Math.max(0.2, Number(params.D_m || 2.0));
+      var n1 = Number(params.n1 !== undefined ? params.n1 : 1.0);
+      var n2 = Number(params.n2 !== undefined ? params.n2 : 1.0);
+      var e = Number(params.e_um || 0) * 1e-6;
+      var x = Number(params.x_mm || 0) * 1e-3;
+      var dx = (D * lambda) / d;
+      var delta = (d * x) / D + (n2 - n1) * e;
+      var shiftOrders = ((n2 - n1) * e) / lambda;
+      var xCentral = -(D / d) * (n2 - n1) * e;
+      var I_rel = 4 * Math.pow(Math.cos((Math.PI * delta) / lambda), 2);
+      return { mode: mode, dx: dx, delta: delta, shiftOrders: shiftOrders, xCentral: xCentral, I_rel: I_rel };
+    }
+    var nf1 = Number(params.n1 !== undefined ? params.n1 : 1.0);
+    var nf2 = Number(params.n2 !== undefined ? params.n2 : 1.38);
+    var nf3 = Number(params.n3 !== undefined ? params.n3 : 1.5);
+    var eFilm = Number(params.e_nm || 90.6) * 1e-9;
+    var iRad = (Number(params.i_deg || 0) * Math.PI) / 180;
+    var hasHalfWave = !((nf1 < nf2 && nf2 < nf3) || (nf1 > nf2 && nf2 > nf3));
+    var sinI = Math.sin(iRad);
+    var rad = Math.max(0, nf2 * nf2 - nf1 * nf1 * sinI * sinI);
+    var opd = 2 * eFilm * Math.sqrt(rad) + (hasHalfWave ? 0.5 * lambda : 0);
+    var I_film = Math.pow(Math.cos((Math.PI * opd) / lambda), 2);
+    var eAR = lambda / (4 * nf2);
+    return { mode: mode, hasHalfWave: hasHalfWave, delta: opd, I_rel: I_film, eAR: eAR };
+  }
+
+  /**
+   * 14. Ch16 Lab 14: Equal-thickness interference — air wedge (例16.7) & Newton's rings (例16.5).
+   */
+  function calcWedgeNewton(params) {
+    var mode = params.mode || 'wedge';
+    var lambda = Math.max(200, Number(params.lambda_nm || 589.3)) * 1e-9;
+    var n = Math.max(1.0, Number(params.n || 1.0));
+    if (mode === 'wedge') {
+      var L = Math.max(1, Number(params.L_mm || 28.88)) * 1e-3;
+      var D_wire = Math.max(1, Number(params.D_um || 57.5)) * 1e-6;
+      var theta = D_wire / L;
+      var l = (lambda * L) / (2 * n * D_wire);
+      var countDark = Math.floor((2 * n * D_wire) / lambda) + 1;
+      return { mode: mode, theta: theta, l: l, countDark: countDark };
+    }
+    var R = Math.max(0.1, Number(params.R_m || 0.8));
+    var e0 = Math.max(0, Number(params.e0_um || 0)) * 1e-6;
+    var k = Math.max(1, Math.round(Number(params.k || 40)));
+    var rSqAir = k * R * lambda;
+    var rSq = Math.max(0, (k * R * lambda) / n - 2 * e0 * R);
+    return { mode: mode, k: k, R: R, n: n, e0: e0, r_air: Math.sqrt(rSqAir), r_k: Math.sqrt(rSq) };
+  }
+
+  /**
+   * 15. Ch17 Lab 15: Single-slit Fraunhofer diffraction (例17.1, 例17.2).
+   */
+  function calcSingleSlit(params) {
+    var a = Math.max(0.02, Number(params.a_mm || 0.15)) * 1e-3;
+    var lambda = Math.max(300, Number(params.lambda_nm || 500)) * 1e-9;
+    var f = Math.max(0.05, Number(params.f_mm || 400)) * 1e-3;
+    var phi = (Number(params.phi_deg || 0) * Math.PI) / 180;
+    var theta = (Number(params.theta_deg || 0) * Math.PI) / 180;
+    var u = (Math.PI * a * (Math.sin(theta) - Math.sin(phi))) / lambda;
+    var I_rel = Math.abs(u) < 1e-9 ? 1.0 : Math.pow(Math.sin(u) / u, 2);
+    var halfWaveZones = (2 * a * Math.abs(Math.sin(theta) - Math.sin(phi))) / lambda;
+    var dx0 = (2 * f * lambda) / a;
+    var dx3 = (6 * f * lambda) / a;
+    return { u: u, I_rel: I_rel, halfWaveZones: halfWaveZones, dx0: dx0, dx3: dx3, theta0Deg: (phi * 180) / Math.PI };
+  }
+
+  /**
+   * 16. Ch17 Lab 16: Diffraction grating — missing orders, oblique incidence & resolving power (例17.3, 例17.4).
+   */
+  function calcGrating(params) {
+    var d = Math.max(0.4, Number(params.d_um || 2.1)) * 1e-6;
+    var a = Math.min(d, Math.max(0.1, Number(params.a_um || 0.7)) * 1e-6);
+    var N = Math.max(2, Math.round(Number(params.N || 8)));
+    var lambda = Math.max(200, Number(params.lambda_nm || 500)) * 1e-9;
+    var iRad = (Number(params.i_deg || 0) * Math.PI) / 180;
+    var thRad = (Number(params.theta_deg || 0) * Math.PI) / 180;
+    var phaseArg = (Math.sin(thRad) + Math.sin(iRad)) / lambda;
+    var u = Math.PI * a * phaseArg;
+    var v = Math.PI * d * phaseArg;
+    var I_diff = Math.abs(u) < 1e-9 ? 1.0 : Math.pow(Math.sin(u) / u, 2);
+    var sinv = Math.sin(v);
+    var I_int = Math.abs(sinv) < 1e-9 ? 1.0 : Math.pow(Math.sin(N * v) / (N * sinv), 2);
+    var I_tot = I_diff * I_int;
+    var kMax = Math.ceil((d * (1 + Math.sin(iRad))) / lambda - 1e-9) - 1;
+    var kMin = Math.floor((d * (-1 + Math.sin(iRad))) / lambda + 1e-9) + 1;
+    var visibleOrders = [];
+    var missingOrders = [];
+    for (var k = kMin; k <= kMax; k++) {
+      var ratio = (k * a) / d;
+      if (k !== 0 && Math.abs(ratio - Math.round(ratio)) < 1e-6) missingOrders.push(k);
+      else visibleOrders.push(k);
+    }
+    return { d: d, a: a, N: N, I_diff: I_diff, I_int: I_int, I_tot: I_tot, visibleOrders: visibleOrders, missingOrders: missingOrders, R_k2: 2 * N };
+  }
+
+  /**
+   * 17. Ch18 Lab 17: Malus law + Brewster angle & Fresnel reflectance (例18.1, 例18.2, 例18.3, 例18.5).
+   */
+  function calcMalusBrewster(params) {
+    var mode = params.mode || 'malus';
+    if (mode === 'malus') {
+      var Inat = Number(params.I_nat !== undefined ? params.I_nat : 1.0);
+      var Ilin = Number(params.I_lin !== undefined ? params.I_lin : 0.0);
+      var alpha = (Number(params.alpha_deg || 0) * Math.PI) / 180;
+      var th13 = (Number(params.theta13_deg !== undefined ? params.theta13_deg : 45) * Math.PI) / 180;
+      var th32 = (Number(params.theta32_deg !== undefined ? params.theta32_deg : 45) * Math.PI) / 180;
+      var I1 = 0.5 * Inat + Ilin * Math.pow(Math.cos(alpha), 2);
+      var I3 = I1 * Math.pow(Math.cos(th13), 2);
+      var I2 = I3 * Math.pow(Math.cos(th32), 2);
+      return { mode: mode, I1: I1, I3: I3, I2: I2 };
+    }
+    var n1 = Math.max(1.0, Number(params.n1 || 1.0));
+    var n2 = Math.max(1.0, Number(params.n2 || 1.7320508));
+    var iDeg = Math.min(89.9, Math.max(0, Number(params.i_deg !== undefined ? params.i_deg : 60)));
+    var i = (iDeg * Math.PI) / 180;
+    var iB = Math.atan(n2 / n1);
+    var sinR = (n1 / n2) * Math.sin(i);
+    var tir = sinR > 1.0;
+    var r = tir ? Math.PI / 2 : Math.asin(sinR);
+    var Rs, Rp;
+    if (tir) { Rs = 1; Rp = 1; }
+    else if (i < 1e-6) { var r0 = Math.pow((n1 - n2) / (n1 + n2), 2); Rs = r0; Rp = r0; }
+    else {
+      Rs = Math.pow(Math.sin(i - r) / Math.sin(i + r), 2);
+      Rp = Math.abs(i + r - Math.PI / 2) < 1e-7 ? 0 : Math.pow(Math.tan(i - r) / Math.tan(i + r), 2);
+    }
+    var I_refl = 0.5 * (Rs + Rp);
+    var DOP_refl = (Rs + Rp) > 1e-12 ? Math.abs(Rs - Rp) / (Rs + Rp) : 0;
+    return { mode: mode, iB_deg: (iB * 180) / Math.PI, r_deg: (r * 180) / Math.PI, tir: tir, Rs: Rs, Rp: Rp, I_refl: I_refl, DOP_refl: DOP_refl };
+  }
+
+  /**
+   * 18. Ch18 Lab 18: Birefringent waveplate polarization state & interference (例18.4, 例18.7, 例18.8).
+   */
+  function calcWaveplatePol(params) {
+    var lambda = Math.max(200, Number(params.lambda_nm || 589.3)) * 1e-9;
+    var no = Number(params.no !== undefined ? params.no : 1.5443);
+    var ne = Number(params.ne !== undefined ? params.ne : 1.5534);
+    var d = Math.max(0.1, Number(params.d_um || 16.189)) * 1e-6;
+    var alpha = (Number(params.alpha_deg !== undefined ? params.alpha_deg : 45) * Math.PI) / 180;
+    var dn = Math.abs(no - ne);
+    var opd = dn * d;
+    var dPhi = (2 * Math.PI * opd) / lambda;
+    var dQuarter = dn > 0 ? lambda / (4 * dn) : Infinity;
+    var dHalf = dn > 0 ? lambda / (2 * dn) : Infinity;
+    var I_perp = Math.pow(Math.sin(2 * alpha), 2) * Math.pow(Math.sin(dPhi / 2), 2);
+    var I_para = 1 - I_perp;
+    return { opd: opd, dPhi: dPhi, dQuarter: dQuarter, dHalf: dHalf, alphaRad: alpha, I_perp: I_perp, I_para: I_para };
+  }
+
+  /**
+   * 19. Ch19 Lab 19: Total internal reflection & consecutive spherical surface refraction (例19.1).
+   * All lengths in meters (SI). ZJU convention: real s > 0, real s' > 0, center C on outgoing side R > 0.
+   */
+  function calcTIRAndSphere(params) {
+    var mode = params.mode || 'sphere-refract';
+    if (mode === 'tir') {
+      var n1 = Math.max(1.0, Number(params.n1 !== undefined ? params.n1 : 1.50));
+      var n2 = Math.max(1.0, Number(params.n2 !== undefined ? params.n2 : 1.00));
+      var thetaDeg = Math.min(89.9, Math.max(0, Number(params.theta_deg !== undefined ? params.theta_deg : 45)));
+      var thetaC = n1 > n2 ? (Math.asin(n2 / n1) * 180) / Math.PI : NaN;
+      var NA = n1 > n2 ? Math.sqrt(n1 * n1 - n2 * n2) : 0;
+      var thetaAccept = (Math.asin(Math.min(1.0, NA)) * 180) / Math.PI;
+      var sinRefr = (n1 / n2) * Math.sin((thetaDeg * Math.PI) / 180);
+      var isTIR = sinRefr >= 1.0 - 1e-12;
+      var refrDeg = isTIR ? 90 : (Math.asin(sinRefr) * 180) / Math.PI;
+      return { mode: mode, n1: n1, n2: n2, thetaC_deg: thetaC, NA: NA, thetaAccept_deg: thetaAccept, isTIR: isTIR, refr_deg: refrDeg };
+    }
+    var nOut = Math.max(1.0, Number(params.n_out !== undefined ? params.n_out : 1.0));
+    var nSph = Math.max(1.0, Number(params.n_sphere !== undefined ? params.n_sphere : 1.5));
+    var R = Math.max(0.01, Number(params.R !== undefined ? params.R : 0.10));
+    var s1 = Number(params.s1 !== undefined ? params.s1 : 0.40);
+    var d = 2 * R;
+    var f1 = (nOut * R) / (nSph - nOut);
+    var f2 = (nSph * R) / (nSph - nOut);
+    var inv1 = (nSph - nOut) / R - nOut / s1;
+    var s1p = Math.abs(inv1) < 1e-12 ? Infinity : nSph / inv1;
+    var s2 = d - s1p;
+    var inv2 = (nOut - nSph) / (-R) - nSph / s2;
+    var s2p = Math.abs(inv2) < 1e-12 ? Infinity : nOut / inv2;
+    return { mode: mode, R: R, d: d, s1: s1, s1p: s1p, s2: s2, s2p: s2p, f1: f1, f2: f2 };
+  }
+
+  /**
+   * 20. Ch19 Lab 20: Spherical mirror reflection (§19.3) & thin-lens lensmaker equation (§19.5).
+   * All lengths in meters (SI). ZJU sign convention strictly enforced.
+   */
+  function calcMirrorLens(params) {
+    var mode = params.mode || 'lens';
+    var s = Number(params.s !== undefined ? params.s : 0.30);
+    var f, sp, m;
+    if (mode === 'mirror') {
+      var R = Number(params.R !== undefined ? params.R : 0.20); // concave mirror R > 0
+      f = R / 2;
+      var invM = 1 / f - 1 / s;
+      sp = Math.abs(invM) < 1e-12 ? Infinity : 1 / invM;
+      m = isFinite(sp) ? -sp / s : Infinity;
+      return { mode: mode, s: s, f: f, sp: sp, m: m, R: R };
+    }
+    var nLens = Number(params.n_lens !== undefined ? params.n_lens : 1.5);
+    var n0 = Number(params.n0 !== undefined ? params.n0 : 1.0);
+    var R1 = Number(params.R1 !== undefined ? params.R1 : 0.20);
+    var R2 = Number(params.R2 !== undefined ? params.R2 : -0.20);
+    var invR1 = Math.abs(R1) > 1e6 ? 0 : 1 / R1;
+    var invR2 = Math.abs(R2) > 1e6 ? 0 : 1 / R2;
+    var power = ((nLens - n0) / n0) * (invR1 - invR2);
+    f = Math.abs(power) < 1e-12 ? Infinity : 1 / power;
+    var invL = power - 1 / s;
+    sp = Math.abs(invL) < 1e-12 ? Infinity : 1 / invL;
+    m = isFinite(sp) ? -sp / s : Infinity;
+    return { mode: mode, s: s, f: f, sp: sp, m: m, power: power, nLens: nLens, n0: n0, R1: R1, R2: R2 };
+  }
+
   return {
     EPS0: EPS0,
     MU0: MU0,
@@ -420,6 +641,14 @@
     calcMagneticMedia: calcMagneticMedia,
     calcFerroHysteresis: calcFerroHysteresis,
     calcMotionalVortex: calcMotionalVortex,
-    calcRLMutual: calcRLMutual
+    calcRLMutual: calcRLMutual,
+    calcDoubleSlitFilm: calcDoubleSlitFilm,
+    calcWedgeNewton: calcWedgeNewton,
+    calcSingleSlit: calcSingleSlit,
+    calcGrating: calcGrating,
+    calcMalusBrewster: calcMalusBrewster,
+    calcWaveplatePol: calcWaveplatePol,
+    calcTIRAndSphere: calcTIRAndSphere,
+    calcMirrorLens: calcMirrorLens
   };
 });

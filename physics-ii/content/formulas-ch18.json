@@ -1,0 +1,58 @@
+[
+  {
+    "name": "自然光起偏规律与马吕斯定律（Malus's Law）",
+    "tex": "I_1 = \\frac{1}{2}I_0, \\qquad I_2 = I_1\\cos^2\\alpha, \\qquad I_{\\mathrm{out}} = \\left(\\frac{I_{\\mathrm{nat}}}{2} + I_{\\mathrm{lin}}\\cos^2\\alpha\\right)\\cos^2\\theta",
+    "use": "计算自然光经过起偏器后的半强度衰减，以及线偏振光（或自然光与线偏振光的非相干混合光）连续通过多片偏振片后的透射光强。",
+    "conditions": "适用于理想二向色性偏振片（无表面反射与透振方向吸收损耗）；若同时存在多束互不相干的入射光（如例18.1），各自经起偏器后光强直接相加。",
+    "pitfall": "在正交偏振片 $P_1 \\perp P_2$ 之间插入与 $P_1$ 成 $45^\\circ$ 的第三片偏振片 $P_3$（例18.5）时，由于每经过一片偏振片都重新筛选一次振动方向并投影一次，最终透射光强不为零，而是 $I_2 = \\frac{1}{2}I_0 \\cos^2 45^\\circ \\cos^2 45^\\circ = \\frac{1}{8}I_0$！",
+    "section": "s18-1"
+  },
+  {
+    "name": "布儒斯特定律（Brewster's Law）与正交几何条件",
+    "tex": "\\tan i_{\\mathrm{B}} = \\frac{n_2}{n_1}, \\qquad i_{\\mathrm{B}} + r = 90^\\circ, \\qquad \\tan r_{\\mathrm{B}} = \\frac{n_1}{n_2}",
+    "use": "确定光从介质 $n_1$ 斜射向介质 $n_2$ 时反射光成为完全 $s$ 线偏振光的布儒斯特角（起偏角）$i_{\\mathrm{B}}$ 及对应的折射角 $r$。",
+    "conditions": "仅适用于透明电介质表面；由光路可逆性，当光以 $r$ 角从 $n_2$ 射向 $n_1$ 界面时（反向布儒斯特条件），反射光同样为完全偏振光（玻璃堆与布儒斯特窗原理）。",
+    "pitfall": "在布儒斯特角入射时，只有**反射光**是完全 $s$ 线偏振光（振动垂直于入射面），**折射光依然是部分偏振光**而非纯 $p$ 偏振光（因为 $s$ 偏振只是部分被反射，仍有相当部分透射进入介质 $n_2$）！",
+    "section": "s18-2"
+  },
+  {
+    "name": "单轴正晶体与负晶体的主折射率及波速判据",
+    "tex": "v_o = \\frac{c}{n_o}, \\qquad v_e(\\theta=90^\\circ) = \\frac{c}{n_e}, \\qquad n_o < n_e \\;(v_o > v_e), \\qquad n_o > n_e \\;(v_o < v_e)",
+    "use": "判定单轴晶体的正负类型及 $o$ 光与 $e$ 光的快慢光轴：正晶体（如石英）$n_o < n_e$（$o$ 光较快）；负晶体（如方解石）$n_o > n_e$（$e$ 光较快）。",
+    "conditions": "这里 $n_e = n_e(\\theta=90^\\circ)$ 指光波沿垂直光轴方向传播时 $e$ 光的主折射率；沿光轴方向（$\\theta=0$）传播时两光速相等、折射率相同（$n_e(0)=n_o$）。",
+    "pitfall": "在负晶体中（如方解石，$n_o = 1.658 > n_e = 1.486$），$e$ 光的主折射率更小意味着它在垂直光轴方向**传播得更快**（$v_e > v_o$），切勿把折射率大小与波速快慢弄反！",
+    "section": "s18-3"
+  },
+  {
+    "name": "波晶片的光程差、相位差与 $1/4$、$1/2$ 波片最小厚度",
+    "tex": "\\delta = \\lvert n_o - n_e \\rvert d, \\qquad \\Delta\\varphi = \\frac{2\\pi}{\\lambda}\\lvert n_o - n_e \\rvert d, \\qquad d_{1/4} = \\frac{\\lambda}{4\\lvert n_o - n_e \\rvert}, \\qquad d_{1/2} = \\frac{\\lambda}{2\\lvert n_o - n_e \\rvert}",
+    "use": "计算给定厚度 $d$ 的平行光轴波片对波长 $\\lambda$ 的单色光引入的相对光程差 $\\delta$ 与相位差 $\\Delta\\varphi$，或设计指定波长的四分之一/二分之一波片最小厚度。",
+    "conditions": "波片光轴必须**平行于晶片表面**，且单色光**垂直入射**；任意奇数倍最小厚度同样满足 $1/4$ 或 $1/2$ 波片的相位差条件，但工程上最小厚度对应零级波片（受波长漂移影响最小）。",
+    "pitfall": "波片的“几分之一波片”属性是**强烈依赖于入射波长 $\\lambda$ 的**（如例18.7）：针对 $\\lambda=500\\,\\mathrm{nm}$ 设计的 $1/4$ 波片，改用 $\\lambda=1000\\,\\mathrm{nm}$ 的光入射时相位差减半，等价于一个 $1/8$ 波片！",
+    "section": "s18-3"
+  },
+  {
+    "name": "线偏振光通过波片后的正交振幅分解与偏振态变换",
+    "tex": "A_o = A\\sin\\alpha, \\qquad A_e = A\\cos\\alpha, \\qquad \\Delta\\varphi = \\varphi_o - \\varphi_e = \\frac{2\\pi}{\\lambda}(n_o - n_e)d",
+    "use": "定量分析线偏振光垂直射入光轴平行表面的波片后，出射光变为线偏振光、圆偏振光还是椭圆偏振光，以及 $1/2$ 波片对线偏振方位的旋转角。",
+    "conditions": "$\\alpha$ 为入射波片前的线偏振光电场方向与晶片光轴（$e$ 轴）之间的夹角；其中 $\\Delta\\varphi = k\\pi$（$k$ 为整数）出射仍为线偏振光（$k$ 为奇数即 $1/2$ 波片使振动方向偏转 $2\\alpha$）；$\\Delta\\varphi = \\pm\\pi/2$ 且 $\\alpha = 45^\\circ$ 出射圆偏振光。",
+    "pitfall": "自然光垂直射入波晶片后，虽然分解出的 $o$ 光与 $e$ 光偏振方向正交，但它们之间原本就没有固定相位差，因此出射光**仍然是自然光**（例18.6 第二步的关键原理），波片不会把自然光变成偏振光！",
+    "section": "s18-4"
+  },
+  {
+    "name": "正交偏振片间的偏振光干涉公式（$P_1 \\perp P_2$）",
+    "tex": "\\Delta\\varphi_{\\perp} = \\frac{2\\pi}{\\lambda}\\lvert n_o - n_e \\rvert d + \\pi, \\qquad A_{o2} = A_{e2} = \\frac{1}{2}A\\sin 2\\alpha, \\qquad I_{\\perp} = I_1\\sin^2 2\\alpha\\sin^2\\left(\\frac{\\pi\\lvert n_o - n_e \\rvert d}{\\lambda}\\right)",
+    "use": "计算起偏器 $P_1$ 与检偏器 $P_2$ 正交时（中间夹波片 $C$，光轴与 $P_1$ 成 $\\alpha$ 角）出射干涉光的振幅、光强及相长/相消波长条件。",
+    "conditions": "加强条件为 $\\Delta\\varphi_{\\perp} = 2k\\pi\\;(k=1,2,\\dots)$，减弱消光条件为 $\\Delta\\varphi_{\\perp} = (2k+1)\\pi\\;(k=0,1,2,\\dots)$；仅当检偏器 $P_2$ 将正交两分量投影至同一方向后，两分量才能发生干涉。",
+    "pitfall": "正交配置下 $o$ 光与 $e$ 光沿 $P_2$ 透振方向的投影系数**符号相反**，因此必然额外引入 $\\pi$ 的附加相位差！忘记加这一个 $\\pi$ 会把相长干涉条件（全波片处其实消光！）和相消条件完全弄反。",
+    "section": "s18-5"
+  },
+  {
+    "name": "平行偏振片间的偏振光干涉公式（$P_1 \\parallel P_2$）",
+    "tex": "\\Delta\\varphi_{\\parallel} = \\frac{2\\pi}{\\lambda}\\lvert n_o - n_e \\rvert d, \\qquad A_{o2} = A\\sin^2\\alpha, \\qquad A_{e2} = A\\cos^2\\alpha, \\qquad I_{\\parallel} = I_1\\left[1 - \\sin^2 2\\alpha\\sin^2\\left(\\frac{\\pi\\lvert n_o - n_e \\rvert d}{\\lambda}\\right)\\right]",
+    "use": "计算 $P_1 \\parallel P_2$ 平行偏振干涉系统的振幅、光强及干涉明暗条纹互补规律（与正交配置满足 $I_{\\perp} + I_{\\parallel} = I_1$）。",
+    "conditions": "加强条件为 $\\Delta\\varphi_{\\parallel} = 2k\\pi$（$A_{\\mathrm{max}} = A_{o2}+A_{e2} = A$），减弱条件为 $\\Delta\\varphi_{\\parallel} = (2k+1)\\pi$（$A_{\\mathrm{min}} = \\lvert A_{o2}-A_{e2}\\rvert = A\\lvert\\cos 2\\alpha\\rvert$）。",
+    "pitfall": "平行配置下两分量的投影**同号**（无附加 $\\pi$ 相位差），且一般情况下 $A_{o2} \\ne A_{e2}$，因而相消极小处通常**并不完全消光**（光强不为零），只有在 $\\alpha = 45^\\circ$（此时 $A_{o2} = A_{e2} = A/2$）时相消处才会彻底变暗！",
+    "section": "s18-5"
+  }
+]

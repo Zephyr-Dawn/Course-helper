@@ -79,4 +79,55 @@ function near(actual, expected, relTol = 1e-4, msg = '') {
   assert.ok(rl.M < rl.M_wrong, 'True M uses inner radius R2, smaller than wrong formula');
 }
 
-console.log('ALL 12 PHYSICS MODELS PASSED UNIT TESTS.');
+// 13-20. Optics Models (Ch16-Ch19)
+{
+  // 13. Ch16 例16.2: double-slit covered with n1=1.4, n2=1.7, lambda=480nm, 5th bright -> central -> e = 8 um
+  const ds = M.calcDoubleSlitFilm({ mode: 'double-slit', lambda_nm: 480, d_mm: 0.5, D_m: 2, n1: 1.4, n2: 1.7, e_um: 8, x_mm: 0 });
+  near(ds.shiftOrders, 5.0, 1e-9, '例16.2 central fringe shifts by 5 orders');
+  const tf = M.calcDoubleSlitFilm({ mode: 'thin-film', lambda_nm: 500, n1: 1.0, n2: 1.38, n3: 1.5, e_nm: 500 / (4 * 1.38), i_deg: 0 });
+  assert.strictEqual(tf.hasHalfWave, false, 'MgF2 (1 < 1.38 < 1.5) has no net half-wave difference');
+  near(tf.I_rel, 0, 1e-9, 'Quarter-wave MgF2 cancels reflection at design wavelength');
+
+  // 14. Ch16 例16.5 (Newton rings) & 例16.7 (air wedge)
+  const w = M.calcWedgeNewton({ mode: 'wedge', lambda_nm: 589.3, n: 1.0, L_mm: 28.88, D_um: 57.5 });
+  near(w.l * 1e3, 4.295 / 29, 1e-2, '例16.7 fringe spacing ~ 4.295/29 mm');
+  const nrLiq = M.calcWedgeNewton({ mode: 'newton', lambda_nm: 500, R_m: 0.8, n: 4 / 3, e0_um: 0, k: 40 });
+  near(nrLiq.r_k * 1e3, 2 * Math.sqrt(3), 1e-9, '例16.5 liquid n=4/3 -> 2*sqrt(3) mm');
+  const nrDrop = M.calcWedgeNewton({ mode: 'newton', lambda_nm: 500, R_m: 0.8, n: 1.0, e0_um: 5, k: 40 });
+  near(nrDrop.r_k * 1e3, 2 * Math.sqrt(2), 1e-9, '例16.5 lower plate 5um -> 2*sqrt(2) mm');
+
+  // 15. Ch17 例17.2: single slit a=0.15 mm, f=400 mm, lambda=500 nm -> dx3 = 8.0 mm
+  const ss = M.calcSingleSlit({ a_mm: 0.15, lambda_nm: 500, f_mm: 400, phi_deg: 0, theta_deg: 0 });
+  near(ss.dx3 * 1e3, 8.0, 1e-9, '例17.2 distance between 3rd dark fringes = 8.0 mm');
+
+  // 16. Ch17 例17.4: grating d=2.1 um, a=0.7 um, lambda=500 nm
+  const gr0 = M.calcGrating({ d_um: 2.1, a_um: 0.7, N: 10, lambda_nm: 500, i_deg: 0, theta_deg: 0 });
+  assert.deepStrictEqual(gr0.visibleOrders, [-4, -2, -1, 0, 1, 2, 4], '例17.4 normal incidence visible orders');
+  const gr30 = M.calcGrating({ d_um: 2.1, a_um: 0.7, N: 10, lambda_nm: 500, i_deg: 30, theta_deg: 0 });
+  assert.deepStrictEqual(gr30.visibleOrders, [-2, -1, 0, 1, 2, 4, 5], '例17.4 30 deg oblique incidence visible orders');
+
+  // 17. Ch18 例18.3 (Brewster) & 例18.5 (3 polarizers)
+  const mb = M.calcMalusBrewster({ mode: 'brewster', n1: 1.0, n2: Math.sqrt(3), i_deg: 60 });
+  near(mb.iB_deg, 60, 1e-6, '例18.3 Brewster angle for n=sqrt(3) is 60 deg');
+  near(mb.Rp, 0, 1e-6, 'Rp vanishes at Brewster angle');
+  const m3 = M.calcMalusBrewster({ mode: 'malus', I_nat: 1.0, I_lin: 0.0, alpha_deg: 0, theta13_deg: 45, theta32_deg: 45 });
+  near(m3.I2, 0.125, 1e-9, '例18.5 I0/8');
+
+  // 18. Ch18 例18.4 (quartz quarter-wave) & 例18.8 (crossed polarizers + lambda/4)
+  const wp = M.calcWaveplatePol({ lambda_nm: 589.3, no: 1.5443, ne: 1.5534, d_um: 16.18956, alpha_deg: 45 });
+  near(wp.dQuarter * 1e6, 16.18956, 1e-4, '例18.4 d_1/4 = 16.19 um');
+  near(wp.I_perp, 0.5, 1e-4, '例18.8 crossed polarizers + quarter wave plate max I/I1 = 0.5');
+
+  // 19 & 20. Ch19 例19.1 (glass sphere n=1.5, d=20cm, s1=40cm -> s1'=60cm, s2'=80/7 cm) & thin lens
+  const sph = M.calcTIRAndSphere({ mode: 'sphere-refract', n_out: 1.0, n_sphere: 1.5, R: 0.10, s1: 0.40 });
+  near(sph.s1p, 0.60, 1e-9, '例19.1 s1_prime = 60 cm');
+  near(sph.s2, -0.40, 1e-9, '例19.1 s2 = -40 cm');
+  near(sph.s2p, 0.80 / 7, 1e-9, '例19.1 s2_prime = 80/7 cm (~11.43 cm)');
+  const tir = M.calcTIRAndSphere({ mode: 'tir', n1: 1.33, n2: 1.0, theta_deg: 50 });
+  near(tir.thetaC_deg, (Math.asin(1 / 1.33) * 180) / Math.PI, 1e-6, 'Water-air critical angle ~48.75 deg');
+  const lens = M.calcMirrorLens({ mode: 'lens', n_lens: 1.5, n0: 1.0, R1: 0.20, R2: -0.20, s: 0.40 });
+  near(lens.f, 0.20, 1e-9, 'Equiconvex n=1.5 R=20cm lens f = 20 cm');
+  near(lens.sp, 0.40, 1e-9, 's = 2f -> s_prime = 2f');
+}
+
+console.log('ALL 20 PHYSICS MODELS PASSED UNIT TESTS.');

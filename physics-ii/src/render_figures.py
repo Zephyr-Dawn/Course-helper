@@ -18,8 +18,25 @@ from PIL import Image
 
 SITE = Path(__file__).resolve().parents[1]
 ROOT = SITE.parent
-PDF_PATH = ROOT / "大学物理甲-II_第1至14讲.pdf"
-CHAPTERS = ["ch09", "ch10", "ch11", "ch12", "ch13", "ch14"]
+PDFS = {
+    "lec01_14": ("大学物理甲-II_第1至14讲.pdf", "课件 PDF"),
+    "p17": ("physics17_20261113.pdf", "第17讲 PDF"),
+    "p18": ("physics18_20261118.pdf", "第18讲 PDF"),
+    "p19": ("physics19_20261120.pdf", "第19讲 PDF"),
+    "p20": ("physics20_20261125.pdf", "第20讲 PDF"),
+    "p21": ("physics21_20261127.pdf", "第21讲 PDF"),
+    "p22": ("physics22_20261202.pdf", "第22讲 PDF"),
+    "p23": ("physics23_20261204.pdf", "第23讲 PDF"),
+}
+CHAPTERS = ["ch09", "ch10", "ch11", "ch12", "ch13", "ch14", "ch16", "ch17", "ch18", "ch19"]
+
+
+def get_doc(docs: Dict[str, fitz.Document], pdf_key: str) -> fitz.Document:
+    if pdf_key not in PDFS:
+        raise ValueError(f"Unknown pdf key '{pdf_key}'")
+    if pdf_key not in docs:
+        docs[pdf_key] = fitz.open(ROOT / PDFS[pdf_key][0])
+    return docs[pdf_key]
 
 
 def page_number_boxes(page: fitz.Page) -> List[Tuple[float, float, float, float]]:
@@ -83,7 +100,7 @@ def render_crop(
     return out_path, True
 
 
-def process_chapter(doc: fitz.Document, ch: str, force: bool = False) -> None:
+def process_chapter(docs: Dict[str, fitz.Document], ch: str, force: bool = False) -> None:
     # 1. Lecture figures: content/figures-chNN.json
     fig_path = SITE / "content" / f"figures-{ch}.json"
     if fig_path.is_file():
@@ -98,9 +115,11 @@ def process_chapter(doc: fitz.Document, ch: str, force: bool = False) -> None:
 
         for fig_id, rec in items:
             rec["id"] = fig_id
+            pdf_key = str(rec.get("pdf", "lec01_14"))
+            doc = get_doc(docs, pdf_key)
             page_num = int(rec["page"])
             crop = rec["crop"]
-            src_label = f"课件 PDF 第 {page_num} 页"
+            src_label = f"{PDFS[pdf_key][1]} 第 {page_num} 页"
             if rec.get("source") != src_label:
                 rec["source"] = src_label
                 changed = True
@@ -131,6 +150,8 @@ def process_chapter(doc: fitz.Document, ch: str, force: bool = False) -> None:
         for rec in ex_list:
             if "crop" in rec and "page" in rec:
                 ex_id = rec["id"]
+                pdf_key = str(rec.get("pdf", "lec01_14"))
+                doc = get_doc(docs, pdf_key)
                 page_num = int(rec["page"])
                 crop = rec["crop"]
                 out_file = SITE / "assets" / "ex" / f"{ex_id}.webp"
@@ -154,9 +175,9 @@ def process_chapter(doc: fitz.Document, ch: str, force: bool = False) -> None:
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
-    doc = fitz.open(PDF_PATH)
+    docs: Dict[str, fitz.Document] = {}
     for ch in args or CHAPTERS:
-        process_chapter(doc, ch, force=force)
+        process_chapter(docs, ch, force=force)
 
 
 if __name__ == "__main__":
