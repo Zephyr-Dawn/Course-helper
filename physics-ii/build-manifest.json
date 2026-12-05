@@ -1,12 +1,12 @@
 {
   "course": "大学物理甲-II（电磁学 + 光学 · 互动复习）",
-  "chapters": 10,
-  "sections": 57,
-  "formulas": 67,
-  "exercises": 88,
-  "quizzes": 57,
+  "chapters": 12,
+  "sections": 67,
+  "formulas": 79,
+  "exercises": 96,
+  "quizzes": 69,
   "images": 225,
-  "mathExpressions": 4402,
-  "htmlBytes": 36240904,
-  "sha256": "880bb962b06f61df04f15fb492138a98f44c8a16b7a01a1317977c7710ead5c1"
+  "mathExpressions": 5207,
+  "htmlBytes": 40305720,
+  "sha256": "bb47482b74424da51b77040e84eb23caa8dc331d02b75898ce040c645a9bfaeb"
 }

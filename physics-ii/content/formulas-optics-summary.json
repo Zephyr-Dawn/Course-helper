@@ -1,0 +1,50 @@
+[
+  {
+    "name": "单缝衍射—多缝干涉光强乘积与缺级法则",
+    "section": "sop-1",
+    "tex": "I(\\theta) = I_0 \\left(\\frac{\\sin\\alpha}{\\alpha}\\right)^2 \\left(\\frac{\\sin N\\beta}{\\sin\\beta}\\right)^2, \\qquad \\alpha = \\frac{\\pi a}{\\lambda}\\sin\\theta,\\quad \\beta = \\frac{\\pi d}{\\lambda}\\sin\\theta,\\quad k_2 = \\frac{d}{a}k_1",
+    "use": "定量描述真实光栅（缝宽 $a$、光栅常数 $d = a+b$、总缝数 $N$）的衍射包络调制多缝干涉图样，并统一判定各级主极大与缺级位置。",
+    "conditions": "平行单色光正入射；其中 $\\alpha, \\beta$ 分别对应 §17.3 中的 $u, v$；取 $N=1$ 退化为单缝夫琅禾费衍射，取 $a \\to 0$ 退化为理想无限窄双缝/多缝干涉。",
+    "pitfall": "缺级判据 $k_2 = (d/a)k_1$（$k_1 = \\pm 1, \\pm 2, \\dots$）仅由几何比值 $d/a$ 决定，与入射波长 $\\lambda$ 和斜入射角 $i$ 均无关；计算屏上可见亮纹数时须先排除缺级再数整数级次。"
+  },
+  {
+    "name": "干涉装置通用光程差与半波损失统一判据",
+    "section": "sop-2",
+    "tex": "\\delta = \\delta_{\\mathrm{geom}} + \\delta', \\qquad \\delta_{\\mathrm{film}} = 2e\\sqrt{n_2^2 - n_1^2\\sin^2 i}, \\qquad \\delta_{\\mathrm{Newton}} \\approx \\frac{nr^2}{R}, \\qquad \\delta' = \\begin{cases} 0, & N_{\\mathrm{low}\\to\\mathrm{high}} \\in \\{0, 2\\} \\\\ \\dfrac{\\lambda}{2}, & N_{\\mathrm{low}\\to\\mathrm{high}} = 1 \\end{cases}",
+    "use": "用同一套光程差主线贯通双缝、洛埃镜、平行薄膜等倾、劈尖及牛顿环等厚干涉的明暗位置计算。",
+    "conditions": "比较两束相干反射光分别经历的“光疏 $\\to$ 光密”界面反射次数 $N_{\\mathrm{low}\\to\\mathrm{high}}$；适用于近正入射或小倾角透明介质界面。",
+    "pitfall": "若在薄膜或牛顿环间隙中充入折射率改变的液体使折射率排序从单调变为非单调（或反之），$\\delta'$ 会在 $0$ 与 $\\lambda/2$ 之间翻转，中心极值与明暗公式随之互换。"
+  },
+  {
+    "name": "光栅斜入射方程与布喇格晶体衍射对照公式",
+    "section": "sop-2",
+    "tex": "d(\\sin\\theta \\pm \\sin i) = k\\lambda \\;\\;(\\lvert k\\rvert < d/\\lambda) \\qquad \\text{vs} \\qquad 2d\\sin\\theta_{\\mathrm{Bragg}} = k\\lambda \\;\\;(\\lambda \\le 2d)",
+    "use": "对照求解光学光栅斜入射主极大最高级次与 X 射线三维晶体原子晶面簇的布喇格衍射级次。",
+    "conditions": "光栅式左端适用于平面透射/反射光栅（$i, \\theta$ 均相对于光栅法线）；布喇格公式适用于平行晶面族间距 $d$ 的周期反射，$k = 1, 2, 3, \\dots$。",
+    "pitfall": "切勿把布喇格公式中的掠射角 $\\theta_{\\mathrm{Bragg}}$（与晶面夹角）混作法线入射角 $i$，且光栅为单倍 $d$ 满足严格不等式 $\\lvert k\\rvert < d/\\lambda$，布喇格为双倍 $2d$ 满足 $\\lambda \\le 2d$。"
+  },
+  {
+    "name": "波晶片相位延迟与偏振光干涉双配置公式",
+    "section": "sop-3",
+    "tex": "\\Delta\\varphi = \\frac{2\\pi}{\\lambda}\\lvert n_o - n_e \\rvert d, \\qquad I_{\\perp} = I_1\\sin^2(2\\alpha)\\sin^2\\!\\left(\\frac{\\Delta\\varphi}{2}\\right), \\qquad I_{\\parallel} = I_1 - I_{\\perp}",
+    "use": "分析线偏振光（光强 $I_1$）垂直入射与光轴成 $\\alpha$ 角的平行平面波晶片后，在无检偏器下的偏振态演化以及加置正交/平行检偏器后的偏振干涉光强。",
+    "conditions": "波片光轴平行于表面；正交配置附加 $\\pi$ 相位差使相消处任意 $\\alpha$ 均可完全消光，平行配置仅在 $\\alpha = 45^\\circ$ 且 $\\Delta\\varphi = (2k+1)\\pi$ 时消光。",
+    "pitfall": "根据阿拉果-菲涅耳定律，若波片后**不放检偏器**，正交的 $o$ 光与 $e$ 光总光强恒为 $I_o + I_e = I_1$，绝无明暗干涉条纹；只有经检偏器投影至同一透振方向才出现干涉。"
+  },
+  {
+    "name": "时间相干极限、光栅色分辨与空域瑞利判据对比",
+    "section": "sop-3",
+    "tex": "L_c = \\frac{\\lambda^2}{\\Delta\\lambda}, \\qquad R_{\\mathrm{grating}} = \\frac{\\lambda}{\\Delta\\lambda} = kN, \\qquad \\theta_R = 1.22\\frac{\\lambda}{D} \\;\\;\\text{vs}\\;\\; \\theta_{1,\\mathrm{slit}} = \\frac{\\lambda}{a}",
+    "use": "统一评估光源时间相干最大光程差上限 $L_c$、光栅分辨双谱线所需总缝数 $N$ 以及圆孔/单缝光学仪器的空间角分辨极限。",
+    "conditions": "准单色光满足 $\\Delta\\lambda \\ll \\lambda$；圆孔口径 $D \\gg \\lambda$、单缝宽度 $a \\gg \\lambda$ 的夫琅禾费小角衍射极限。",
+    "pitfall": "干涉仪要求光程差 $< L_c$ 才看得见单色条纹，而光栅分辨 $\\Delta\\lambda$ 双线却要求总光程差 $kN\\lambda \\ge L_c$；另外单缝第一极小角宽 $\\lambda/a$ 不含圆孔贝塞尔因子 $1.22$。"
+  },
+  {
+    "name": "费马原理与反射/折射/薄透镜通用成像统一表",
+    "section": "sop-4",
+    "tex": "\\delta\\!\\int_A^B n\\,\\mathrm{d}s = 0 \\;\\;\\Longrightarrow\\;\\; \\frac{n_1}{s} + \\frac{n_2}{s'} = \\frac{n_2 - n_1}{R} \\;\\;\\xrightarrow{\\text{thin lens}}\\quad \\frac{1}{s} + \\frac{1}{s'} = \\left(\\frac{n_2}{n_1}-1\\right)\\left(\\frac{1}{R_1}-\\frac{1}{R_2}\\right)",
+    "use": "由费马驻值等光程原理出发，统一计算近轴球面反射镜（形式取 $n_2 = -n_1$）、单球面折射及浸入介质中的薄透镜焦距与物像关系。",
+    "conditions": "近轴（傍轴）光线近似；全部使用以“光线传播方向所在侧为正”的教材统一符号法则；共轴多面逐次成像配合 $s_{k+1} = d - s_k'$。",
+    "pitfall": "薄透镜两侧介质折射率变为 $n_1$ 时，磨镜者公式中折射率因子为 $(n_2/n_1 - 1)$ 而非 $(n_2 - 1)$；当 $n_1 > n_2$ 时凸透镜焦距翻负变为发散透镜，且单球面存在 $f_1 \\neq f_2$。"
+  }
+]

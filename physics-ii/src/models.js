@@ -625,6 +625,75 @@
     return { mode: mode, s: s, f: f, sp: sp, m: m, power: power, nLens: nLens, n0: n0, R1: R1, R2: R2 };
   }
 
+  /**
+   * 21. EM Capstone Lab: Dielectric vs Magnetic media duality & RC vs RL transient synthesis.
+   */
+  function calcEMDuality(params) {
+    var mode = params.mode || 'media';
+    if (mode === 'transient') {
+      var R = Math.max(1, Number(params.R !== undefined ? params.R : 100));
+      var C = Math.max(1e-9, Number(params.C_uF !== undefined ? params.C_uF : 100) * 1e-6);
+      var L = Math.max(1e-6, Number(params.L_mH !== undefined ? params.L_mH : 1000) * 1e-3);
+      var t = Math.max(0, Number(params.t_ms !== undefined ? params.t_ms : 10) * 1e-3);
+      var tauC = R * C;
+      var tauL = L / R;
+      var rcFrac = 1 - Math.exp(-t / tauC);
+      var rlFrac = 1 - Math.exp(-t / tauL);
+      var tMax = 5 * Math.max(tauC, tauL);
+      var samples = [];
+      for (var i = 0; i <= 50; i++) {
+        var tk = (tMax * i) / 50;
+        samples.push({ t_ms: tk * 1e3, rc: 1 - Math.exp(-tk / tauC), rl: 1 - Math.exp(-tk / tauL) });
+      }
+      return {
+        mode: mode, tau_C: tauC, tau_L: tauL, t: t,
+        rcFrac: rcFrac, rlFrac: rlFrac, rcEnergyFrac: rcFrac * rcFrac, rlEnergyFrac: rlFrac * rlFrac,
+        tMax: tMax, samples: samples
+      };
+    }
+    var D = Math.max(0, Number(params.sigma0_uC !== undefined ? params.sigma0_uC : 10) * 1e-6);
+    var epsR = Math.max(1, Number(params.eps_r !== undefined ? params.eps_r : 4));
+    var H = Math.max(0, Number(params.nI0 !== undefined ? params.nI0 : 1000));
+    var muR = Math.max(0.5, Number(params.mu_r !== undefined ? params.mu_r : 4));
+    var E = D / (EPS0 * epsR);
+    var P = D * (1 - 1 / epsR);
+    var B = MU0 * muR * H;
+    var M = (muR - 1) * H;
+    return {
+      mode: 'media', D: D, E: E, P: P, sigma_p: P, w_e: 0.5 * D * E,
+      H: H, B: B, M: M, j_m: M, w_m: 0.5 * B * H, eps_r: epsR, mu_r: muR
+    };
+  }
+
+  /**
+   * 22. Optics Capstone Lab: Unified N-slit wave interference * diffraction envelope + polarization modulation -> geometric limit.
+   */
+  function calcOpticsUnity(params) {
+    var mode = params.mode || 'wave';
+    var N = Math.max(1, Math.min(12, Math.round(Number(params.N !== undefined ? params.N : 4))));
+    var dOverA = Math.max(1.2, Number(params.d_over_a !== undefined ? params.d_over_a : 3.0));
+    var lamOverA = Math.max(0.03, Number(params.lambda_over_a !== undefined ? params.lambda_over_a : 0.20));
+    var polDeg = Number(params.pol_phase_deg !== undefined ? params.pol_phase_deg : 180);
+    var fPol = mode === 'pol-mod' ? Math.pow(Math.sin((polDeg * Math.PI) / 360), 2) : 1;
+    var theta1Deg = lamOverA < 1 ? (Math.asin(lamOverA) * 180) / Math.PI : 90;
+    var kMax = Math.floor(dOverA / lamOverA);
+    var missingPeriod = Math.abs(dOverA - Math.round(dOverA)) < 1e-6 ? Math.round(dOverA) : null;
+    var samples = [];
+    for (var idx = 0; idx <= 180; idx++) {
+      var deg = -45 + idx * 0.5;
+      var rad = (deg * Math.PI) / 180;
+      var alpha = (Math.PI * Math.sin(rad)) / lamOverA;
+      var env = Math.abs(alpha) < 1e-9 ? 1 : Math.pow(Math.sin(alpha) / alpha, 2);
+      var beta = dOverA * alpha;
+      var interf = N <= 1 ? 1 : (Math.abs(Math.sin(beta)) < 1e-9 ? 1 : Math.pow(Math.sin(N * beta) / (N * Math.sin(beta)), 2));
+      samples.push({ thetaDeg: deg, env: fPol * env, I: fPol * env * interf });
+    }
+    return {
+      mode: mode, N: N, d_over_a: dOverA, lambda_over_a: lamOverA, pol_phase_deg: polDeg,
+      f_pol: fPol, theta1_deg: theta1Deg, kMax: kMax, missingPeriod: missingPeriod, samples: samples
+    };
+  }
+
   return {
     EPS0: EPS0,
     MU0: MU0,
@@ -649,6 +718,8 @@
     calcMalusBrewster: calcMalusBrewster,
     calcWaveplatePol: calcWaveplatePol,
     calcTIRAndSphere: calcTIRAndSphere,
-    calcMirrorLens: calcMirrorLens
+    calcMirrorLens: calcMirrorLens,
+    calcEMDuality: calcEMDuality,
+    calcOpticsUnity: calcOpticsUnity
   };
 });

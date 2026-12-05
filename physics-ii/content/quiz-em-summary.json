@@ -1,0 +1,81 @@
+[
+  {
+    "id": "QEM-01",
+    "section": "sem-1",
+    "q": "对比两块厚度均为 $d$ 的无限大均匀平板：甲板带有均匀体电荷密度 $\\rho > 0$，乙板沿 $+z$ 方向流有均匀体电流密度 $\\vec{j} = j\\hat{z}$（$j > 0$），设板中心对称面均为 $x = 0$。关于板内（$\\lvert x\\rvert \\le d/2$）与板外（$\\lvert x\\rvert > d/2$）的 $\\vec{E}(x)$ 与 $\\vec{B}(x)$，下列说法正确的是：",
+    "options": [
+      "两场在板内均与 $\\lvert x\\rvert$ 成正比，且 $\\vec{E}$ 与 $\\vec{B}$ 的方向均垂直于平板表面",
+      "两场在板内均与 $\\lvert x\\rvert$ 成正比、板外大小均保持均匀不变，但 $\\vec{E}$ 垂直于板面而 $\\vec{B}$ 平行于板面",
+      "板内 $E \\propto \\lvert x\\rvert$，而由于磁感线闭合，板外区域 $\\vec{B}$ 恒等于零",
+      "板内 $E$ 与 $B$ 均在中心面 $x = 0$ 处达到极大值，在表面 $x = \\pm d/2$ 处降为零"
+    ],
+    "answer": 1,
+    "explain": "由对称性与高斯定理/安培环路定理：对甲板取垂直板面的对称柱高斯面，$E(x)\\cdot 2S = \\frac{\\rho(2\\lvert x\\rvert S)}{\\varepsilon_0} \\Rightarrow E = \\frac{\\rho x}{\\varepsilon_0}$（$\\lvert x\\rvert \\le d/2$，沿 $\\pm\\hat{x}$ 垂直板面），板外恒为 $\\frac{\\rho d}{2\\varepsilon_0}$；对乙板取平行板面、跨中心面对称的矩形安培环路，$B(x)\\cdot 2l = \\mu_0 j(2\\lvert x\\rvert l) \\Rightarrow B = \\mu_0 j x$（$\\lvert x\\rvert \\le d/2$，沿 $\\pm\\hat{y}$ 平行板面），板外恒为 $\\frac{1}{2}\\mu_0 jd$。两者均在中心面 $x=0$ 为零、表面处达稳恒极大值，关键差异是 $\\vec{E}$ 垂直板面（有源发散）而 $\\vec{B}$ 平行板面（绕电流环绕）。"
+  },
+  {
+    "id": "QEM-02",
+    "section": "sem-2",
+    "q": "关于电介质（$\\vec{D}, \\vec{E}, \\vec{P}$）与磁介质（$\\vec{H}, \\vec{B}, \\vec{M}$）对偶体系的下列论断，完全正确的是：",
+    "options": [
+      "因 $\\oiint_S \\vec{D}\\cdot\\mathrm{d}\\vec{S} = \\sum q_0$ 且 $\\oint_L \\vec{H}\\cdot\\mathrm{d}\\vec{l} = \\sum I_0$，故空间任意一点的 $\\vec{D}$ 仅由自由电荷决定、$\\vec{H}$ 仅由传导电流决定",
+      "$\\vec{H} = \\frac{\\vec{B}}{\\mu_0} + \\vec{M}$，且在无自由电荷/无传导面电流的分界面上，法向分量 $E_n, B_n$ 连续、切向分量 $D_t, H_t$ 连续",
+      "$\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P}$ 而 $\\vec{H} = \\frac{\\vec{B}}{\\mu_0} - \\vec{M}$；在无自由源分界面上，电场线与磁感线分别满足折射律 $\\frac{\\tan\\theta_1}{\\tan\\theta_2} = \\frac{\\varepsilon_{r1}}{\\varepsilon_{r2}}$ 与 $\\frac{\\mu_{r1}}{\\mu_{r2}}$",
+      "介质外表面上的束缚源密度分别为极化面电荷 $\\sigma' = \\vec{P}\\times\\hat{n}_e$ 与磁化面电流 $\\vec{j}_m = \\vec{M}\\cdot\\hat{n}_e$"
+    ],
+    "answer": 2,
+    "explain": "A 错：仅当高度对称使 $\\nabla\\times\\vec{P}=0$、$\\nabla\\cdot\\vec{M}=0$ 时 $\\vec{D}, \\vec{H}$ 才看似只由自由源决定（例如无传导电流的有限长永磁棒内部依然存在退磁场 $\\vec{H}\\neq 0$）；B 错：正确定义是 $\\vec{H} = \\frac{\\vec{B}}{\\mu_0} - \\vec{M}$，且界面连续的是 $D_n, E_t$ 与 $B_n, H_t$；D 错：把点乘与叉乘弄反了（应为 $\\sigma' = \\vec{P}\\cdot\\hat{n}_e$、$\\vec{j}_m = \\vec{M}\\times\\hat{n}_e$）；C 完全正确。"
+  },
+  {
+    "id": "QEM-03",
+    "section": "sem-3",
+    "q": "对比静电场 $\\vec{E}_s$ 与时变磁场激发的涡旋电场 $\\vec{E}_i$，并衔接第 15 章麦克斯韦方程组，下列说法错误的是：",
+    "options": [
+      "$\\vec{E}_s$ 是有源保守场（$\\oiint \\vec{E}_s\\cdot\\mathrm{d}\\vec{S} = q_{\\mathrm{in}}/\\varepsilon_0,\\; \\oint \\vec{E}_s\\cdot\\mathrm{d}\\vec{l}=0$），而 $\\vec{E}_i$ 是无源非保守场（$\\oiint \\vec{E}_i\\cdot\\mathrm{d}\\vec{S} = 0,\\; \\oint \\vec{E}_i\\cdot\\mathrm{d}\\vec{l} = -\\mathrm{d}\\Phi_B/\\mathrm{d}t$）",
+      "即使处于磁场为零的有限长/圆柱形时变磁场外部区域，只要包围变化磁通，空间依然激发有与 $\\partial\\vec{B}/\\partial t$ 成左手螺旋关系的涡旋电场 $\\vec{E}_i$",
+      "为消除电容器充放电等非稳恒电路中安培环路定理的不自洽，第 15 章将对称引入位移电流项 $\\mathrm{d}\\Phi_D/\\mathrm{d}t$（真空中为 $\\mu_0\\varepsilon_0\\mathrm{d}\\Phi_E/\\mathrm{d}t$）",
+      "在涡旋电场存在的区域中，任意两点 $a, b$ 之间的电势差 $U_{ab}$ 依然是路径无关的单值物理量，两只理想电压表从磁通两侧并联到 $a, b$ 必读出相同电压"
+    ],
+    "answer": 3,
+    "explain": "D 错误：因 $\\oint \\vec{E}_i\\cdot\\mathrm{d}\\vec{l} = -\\mathrm{d}\\Phi_B/\\mathrm{d}t \\neq 0$，涡旋电场是**非保守有旋场**，空间不存在单值标量电势；沿左右不同路径绕过变化磁通的两只电压表构成闭合回路并包围净磁通，其读数之差恰好等于该回路包围的感应电动势（双电压表悖论）。A、B、C 均完全正确。"
+  },
+
+  {
+    "id": "QEM-04",
+    "section": "sem-4",
+    "q": "将两块形状不规则的金属电极浸入相对介电常数 $\\varepsilon_r = 4.0$、电导率 $\\sigma = 2.0\\times 10^{-5}\\,\\mathrm{S/m}$ 的无限大均匀弱导电线性介质中，测得两电极间的静电电容为 $C = 200\\,\\mathrm{pF}$（真空介电常数 $\\varepsilon_0 = 8.85\\times 10^{-12}\\,\\mathrm{F/m}$）。则两电极之间的稳恒漏电阻 $R$ 约为：",
+    "options": [
+      "$8.85\\,\\mathrm{k\\Omega}$",
+      "$2.21\\,\\mathrm{k\\Omega}$",
+      "$17.7\\,\\mathrm{k\\Omega}$",
+      "由于电极几何形状未知，无法计算漏电阻 $R$"
+    ],
+    "answer": 0,
+    "explain": "在均匀线性各向同性弱导电介质中，稳恒电流场 $\\vec{j} = \\sigma\\vec{E}$ 与静电场 $\\vec{D} = \\varepsilon\\vec{E}$ 满足完全相同的边值方程，因此无论电极几何形状多么复杂，恒有场路恒等式 $RC = \\frac{\\varepsilon}{\\sigma} = \\frac{\\varepsilon_0\\varepsilon_r}{\\sigma}$。代入数值：$R = \\frac{4.0\\times 8.85\\times 10^{-12}}{2.0\\times 10^{-5}\\times 200\\times 10^{-12}} = \\frac{35.4\\times 10^{-12}}{4.0\\times 10^{-15}} = 8.85\\times 10^3\\,\\Omega = 8.85\\,\\mathrm{k\\Omega}$，故选 A。"
+  },
+  {
+    "id": "QEM-05",
+    "section": "sem-4",
+    "q": "分别考察由直流理想电源 $\\mathcal{E}$、开关与定值电阻 $R$ 串联的 $RC$ 充电电路和 $RL$ 电流增长电路（初始储能均为零）。若保持 $\\mathcal{E}, C, L$ 不变而将串联电阻增大为 $2R$，则两电路的时间常数 $\\tau$ 与稳态储能 $W_{\\infty}$ 的变化情况为：",
+    "options": [
+      "$\\tau_C$ 减半且 $W_{e,\\infty}$ 不变；$\\tau_L$ 加倍且 $W_{m,\\infty}$ 变为原来的 $1/4$",
+      "$\\tau_C$ 加倍且 $W_{e,\\infty}$ 不变；$\\tau_L$ 减半且 $W_{m,\\infty}$ 变为原来的 $1/4$",
+      "$\\tau_C$ 与 $\\tau_L$ 均加倍；$W_{e,\\infty}$ 与 $W_{m,\\infty}$ 均减半",
+      "$\\tau_C$ 加倍且 $W_{e,\\infty}$ 变为原来的 $1/4$；$\\tau_L$ 减半且 $W_{m,\\infty}$ 不变"
+    ],
+    "answer": 1,
+    "explain": "$RC$ 电路时间常数 $\\tau_C = RC$，$R\\to 2R$ 使 $\\tau_C$ 加倍（充电变慢），但直流稳态时电容相当于开路，最终电压仍等于 $\\mathcal{E}$，故最终电储能 $W_{e,\\infty} = \\frac{1}{2}C\\mathcal{E}^2$ 不变；$RL$ 电路时间常数 $\\tau_L = L/R$，$R\\to 2R$ 使 $\\tau_L$ 减半（能量耗散更快、更快达到新稳态），同时稳态电流 $I_m = \\mathcal{E}/R$ 减半，故最终磁储能 $W_{m,\\infty} = \\frac{1}{2}L I_m^2$ 变为原来的 $1/4$。"
+  },
+  {
+    "id": "QEM-06",
+    "section": "sem-5",
+    "q": "以下关于电磁学跨章高频考点的辨析，完全正确的一项是：",
+    "options": [
+      "金属球壳只要接地，其所带净电荷量就必然为零，因为大地取作零电势参考点",
+      "两个不等半径（$R_1 > R_2$）共轴细长直螺线管的互感系数为 $M = \\frac{R_1}{R_2}\\sqrt{L_1 L_2}$",
+      "平行板电容器保持接恒压电源插入电介质时静电能增大，但电介质仍被吸入板间；长直螺线管保持恒定电流通电插入顺磁铁芯时磁能增大，铁芯同样被吸入管内",
+      "霍尔电压 $U_{\\mathrm{H}} = \\frac{IB}{nqb}$ 与导体的横向宽度 $b$ 成反比，且相同电流下 N 型与 P 型半导体载流子受洛伦兹力向相反侧面偏转"
+    ],
+    "answer": 2,
+    "explain": "A 错：接地仅保证导体电势 $U=0$，净电荷不一定为零；B 错：有效交链磁通受限于内管截面积 $\\pi R_2^2$，故 $M = \\frac{R_2}{R_1}\\sqrt{L_1 L_2}$（耦合系数 $K = R_2/R_1 < 1$）；D 错：霍尔电压分母是沿磁场方向的厚度 $d$（宽度 $b$ 被约去），且同一电流方向下正负载流子速度反向，导致 $q\\vec{v}\\times\\vec{B}$ 同向，因而偏转至**同一侧面**（只是堆积电荷异号导致 $U_{\\mathrm{H}}$ 反号）；C 完全体现了电/磁介质在恒源条件下的能量—受力对偶（电源付出 $2\\Delta W$，一半储能一半做机械正功将介质吸入）。"
+  }
+]

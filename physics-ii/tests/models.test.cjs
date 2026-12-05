@@ -128,6 +128,23 @@ function near(actual, expected, relTol = 1e-4, msg = '') {
   const lens = M.calcMirrorLens({ mode: 'lens', n_lens: 1.5, n0: 1.0, R1: 0.20, R2: -0.20, s: 0.40 });
   near(lens.f, 0.20, 1e-9, 'Equiconvex n=1.5 R=20cm lens f = 20 cm');
   near(lens.sp, 0.40, 1e-9, 's = 2f -> s_prime = 2f');
+
+  // 21 & 22. EM Duality & Optics Unity capstone models
+  const emM = M.calcEMDuality({ mode: 'media', sigma0_uC: 10, eps_r: 4, nI0: 1000, mu_r: 4 });
+  near(emM.sigma_p / emM.D, 0.75, 1e-9, 'Dielectric bound charge ratio 1 - 1/eps_r = 0.75');
+  near(emM.j_m / emM.H, 3.0, 1e-9, 'Magnetic surface current M/H = mu_r - 1 = 3.0');
+  const emT = M.calcEMDuality({ mode: 'transient', R: 100, C_uF: 100, L_mH: 1000, t_ms: 10 });
+  near(emT.tau_C, 0.01, 1e-9, 'RC time constant = 10 ms');
+  near(emT.tau_L, 0.01, 1e-9, 'RL time constant = 10 ms');
+  near(emT.rcFrac, 1 - Math.exp(-1), 1e-9, 'RC fraction at t = tau');
+
+  const opW = M.calcOpticsUnity({ mode: 'wave', N: 4, d_over_a: 3.0, lambda_over_a: 0.20 });
+  near(opW.missingPeriod, 3, 1e-9, 'Optics unity missing order period = 3');
+  near(opW.theta1_deg, (Math.asin(0.20) * 180) / Math.PI, 1e-9, 'Single-slit first minimum angle');
+  const opPol0 = M.calcOpticsUnity({ mode: 'pol-mod', N: 2, d_over_a: 3.0, lambda_over_a: 0.20, pol_phase_deg: 0 });
+  near(opPol0.f_pol, 0, 1e-9, 'Crossed polarizers at zero phase vanish');
+  const opGeo = M.calcOpticsUnity({ mode: 'wave', N: 1, d_over_a: 3.0, lambda_over_a: 0.05 });
+  assert(opGeo.theta1_deg < 3.0, 'Geometric optics limit lambda/a=0.05 compresses central diffraction lobe < 3 deg');
 }
 
-console.log('ALL 20 PHYSICS MODELS PASSED UNIT TESTS.');
+console.log('ALL 22 PHYSICS MODELS PASSED UNIT TESTS.');
