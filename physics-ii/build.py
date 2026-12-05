@@ -20,6 +20,7 @@ from mdconv import MathCollector, parse_chapter_markdown, render_inline_md, rend
 CHAPTER_SPECS = [
     {
         "id": "ch09",
+        "module": "em",
         "badge": "第 9 章",
         "shortTitle": "9 真空中的静电场",
         "title": "第 9 章：真空中的静电场",
@@ -29,6 +30,7 @@ CHAPTER_SPECS = [
     },
     {
         "id": "ch10",
+        "module": "em",
         "badge": "第 10 章",
         "shortTitle": "10 导体和电介质",
         "title": "第 10 章：静电场中的导体和电介质",
@@ -38,6 +40,7 @@ CHAPTER_SPECS = [
     },
     {
         "id": "ch11",
+        "module": "em",
         "badge": "第 11 章",
         "shortTitle": "11 稳恒电流",
         "title": "第 11 章：稳恒电流",
@@ -47,6 +50,7 @@ CHAPTER_SPECS = [
     },
     {
         "id": "ch12",
+        "module": "em",
         "badge": "第 12 章",
         "shortTitle": "12 稳恒磁场",
         "title": "第 12 章：稳恒磁场",
@@ -56,6 +60,7 @@ CHAPTER_SPECS = [
     },
     {
         "id": "ch13",
+        "module": "em",
         "badge": "第 13 章",
         "shortTitle": "13 磁场中的磁介质",
         "title": "第 13 章：磁场中的磁介质",
@@ -65,12 +70,49 @@ CHAPTER_SPECS = [
     },
     {
         "id": "ch14",
+        "module": "em",
         "badge": "第 14 章",
         "shortTitle": "14 电磁感应",
         "title": "第 14 章：电磁感应",
         "subtitle": "法拉第定律与楞次定律、动生电动势、感生电动势与涡旋电场、自感与互感、RL暂态与磁场能量",
         "pageRange": "课件第12～14讲 · PDF p405–502",
         "pdfPages": [405, 502],
+    },
+    {
+        "id": "ch16",
+        "module": "optics",
+        "badge": "第 16 章",
+        "shortTitle": "16 光的干涉",
+        "title": "第 16 章：光的干涉",
+        "subtitle": "相干光、杨氏双缝与分波阵面实验、光程与薄膜等倾干涉、劈尖与牛顿环等厚干涉、光学镀膜、迈克耳逊干涉仪与相干性",
+        "pageRange": "课件第17～19讲 · 74页PDF",
+    },
+    {
+        "id": "ch17",
+        "module": "optics",
+        "badge": "第 17 章",
+        "shortTitle": "17 光的衍射",
+        "title": "第 17 章：光的衍射",
+        "subtitle": "惠更斯-菲涅耳原理、单缝夫琅禾费衍射、光栅方程与缺级/分辨本领、圆孔衍射与瑞利判据、X射线布喇格晶体衍射",
+        "pageRange": "课件第19～21讲 · 69页PDF",
+    },
+    {
+        "id": "ch18",
+        "module": "optics",
+        "badge": "第 18 章",
+        "shortTitle": "18 光的偏振",
+        "title": "第 18 章：光的偏振",
+        "subtitle": "自然光与偏振光、马吕斯定律、布儒斯特定律与偶极子机制、双折射与波晶片、椭圆/圆偏振态检验与偏振光干涉",
+        "pageRange": "课件第21～23讲 · 55页PDF",
+    },
+    {
+        "id": "ch19",
+        "module": "optics",
+        "badge": "第 19 章",
+        "shortTitle": "19 几何光学",
+        "title": "第 19 章：几何光学",
+        "subtitle": "几何光学基本定律与费马原理、全内反射与光纤、平面镜与球面镜反射成像及符号法则、单球面折射与薄透镜磨镜者公式",
+        "pageRange": "课件第23讲 · 16页PDF",
     },
 ]
 
@@ -281,7 +323,7 @@ def build() -> None:
     out2.write_text(out_html, encoding="utf-8")
 
     manifest = {
-        "course": "大学物理甲-II（电磁学 · 期中复习）",
+        "course": "大学物理甲-II（电磁学 + 光学 · 互动复习）",
         "chapters": len(chapters_out),
         "sections": sum(len(c["sections"]) for c in chapters_out),
         "formulas": len(formulas_out),

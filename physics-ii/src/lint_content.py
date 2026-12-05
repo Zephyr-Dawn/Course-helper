@@ -15,7 +15,7 @@ from typing import Dict, List, Set
 from mdconv import MathCollector, parse_chapter_markdown, render_inline_md, render_md_fragment
 
 SITE = Path(__file__).resolve().parents[1]
-CHAPTERS = ["ch09", "ch10", "ch11", "ch12", "ch13", "ch14"]
+CHAPTERS = ["ch09", "ch10", "ch11", "ch12", "ch13", "ch14", "ch16", "ch17", "ch18", "ch19"]
 KNOWN_LABS = {
     "dipole-field",
     "ring-disk-gauss",
@@ -29,6 +29,14 @@ KNOWN_LABS = {
     "ferro-hysteresis",
     "motional-vortex",
     "rl-mutual",
+    "double-slit-film",
+    "wedge-newton",
+    "single-slit-diffraction",
+    "grating-diffraction",
+    "malus-brewster",
+    "waveplate-pol",
+    "tir-spherical",
+    "mirror-lens-imaging",
 }
 
 CHINESE_RE = re.compile(r"[\u4e00-\u9fff]")

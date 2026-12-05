@@ -31,13 +31,13 @@ def main() -> None:
     course = json.loads(course_raw)
     images = json.loads(m_images.group(1))
 
-    assert len(course["chapters"]) == 6, f"Expected 6 chapters, got {len(course['chapters'])}"
+    assert len(course["chapters"]) == 10, f"Expected 10 chapters, got {len(course['chapters'])}"
     total_secs = sum(len(c["sections"]) for c in course["chapters"])
-    assert total_secs == 36, f"Expected 36 sections, got {total_secs}"
-    assert len(course["formulas"]) >= 38, f"Expected >=38 formulas, got {len(course['formulas'])}"
-    assert len(course["exercises"]) >= 58, f"Expected >=58 exercises, got {len(course['exercises'])}"
-    assert len(course["quizzes"]) >= 32, f"Expected >=32 quizzes, got {len(course['quizzes'])}"
-    assert len(images) >= 130, f"Expected >=130 embedded WebP images, got {len(images)}"
+    assert total_secs == 57, f"Expected 57 sections, got {total_secs}"
+    assert len(course["formulas"]) >= 64, f"Expected >=64 formulas, got {len(course['formulas'])}"
+    assert len(course["exercises"]) >= 84, f"Expected >=84 exercises, got {len(course['exercises'])}"
+    assert len(course["quizzes"]) >= 52, f"Expected >=52 quizzes, got {len(course['quizzes'])}"
+    assert len(images) >= 200, f"Expected >=200 embedded WebP images, got {len(images)}"
 
     # 3. Verify every data-asset reference in course HTML exists in image-data
     all_sec_html = "\n".join(s["html"] for c in course["chapters"] for s in c["sections"])
@@ -49,12 +49,14 @@ def main() -> None:
         assert ref in images, f"Referenced data-asset '{ref}' missing from image-data"
         assert images[ref].startswith("data:image/webp;base64,"), f"Invalid data URI for '{ref}'"
 
-    # 4. Verify all 12 interactive lab mounts are present in chapter sections
+    # 4. Verify all 20 interactive lab mounts are present in chapter sections
     lab_refs = set(re.findall(r'data-lab="([^"]+)"', all_sec_html))
     expected_labs = {
         "dipole-field", "ring-disk-gauss", "conductor-plates", "dielectric-cap",
         "bridge-circuit", "rc-transient", "biot-savart", "ampere-cyclotron",
         "media-boundary", "ferro-hysteresis", "motional-vortex", "rl-mutual",
+        "double-slit-film", "wedge-newton", "single-slit-diffraction", "grating-diffraction",
+        "malus-brewster", "waveplate-pol", "tir-spherical", "mirror-lens-imaging",
     }
     assert lab_refs == expected_labs, f"Lab mounts mismatch: got {lab_refs}, expected {expected_labs}"
 

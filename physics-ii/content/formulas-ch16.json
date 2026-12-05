@@ -1,0 +1,66 @@
+[
+  {
+    "name": "两相干光波的合光强与明暗干涉条件",
+    "section": "s16-1",
+    "tex": "I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\phi \\xrightarrow{I_1=I_2=I_0} 4I_0\\cos^2\\frac{\\Delta\\phi}{2}, \\qquad \\Delta\\phi = \\frac{2\\pi}{\\lambda}\\delta = \\begin{cases} \\pm 2k\\pi & (\\delta = \\pm k\\lambda,\\; \\text{bright}) \\\\ \\pm(2k-1)\\pi & (\\delta = \\pm(2k-1)\\frac{\\lambda}{2},\\; \\text{dark}) \\end{cases}",
+    "use": "由两束光强 $I_1, I_2$ 及总相位差 $\\Delta\\phi$ 计算叠加光强分布，并由总光程差 $\\delta$（必须计入初相差与反射半波损失等效光程）判定亮暗条纹位置。",
+    "conditions": "两束光满足频率相同、偏振方向相同、相位差恒定的相干条件；$\\lambda$ 为光在真空中的波长。",
+    "pitfall": "光强干涉极值并非总是 $4I_0$ 和 $0$：当两束光强不等（$I_1 \\neq I_2$）时，最大光强为 $(\\sqrt{I_1}+\\sqrt{I_2})^2$，最小光强为 $(\\sqrt{I_1}-\\sqrt{I_2})^2 \\neq 0$，条纹可见度下降。"
+  },
+  {
+    "name": "杨氏双缝干涉条纹位置、条纹间距与插入薄片平移",
+    "section": "s16-2",
+    "tex": "x_{\\mathrm{bright}} = \\pm k\\frac{D}{d}\\lambda,\\quad x_{\\mathrm{dark}} = \\pm\\left(k - \\frac{1}{2}\\right)\\frac{D}{d}\\lambda,\\quad \\Delta x = \\frac{D}{d}\\lambda,\\quad \\Delta x_{\\mathrm{shift}} = \\frac{D}{d}(n - 1)e",
+    "use": "计算杨氏双缝屏上各级明纹（$k=0,1,2,\\dots$）与暗纹（$k=1,2,3,\\dots$）坐标、相邻条纹间距 $\\Delta x$，以及在单缝后盖折射率为 $n$、厚度为 $e$ 的薄片时零级条纹平移量。",
+    "conditions": "远场近轴近似 $D \\gg d, \\lvert x \\rvert$（$\\sin\\theta \\approx \\tan\\theta = x/D$）；若两缝分别盖厚度为 $e$、折射率为 $n_1, n_2$ 的薄膜，则用 $\\lvert n_2 - n_1 \\rvert$ 代替 $(n - 1)$。",
+    "pitfall": "暗纹公式中的级次 $k$ 从 $1$ 开始取（第 1 级暗纹对应 $x = \\pm\\frac{D}{2d}\\lambda$），而亮纹中央 $k=0$；加盖薄片后，整套条纹向**光程增加（折射率较大）的那一缝一侧**平移。"
+  },
+  {
+    "name": "光程与平行平面薄膜等倾干涉光程差（含半波损失判据）",
+    "section": "s16-3",
+    "tex": "\\zeta = \\sum_i n_i x_i, \\qquad \\delta = 2e\\sqrt{n_2^2 - n_1^2\\sin^2 i} + \\delta' = \\begin{cases} k\\lambda & (k=1,2,3,\\dots,\\; \\text{bright}) \\\\ (2k+1)\\frac{\\lambda}{2} & (k=0,1,2,\\dots,\\; \\text{dark}) \\end{cases}",
+    "use": "计算折射率为 $n_2$、厚度为 $e$ 的平行均匀薄膜在折射率为 $n_1$ 的介质中受倾角 $i$ 照射时的反射光等倾干涉条件（透射光附加项 $\\delta''$ 与 $\\delta'$ 互补）。",
+    "conditions": "平行平面薄膜厚度 $e$ 均匀，扩展单色光照射；当 $n_1 < n_2 < n_3$ 或 $n_1 > n_2 > n_3$（单调排序）时 $\\delta' = 0$，当 $n_1 < n_2 > n_3$ 或 $n_1 > n_2 < n_3$（高中间或低中间）时 $\\delta' = \\lambda/2$。",
+    "pitfall": "等倾干涉圆环中心（$i=0$）处光程差**最大**、干涉级次 $k$ **最高**，越靠外围级次 $k$ 越低；当膜厚 $e$ 减小时，同级圆环倾角 $i$ 减小，圆环**向中心收缩并“吞入”**。"
+  },
+  {
+    "name": "空气劈尖等厚干涉条纹厚度、条纹间距与表面瑕疵深度",
+    "section": "s16-4",
+    "tex": "\\delta = 2ne + \\frac{\\lambda}{2}, \\qquad e_{\\mathrm{dark}} = k\\frac{\\lambda}{2n}, \\qquad l = \\frac{\\lambda}{2n\\sin\\theta} \\approx \\frac{\\lambda L}{2nD}, \\qquad H = \\frac{d}{l}\\frac{\\lambda}{2n}",
+    "use": "确定正入射空气劈尖的暗纹膜厚（$k=0,1,2,\\dots$）、相邻条纹间距 $l$、细丝直径 $D$ 与工件表面划痕/凸起深度 $H$。",
+    "conditions": "近正入射（$i \\approx 0$）、小劈角（$\\theta \\ll 1\\,\\mathrm{rad}$）且上下玻璃折射率均大于间隙折射率 $n$（净半波损失 $\\delta' = \\lambda/2$）。",
+    "pitfall": "数取 $N$ 条明纹（或暗纹）占据的总宽度 $W$ 时，相邻条纹间距为 $l = W/(N-1)$ 而非 $W/N$（栅栏柱规则）；判断凹陷还是凸起看条纹向棱边（凹）还是厚端（凸）弯曲。"
+  },
+  {
+    "name": "牛顿环明暗环半径与波长或曲率半径测定",
+    "section": "s16-4",
+    "tex": "e \\approx \\frac{r^2}{2R}, \\qquad r_{\\mathrm{dark}} = \\sqrt{\\frac{kR\\lambda}{n}} \\;(k=0,1,2,\\dots), \\qquad r_{\\mathrm{bright}} = \\sqrt{\\frac{(2k-1)R\\lambda}{2n}} \\;(k=1,2,3,\\dots), \\qquad \\lambda = \\frac{r_{k+m}^2 - r_k^2}{mR}",
+    "use": "由球冠曲率半径 $R$、间隙折射率 $n$ 与环级次 $k$ 求牛顿环半径，或利用环半径平方差消去中心未紧贴或级次起点不确定带来的系统误差。",
+    "conditions": "平凸透镜与平板玻璃折射率均大于间隙介质折射率 $n$（净半波损失 $\\delta' = \\lambda/2$），且满足 $e \\ll R$（$r^2 \\approx 2Re$）。",
+    "pitfall": "若平板玻璃向下平移 $e_0$（未紧贴），同级暗环满足 $\\frac{r'^2}{2R} + e_0 = \\frac{r^2}{2R}$，圆环整体向内收缩；用差值法 $\\lambda = \\frac{r_{k+m}^2 - r_k^2}{mR}$ 可在空气隙条件下自动消除 $e_0$ 的影响。"
+  },
+  {
+    "name": "增透膜与高反射膜的半波损失与最小厚度条件",
+    "section": "s16-5",
+    "tex": "\\text{AR }(n_1 < n_2 < n):\\; 2n_2 e = (2k+1)\\frac{\\lambda}{2} \\implies e_{\\min} = \\frac{\\lambda}{4n_2}; \\qquad \\text{HR }(n_1 < n_2 > n):\\; 2n_2 e + \\frac{\\lambda}{2} = k\\lambda \\implies e_{\\min} = \\frac{\\lambda}{4n_2}",
+    "use": "设计透镜表面氟化镁增透膜（$\\mathrm{MgF}_2, n_2=1.38$）或硫化锌高反射膜（$\\mathrm{ZnS}, n_2=2.35$）的最小光学膜厚。",
+    "conditions": "单色光近正入射到折射率为 $n \\approx 1.5$ 的玻璃基底表面，空气折射率 $n_1 \\approx 1$。增透膜零反射还需振幅匹配条件 $n_2 = \\sqrt{n_1 n}$。",
+    "pitfall": "增透膜与高反射膜的最小设计厚度公式碰巧同为 $\\lambda/(4n_2)$，但物理机制截然相反：增透膜是两表面均有半波损失（$\\delta'=0$）靠 $\\lambda/4$ 光程实现**相消**；高反射膜是仅上表面有半波损失（$\\delta'=\\lambda/2$）靠 $\\lambda/4$ 光程实现**相长**。"
+  },
+  {
+    "name": "迈克耳逊干涉仪位移、薄片折射率与条纹移动数",
+    "section": "s16-6",
+    "tex": "\\Delta l = N\\frac{\\lambda}{2n}, \\qquad \\Delta\\delta = 2(n - 1)d = N\\lambda \\implies n = 1 + \\frac{N\\lambda}{2d}",
+    "use": "由反射镜 $M_1$ 平移距离 $\\Delta l$ 计算移过条纹数 $N$ 或测定光波波长 $\\lambda$；或由一臂插入厚度为 $d$、折射率为 $n$ 的透明薄片导致的条纹移动数 $N$ 测量薄片折射率 $n$。",
+    "conditions": "近正入射且光束在测量臂中**往返两次**穿过等效气隙或待测薄片；环境中空气或介质折射率为 $n$。",
+    "pitfall": "最易漏掉往返因子 $2$：光束来回两次经过薄片（或双程空气隙），单程光程增量 $(n-1)d$ 必须乘以 $2$，即 $\\Delta\\delta = 2(n-1)d$，切忌套用杨氏双缝单程公式 $(n-1)e$。"
+  },
+  {
+    "name": "时间相干性与空间相干性临界条件",
+    "section": "s16-6",
+    "tex": "L_c = \\frac{\\lambda^2}{\\Delta\\lambda}, \\qquad \\tau = \\frac{L_c}{c}, \\qquad 2n_2 e < L_c; \\qquad a_{\\mathrm{crit}} = \\frac{D'}{d}\\lambda",
+    "use": "由光源谱线宽度 $\\Delta\\lambda$ 估算相干长度 $L_c$ 与相干时间 $\\tau$，检验薄膜干涉可见最大厚度；或由光源距双缝距离 $D'$ 与缝距 $d$ 求扩展光源空间相干性的临界宽度 $a_{\\mathrm{crit}}$。",
+    "conditions": "单色性较好的准单色光（$\\Delta\\lambda \\ll \\lambda$）；双缝实验中扩展线光源均匀发光，边缘点到达两缝的几何程差达 $\\lambda/2$ 时全部条纹对比度降为零。",
+    "pitfall": "时间相干性由光谱单色性（$\\Delta\\lambda$）决定，限制了**最大光程差**（膜厚上限）；空间相干性由光源张角（$a/D'$）决定，限制了**双缝间距 $d$ 与光源宽度 $a$**（增大 $D'$ 或减小 $d$ 可提高空间相干性）。"
+  }
+]

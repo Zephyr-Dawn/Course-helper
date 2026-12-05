@@ -1,0 +1,58 @@
+[
+  {
+    "name": "惠更斯-菲涅耳原理积分式与倾斜因子",
+    "section": "s17-1",
+    "tex": "E_P = \\iint_S C'\\frac{A(r)}{r} K(\\theta)\\cos\\left(\\omega t + \\varphi - \\frac{2\\pi r}{\\lambda}\\right)\\mathrm{d}S, \\qquad K(0) = 1,\\; K\\!\\left(\\theta \\ge \\frac{\\pi}{2}\\right) = 0",
+    "use": "定量描述同一波阵面 $S$ 上所有面元 $\\mathrm{d}S$ 发出的相干子波在空间任意点 $P$ 处相干叠加后的合光振动（振幅反比于距离 $r$，光强反比于 $r^2$）。",
+    "conditions": "波阵面 $S$ 上的次波为相干子波；倾斜因子 $K(\\theta)$ 随子波方向与波面法向 $\\vec{n}$ 夹角 $\\theta$ 增大而单调减小，且当 $\\theta \\ge \\pi/2$ 时为零。",
+    "pitfall": "倾斜因子 $K(\\theta \\ge \\pi/2) = 0$ 从物理上解释了为什么波在传播中只向前推进而不向后传播；惠更斯原理只能定性作图定波面，加上“子波相干叠加”才是菲涅耳的定量突破。"
+  },
+  {
+    "name": "单缝夫琅禾费衍射明暗纹条件与中央明纹宽度",
+    "section": "s17-2",
+    "tex": "a\\sin\\theta = \\pm k\\lambda \\;(k = 1,2,3,\\dots), \\qquad a\\sin\\theta \\approx \\pm (2k+1)\\frac{\\lambda}{2} \\;(k = 1,2,3,\\dots), \\qquad \\Delta\\theta_0 = 2\\theta_1 \\approx \\frac{2\\lambda}{a}",
+    "use": "正入射下用菲涅耳半波带法判定单缝衍射暗纹（偶数个半波带，精确）、次级明纹（奇数个半波带，近似）角位置，以及中央明纹角宽度 $\\Delta\\theta_0$ 和焦平面线宽度 $\\Delta x_0 = 2f\\tan\\theta_1 \\approx \\frac{2f\\lambda}{a}$。",
+    "conditions": "平行单色光垂直入射宽度为 $a$ 的单缝，在无限远或焦距为 $f$ 的凸透镜焦平面上观察（计算线宽度 $\\Delta x$ 时小角近似要求 $x \\ll f$）。",
+    "pitfall": "暗纹和次级明纹公式中的级次 $k$ 均从 $1$ 开始（$k \\neq 0$）！$k = 0$ 时 $\\theta = 0$ 对应中央明纹中心，而 $a\\sin\\theta = \\pm \\lambda/2$ 落在第一级暗纹（$a\\sin\\theta_1 = \\pm\\lambda$）内部，并非亮纹极大。"
+  },
+  {
+    "name": "单缝衍射相对光强分布与斜入射光程差",
+    "section": "s17-2",
+    "tex": "\\frac{I}{I_0} = \\left(\\frac{\\sin u}{u}\\right)^2, \\qquad u = \\frac{\\pi a}{\\lambda}(\\sin\\theta \\mp \\sin\\varphi), \\qquad \\delta = a(\\sin\\theta \\mp \\sin\\varphi)",
+    "use": "定量计算任意衍射角 $\\theta$（及入射角 $\\varphi$ 斜入射）处的单缝衍射相对光强 $I/I_0$；由 $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\sin^2 u / u^2) = 0$ 得极值方程 $\\tan u = u$（精确次极大 $u_1 \\approx \\pm 1.43\\pi$，$I_1/I_0 \\approx 4.7\\%$）。",
+    "conditions": "正入射时 $\\varphi = 0$；斜入射且入射光与衍射光在法线两侧时取减号（$\\delta = a\\sin\\theta - a\\sin\\varphi$，中央明纹在 $\\theta = \\varphi$），在法线同侧时取加号（$\\delta = a\\sin\\theta + a\\sin\\varphi$，中央明纹在 $\\theta = -\\varphi$）。",
+    "pitfall": "切勿死记“同加异减”口诀而忽略角度正负约定！最稳妥的方法是在草图上直接画出缝边缘 $A, B$ 的入射波阵面垂足与出射波阵面垂足，比较两束光在入射段与衍射段的光程超前/滞后方向。"
+  },
+  {
+    "name": "光栅方程、暗纹条件与缺级方程",
+    "section": "s17-3",
+    "tex": "d(\\sin\\theta \\pm \\sin i) = k\\lambda \\;(k = 0,\\pm 1,\\pm 2,\\dots), \\qquad Nd\\sin\\theta = \\pm k'\\lambda \\;(k' \\neq kN), \\qquad k_2 = \\frac{d}{a}k_1 \\;(k_1 = \\pm 1,\\pm 2,\\dots)",
+    "use": "求光栅主极大衍射角 $\\theta$、最大可见级数（由 $-1 < \\sin\\theta < 1$ 严格限制）、相邻主极大之间的 $N-1$ 条暗纹与 $N-2$ 个次极大，以及受单缝包络调制的缺级主极大级次 $k_2$。",
+    "conditions": "$d = a + b$ 为光栅常数（$a$ 为透光缝宽，$b$ 为不透光间距），$N$ 为总狭缝数；当 $d/a$ 为有理数时，$k_2 = (d/a)k_1$ 为整数的级次将因单缝衍射零点而缺级。",
+    "pitfall": "（1）最大级次必须满足严格不等式 $\\lvert\\sin\\theta\\rvert < 1$（$\\theta = \\pm 90^\\circ$ 掠射方向光线无法射入透镜成谱）；（2）斜入射不改变缺级方程 $k_2 = (d/a)k_1$，即只要 $d/a = 3$，无论正入射还是斜入射，第 $\\pm 3, \\pm 6, \\dots$ 级均缺级，且缺级不依赖于波长 $\\lambda$。"
+  },
+  {
+    "name": "光栅色分辨本领、主极大角宽度与角色散",
+    "section": "s17-3",
+    "tex": "R = \\frac{\\lambda}{\\Delta\\lambda} = kN, \\qquad \\Delta\\theta_k \\approx \\frac{2\\lambda}{Nd\\cos\\theta_k}, \\qquad D_\\theta = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}\\lambda} = \\frac{k}{d\\cos\\theta}",
+    "use": "计算第 $k$ 级谱线中恰好分辨波长差为 $\\Delta\\lambda$ 的两条近邻谱线所需的最少有效照射狭缝数 $N$（$kN \\ge \\lambda/\\Delta\\lambda$），以及主极大角宽度 $\\Delta\\theta_k$ 和光栅角间距特征。",
+    "conditions": "基于瑞利判据（$\\lambda+\\Delta\\lambda$ 的第 $k$ 级主极大与 $\\lambda$ 的第 $kN+1$ 级暗纹重合）；$N$ 为入射光束实际照亮的总狭缝数。",
+    "pitfall": "光栅分辨本领 $R = kN$ 显式不含光栅常数 $d$（因为条纹间距 $\\mathrm{d}\\theta$ 与主极大半宽 $\\Delta\\theta_k/2$ 均反比于 $d$，比值中 $d$ 恰好约去），且满足 $N \\ge \\lambda/(k\\Delta\\lambda)$ 时必须向上取整（如 $982.17 \\to 983$ 条缝）。"
+  },
+  {
+    "name": "圆孔夫琅禾费衍射爱里斑与光学仪器瑞利判据",
+    "section": "s17-4",
+    "tex": "\\theta_1 \\approx \\sin\\theta_1 = 1.22\\frac{\\lambda}{D}, \\qquad \\theta_{\\min} = \\theta_1 = 1.22\\frac{\\lambda}{D}, \\qquad R = \\frac{1}{\\theta_{\\min}} = \\frac{D}{1.22\\lambda}",
+    "use": "求直径为 $D$ 的圆孔（或透镜/人眼瞳孔）形成爱里斑的角半径 $\\theta_1$、焦平面线半径 $R_{\\mathrm{Airy}} = f\\theta_1$、两非相干物点的最小分辨角 $\\theta_{\\min}$ 及最大可分辨物距 $x = \\Delta l / \\theta_{\\min}$。",
+    "conditions": "满足 $D \\gg \\lambda$ 的小角近似条件；两物点恰好满足瑞利判据时，合成光强曲线两峰之间的谷值约为峰值的 $75\\%$。",
+    "pitfall": "注意圆孔第一级暗环的几何因子是 $1.22$（来自一阶贝塞尔函数 $J_1(u)=0$ 的第一个非零根），切勿与单缝第一级暗纹的因子 $1$（$\\theta_1 \\approx \\lambda/a$）混淆；提高分辨本领途径是增大口径 $D$ 或缩短探测波长 $\\lambda$。"
+  },
+  {
+    "name": "X射线晶体衍射布喇格公式",
+    "section": "s17-5",
+    "tex": "2d\\sin\\theta = k\\lambda \\quad (k = 1, 2, 3, \\dots), \\qquad k_{\\max} = \\left\\lfloor \\frac{2d}{\\lambda} \\right\\rfloor",
+    "use": "定量确定晶面间距为 $d$ 的平行原子面对波长为 $\\lambda$ 的 X 射线产生相长衍射的掠射角 $\\theta$ 与衍射级数 $k$，解释劳厄斑与德拜环的形成条件。",
+    "conditions": "波长 $\\lambda$ 与原子面间距 $d$ 同数量级（约 $0.1\\,\\mathrm{nm}$），且要求 $\\lambda \\le 2d$（否则即使 $\\theta = 90^\\circ$ 也无 $k \\ge 1$ 的衍射极强）。",
+    "pitfall": "布喇格公式中的 $\\theta$ 是**掠射角**（入射线与晶面之间的夹角），而不是几何光学中与晶面法线的入射角 $i$（$\\theta = 90^\\circ - i$）；此外切勿丢掉系数 $2$（光程差为往返两段 $AC + CB = 2d\\sin\\theta$），德拜环锥面半顶角则为 $2\\theta$。"
+  }
+]
