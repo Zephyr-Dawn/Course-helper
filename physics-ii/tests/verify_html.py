@@ -31,12 +31,17 @@ def main() -> None:
     course = json.loads(course_raw)
     images = json.loads(m_images.group(1))
 
-    assert len(course["chapters"]) == 10, f"Expected 10 chapters, got {len(course['chapters'])}"
+    expected_order = [
+        "ch09", "ch10", "ch11", "ch12", "ch13", "ch14", "em-summary",
+        "ch16", "ch17", "ch18", "ch19", "optics-summary",
+    ]
+    actual_order = [c["id"] for c in course["chapters"]]
+    assert actual_order == expected_order, f"Chapter order mismatch: {actual_order}"
     total_secs = sum(len(c["sections"]) for c in course["chapters"])
-    assert total_secs == 57, f"Expected 57 sections, got {total_secs}"
-    assert len(course["formulas"]) >= 64, f"Expected >=64 formulas, got {len(course['formulas'])}"
-    assert len(course["exercises"]) >= 84, f"Expected >=84 exercises, got {len(course['exercises'])}"
-    assert len(course["quizzes"]) >= 52, f"Expected >=52 quizzes, got {len(course['quizzes'])}"
+    assert total_secs == 67, f"Expected 67 sections, got {total_secs}"
+    assert len(course["formulas"]) >= 79, f"Expected >=79 formulas, got {len(course['formulas'])}"
+    assert len(course["exercises"]) >= 96, f"Expected >=96 exercises, got {len(course['exercises'])}"
+    assert len(course["quizzes"]) >= 69, f"Expected >=69 quizzes, got {len(course['quizzes'])}"
     assert len(images) >= 200, f"Expected >=200 embedded WebP images, got {len(images)}"
 
     # 3. Verify every data-asset reference in course HTML exists in image-data
@@ -49,7 +54,7 @@ def main() -> None:
         assert ref in images, f"Referenced data-asset '{ref}' missing from image-data"
         assert images[ref].startswith("data:image/webp;base64,"), f"Invalid data URI for '{ref}'"
 
-    # 4. Verify all 20 interactive lab mounts are present in chapter sections
+    # 4. Verify all 22 interactive lab mounts are present in chapter sections
     lab_refs = set(re.findall(r'data-lab="([^"]+)"', all_sec_html))
     expected_labs = {
         "dipole-field", "ring-disk-gauss", "conductor-plates", "dielectric-cap",
@@ -57,6 +62,7 @@ def main() -> None:
         "media-boundary", "ferro-hysteresis", "motional-vortex", "rl-mutual",
         "double-slit-film", "wedge-newton", "single-slit-diffraction", "grating-diffraction",
         "malus-brewster", "waveplate-pol", "tir-spherical", "mirror-lens-imaging",
+        "em-duality", "optics-unity",
     }
     assert lab_refs == expected_labs, f"Lab mounts mismatch: got {lab_refs}, expected {expected_labs}"
 

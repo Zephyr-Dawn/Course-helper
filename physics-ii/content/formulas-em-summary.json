@@ -1,0 +1,50 @@
+[
+  {
+    "name": "真空静电场与稳恒磁场四条积分基本定理对照",
+    "section": "sem-1",
+    "tex": "\\oiint_S \\vec{E}\\cdot\\mathrm{d}\\vec{S} = \\frac{1}{\\varepsilon_0}\\sum_{S\\mathrm{in}} q,\\; \\oint_L \\vec{E}\\cdot\\mathrm{d}\\vec{l} = 0 \\quad \\Longleftrightarrow \\quad \\oiint_S \\vec{B}\\cdot\\mathrm{d}\\vec{S} = 0,\\; \\oint_L \\vec{B}\\cdot\\mathrm{d}\\vec{l} = \\mu_0\\sum_{L\\mathrm{in}} I",
+    "use": "统摄第 9 章真空静电场（有源保守场）与第 12 章真空稳恒磁场（无源有旋场）的全局几何定理，用于在球、柱、面及螺线管高对称模型中直接脱去积分号求场分布。",
+    "conditions": "静电场要求全部场源静止；稳恒磁场要求闭合传导电流稳恒分布。脱积分号求解仅限于球对称、轴对称、平面对称或无限长/环形螺线管等高度对称情形。",
+    "pitfall": "通量仅由面内电荷决定、环流仅由环内电流决定，但场强 $\\vec{E}, \\vec{B}$ 本身受内外所有场源共同影响；无对称性时不可强行把 $E$ 或 $B$ 提出积分号，应改用微元叠加或挖补补偿法。"
+  },
+  {
+    "name": "电介质与磁介质三矢量定义及界面束缚源公式",
+    "section": "sem-2",
+    "tex": "\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon_0\\varepsilon_r\\vec{E},\\; \\sigma' = \\vec{P}\\cdot\\hat{n}_e \\quad \\Longleftrightarrow \\quad \\vec{H} = \\frac{\\vec{B}}{\\mu_0} - \\vec{M},\\; \\vec{B} = \\mu_0\\mu_r\\vec{H},\\; \\vec{j}_m = \\vec{M}\\times\\hat{n}_e",
+    "use": "联系宏观辅助场（$\\vec{D}, \\vec{H}$）、可测基本场（$\\vec{E}, \\vec{B}$）与介质响应场（$\\vec{P}, \\vec{M}$），并由界面外法线单位矢量 $\\hat{n}_e$ 直接计算极化面电荷 $\\sigma'$ 与磁化面电流 $\\vec{j}_m$。",
+    "conditions": "定义式 $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P}$ 与 $\\vec{H} = \\vec{B}/\\mu_0 - \\vec{M}$ 普遍成立；线性乘积关系 $\\vec{D} = \\varepsilon\\vec{E}$ 与 $\\vec{B} = \\mu\\vec{H}$ 仅适用于各向同性线性介质（铁磁质除外）。",
+    "pitfall": "最易写错符号与常数位置：$\\vec{D}$ 中 $\\vec{P}$ 取正号且 $\\varepsilon_0$ 乘 $\\vec{E}$，而 $\\vec{H}$ 中 $\\vec{M}$ 取负号且 $\\mu_0$ 除 $\\vec{B}$；界面公式分别是点乘（法向分量 $P_n$）与叉乘（切向分量 $M_{\\parallel}$）。"
+  },
+  {
+    "name": "介质界面边值关系、场线折射与场能密度对照",
+    "section": "sem-2",
+    "tex": "D_{1n}=D_{2n},\\; E_{1t}=E_{2t},\\; \\frac{\\tan\\theta_1}{\\tan\\theta_2} = \\frac{\\varepsilon_{r1}}{\\varepsilon_{r2}} \\quad \\Longleftrightarrow \\quad B_{1n}=B_{2n},\\; H_{1t}=H_{2t},\\; \\frac{\\tan\\theta_1}{\\tan\\theta_2} = \\frac{\\mu_{r1}}{\\mu_{r2}},\\; w = \\frac{1}{2}\\vec{D}\\cdot\\vec{E} + \\frac{1}{2}\\vec{B}\\cdot\\vec{H}",
+    "use": "判定电容器串联（等 $D_n$）/并联（等 $E_t$）及磁路交界面场矢量连续性，计算电场线与磁感线跨界面折射角，以及积分求解空间总电磁场能量。",
+    "conditions": "界面无自由面电荷（$\\sigma_0 = 0$）且无传导面电流（$\\alpha_0 = 0$）；折射角 $\\theta_1, \\theta_2$ 均指场线与界面法线之间的夹角；能量密度公式要求线性各向同性介质。",
+    "pitfall": "不可把 $\\tan\\theta_1 / \\tan\\theta_2$ 的介质比例写反：场线进入 $\\varepsilon_r$ 或 $\\mu_r$ 更大的介质时更贴近界面切向（$\\theta$ 变大）；铁磁质磁化存在磁滞损耗，不可直接套用 $w_m = \\frac{1}{2}BH$ 估算循环发热。"
+  },
+  {
+    "name": "动生与感生电动势大统一及麦克斯韦时变环流预告",
+    "section": "sem-3",
+    "tex": "\\varepsilon_{\\mathrm{tot}} = -\\frac{\\mathrm{d}\\Psi}{\\mathrm{d}t} = \\int_L (\\vec{v}\\times\\vec{B} + \\vec{E}_i)\\cdot\\mathrm{d}\\vec{l}, \\qquad \\oint_L \\vec{E}\\cdot\\mathrm{d}\\vec{l} = -\\frac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t} \\;\\xrightarrow{\\mathrm{Ch.15}}\\; \\oint_L \\vec{H}\\cdot\\mathrm{d}\\vec{l} = \\sum_{L\\mathrm{in}} I_0 + \\frac{\\mathrm{d}\\Phi_D}{\\mathrm{d}t}",
+    "use": "统一处理纯切割、纯时变以及“动生+感生”复合感应问题，并揭示第 14 章法拉第定律与第 15 章麦克斯韦位移电流之间的严格对称衔接。",
+    "conditions": "闭合细线回路可直接用 $-\\mathrm{d}\\Psi/\\mathrm{d}t$（回路法向与绕行方向成右手螺旋）；非闭合运动导体处于时变磁场中时应分解为“静止求 $\\vec{E}_i$ + 恒场求 $\\vec{v}\\times\\vec{B}$”。",
+    "pitfall": "涡旋电场 $\\vec{E}_i$ 是无源非保守场（$\\oint \\vec{E}_i\\cdot\\mathrm{d}\\vec{l}\\neq 0$），空间不存在单值电势；在时变磁场周围，同一对节点接两只分列磁通两侧的电压表会读出不同数值。"
+  },
+  {
+    "name": "场与路的几何恒等式：电容、漏电导与传输线自感",
+    "section": "sem-4",
+    "tex": "RC = \\frac{C}{G} = \\frac{\\varepsilon}{\\sigma} = \\varepsilon\\rho, \\qquad L_0 C_0 = \\varepsilon\\mu, \\qquad C_0 = \\frac{2\\pi\\varepsilon}{\\ln(R_2/R_1)},\\; L_0 = \\frac{\\mu}{2\\pi}\\ln\\frac{R_2}{R_1}",
+    "use": "由静电场电容直接秒推任意几何双电极间的漏电阻 $R$（电导 $G$）与介质自发电荷弛豫时间，并利用 $L_0 C_0 = \\varepsilon\\mu$ 快速核验同轴电缆或平行双线传输线的单位长度电感与电容。",
+    "conditions": "两电极间充满均匀、线性、各向同性弱导电介质（$\\varepsilon, \\sigma, \\mu$ 为常数）；$L_0 C_0 = \\varepsilon\\mu$ 中的 $L_0$ 为忽略导体芯线内自感后的外自感。",
+    "pitfall": "若实心圆柱芯线内电流均匀分布，需额外加上芯线内自感 $L_{0,\\mathrm{in}} = \\mu_1/(8\\pi)$，此时总电感与电容之积不再严格等于 $\\varepsilon\\mu$；另外漏电导 $G = 1/R$ 与电容 $C$ 均正比于电极长度。"
+  },
+  {
+    "name": "RC 与 RL 一阶电路暂态演化及储能对偶公式",
+    "section": "sem-4",
+    "tex": "f_{\\mathrm{grow}}(t) = f_{\\infty}\\left(1 - e^{-t/\\tau}\\right),\\; f_{\\mathrm{decay}}(t) = f_0 e^{-t/\\tau},\\; \\tau_C = RC,\\; \\tau_L = \\frac{L}{R},\\; W_e = \\frac{Q^2}{2C} = \\frac{1}{2}CU^2,\\; W_m = \\frac{1}{2}LI^2",
+    "use": "求解含电容或含电感一阶线性电路在开关切换后的指数弛豫过程、时间常数 $\\tau$、$t=0^+$ 与 $t\\to\\infty$ 极限值以及总储能。",
+    "conditions": "电路仅含单个独立储能元件（或可串并联化简为单等效 $C_{\\mathrm{eq}}$ / $L_{\\mathrm{eq}}$）与线性定值电阻；$RC$ 对应电荷 $q$（或 $u_C$）连续，$RL$ 对应电流 $i$（或 $\\Psi$）连续。",
+    "pitfall": "切勿把两个时间常数记反：$RC$ 电路 $\\tau_C = RC$（$R$ 越大越慢），$RL$ 电路 $\\tau_L = L/R$（$R$ 越大耗散越快、时间常数越小）；计算拔插介质做功时必须区分恒 $Q$/恒 $\\Psi$ 与恒 $U$/恒 $I$。"
+  }
+]

@@ -31,10 +31,16 @@
         doneSections: parsed.doneSections || {},
         bookmarks: parsed.bookmarks || {},
         mistakes: parsed.mistakes || {},
-        quizAnswers: parsed.quizAnswers || {}
+        quizAnswers: parsed.quizAnswers || {},
+        sidebarCollapsed: Boolean(parsed.sidebarCollapsed),
+        tocCollapsed: Boolean(parsed.tocCollapsed),
+        topbarPinned: Boolean(parsed.topbarPinned)
       };
     } catch (_) {
-      return { theme: 'light', doneSections: {}, bookmarks: {}, mistakes: {}, quizAnswers: {} };
+      return {
+        theme: 'light', doneSections: {}, bookmarks: {}, mistakes: {}, quizAnswers: {},
+        sidebarCollapsed: false, tocCollapsed: false, topbarPinned: false
+      };
     }
   }
 
@@ -52,6 +58,70 @@
     saveState();
   }
   applyTheme(state.theme);
+
+  var ignoreScrollHideUntil = 0;
+
+  function setTopbarHidden(hidden) {
+    if (state.topbarPinned) hidden = false;
+    document.documentElement.classList.toggle('topbar-hidden', Boolean(hidden));
+  }
+
+  function suppressTopbarAutoHide(ms) {
+    ignoreScrollHideUntil = Date.now() + (ms || 550);
+    setTopbarHidden(false);
+  }
+
+  function syncChromeState() {
+    var layout = document.getElementById('app-layout');
+    if (layout) {
+      layout.classList.toggle('sidebar-collapsed', Boolean(state.sidebarCollapsed));
+      layout.classList.toggle('toc-collapsed', Boolean(state.tocCollapsed));
+    }
+    var sbBtn = document.getElementById('sidebar-toggle');
+    if (sbBtn) sbBtn.classList.toggle('active', !state.sidebarCollapsed);
+    var tocBtn = document.getElementById('toc-toggle');
+    if (tocBtn) tocBtn.classList.toggle('active', !state.tocCollapsed);
+    var pinBtn = document.getElementById('topbar-pin');
+    if (pinBtn) {
+      pinBtn.classList.toggle('active', Boolean(state.topbarPinned));
+      pinBtn.title = state.topbarPinned ? '顶栏已固定（点击恢复自动隐藏）' : '固定顶栏（当前滚动自动隐藏）';
+    }
+    if (state.topbarPinned) setTopbarHidden(false);
+  }
+
+  function closeMobileDrawer() {
+    var sb = document.getElementById('sidebar');
+    var bd = document.getElementById('drawer-backdrop');
+    if (sb) sb.classList.remove('mobile-open');
+    if (bd) bd.classList.remove('visible');
+  }
+
+  function toggleMobileDrawer() {
+    var sb = document.getElementById('sidebar');
+    var bd = document.getElementById('drawer-backdrop');
+    if (!sb) return;
+    var opening = !sb.classList.contains('mobile-open');
+    sb.classList.toggle('mobile-open', opening);
+    if (bd) bd.classList.toggle('visible', opening);
+  }
+
+  function updateTocSpy() {
+    var tocLinks = document.querySelectorAll('#toc-content .toc-link[data-toc]');
+    if (!tocLinks.length) return;
+    var activeId = '';
+    var threshold = 110;
+    document.querySelectorAll('#view-root .section-card[id]').forEach(function (sec) {
+      var rect = sec.getBoundingClientRect();
+      if (rect.top <= threshold) activeId = sec.getAttribute('data-sec-id') || sec.id;
+    });
+    if (!activeId) {
+      var firstLink = tocLinks[0];
+      activeId = firstLink.getAttribute('data-toc');
+    }
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-toc') === activeId);
+    });
+  }
 
   function hydrateImages(scope) {
     (scope || document).querySelectorAll('img[data-asset]').forEach(function (img) {
@@ -142,26 +212,25 @@
     var totalSecs = Object.keys(SECTION_MAP).length;
     var doneCount = Object.keys(state.doneSections).filter(function (k) { return SECTION_MAP[k] && state.doneSections[k]; }).length;
     var pct = totalSecs ? Math.round((doneCount / totalSecs) * 100) : 0;
-    var emLinks = (DATA.chapters || []).filter(function (ch) { return ch.module !== 'optics'; }).map(function (ch) {
-      var chDone = (ch.sections || []).filter(function (s) { return state.doneSections[s.id]; }).length;
-      var cls = activeRoute === ch.id ? 'side-link active' : 'side-link';
-      return '<a href="#' + ch.id + '" class="' + cls + '"><span>' + ch.shortTitle + '</span><span style="font-size:0.76rem;color:var(--text-muted)">' + chDone + '/' + ch.sections.length + '</span></a>';
-    }).join('');
-    var opticsLinks = (DATA.chapters || []).filter(function (ch) { return ch.module === 'optics'; }).map(function (ch) {
-      var chDone = (ch.sections || []).filter(function (s) { return state.doneSections[s.id]; }).length;
-      var cls = activeRoute === ch.id ? 'side-link active' : 'side-link';
-      return '<a href="#' + ch.id + '" class="' + cls + '"><span>' + ch.shortTitle + '</span><span style="font-size:0.76rem;color:var(--text-muted)">' + chDone + '/' + ch.sections.length + '</span></a>';
-    }).join('');
+    function buildSideLinks(chList) {
+      return chList.map(function (ch) {
+        var chDone = (ch.sections || []).filter(function (s) { return state.doneSections[s.id]; }).length;
+        var cls = 'side-link' + (ch.isSummary ? ' summary-link' : '') + (activeRoute === ch.id ? ' active' : '');
+        return '<a href="#' + ch.id + '" class="' + cls + '"><span>' + ch.shortTitle + '</span><span style="font-size:0.75rem;opacity:0.8">' + chDone + '/' + ch.sections.length + '</span></a>';
+      }).join('');
+    }
+    var emLinks = buildSideLinks((DATA.chapters || []).filter(function (ch) { return ch.module !== 'optics'; }));
+    var opticsLinks = buildSideLinks((DATA.chapters || []).filter(function (ch) { return ch.module === 'optics'; }));
     var labCount = (window.LAB_SPECS || []).length;
 
     var html =
       '<div class="side-group">' +
       '<div class="side-group-title">学习进度 (' + doneCount + '/' + totalSecs + ' · ' + pct + '%)</div>' +
-      '<div style="height:8px;background:var(--bg-elev);border-radius:4px;overflow:hidden;margin-bottom:0.6rem"><div style="width:' + pct + '%;height:100%;background:var(--accent)"></div></div>' +
+      '<div style="height:8px;background:var(--bg-elev);border-radius:4px;overflow:hidden;margin-bottom:0.6rem"><div style="width:' + pct + '%;height:100%;background:var(--accent);transition:width 0.25s ease"></div></div>' +
       '<a href="#home" class="side-link' + (activeRoute === 'home' ? ' active' : '') + '"><span>🏠 课程首页与路线图</span></a>' +
       '</div>' +
-      '<div class="side-group"><div class="side-group-title">电磁学讲义 (第9～14章)</div>' + emLinks + '</div>' +
-      (opticsLinks ? '<div class="side-group"><div class="side-group-title">光学讲义 (第16～19章)</div>' + opticsLinks + '</div>' : '') +
+      '<div class="side-group"><div class="side-group-title">电磁学讲义 (第9～14章 + 总结)</div>' + emLinks + '</div>' +
+      (opticsLinks ? '<div class="side-group"><div class="side-group-title">光学讲义 (第16～19章 + 总结)</div>' + opticsLinks + '</div>' : '') +
       '<div class="side-group"><div class="side-group-title">专项强化与工具</div>' +
       '<a href="#exercises" class="side-link' + (activeRoute === 'exercises' ? ' active' : '') + '"><span>📝 课堂例题与练习精解</span><span>' + (DATA.exercises || []).length + '</span></a>' +
       '<a href="#formulas" class="side-link' + (activeRoute === 'formulas' ? ' active' : '') + '"><span>📐 重点公式速查卡片</span><span>' + (DATA.formulas || []).length + '</span></a>' +
@@ -179,8 +248,9 @@
       return list.map(function (ch) {
         var exCount = (DATA.exercises || []).filter(function (e) { return e.ch === ch.id; }).length;
         var fmCount = (DATA.formulas || []).filter(function (f) { return f.ch === ch.id; }).length;
+        var cls = ch.isSummary ? 'ch-overview-card summary-card' : 'ch-overview-card';
         return (
-          '<a href="#' + ch.id + '" class="ch-overview-card" style="text-decoration:none;color:inherit">' +
+          '<a href="#' + ch.id + '" class="' + cls + '" style="text-decoration:none;color:inherit">' +
           '<div><span class="fig-id">' + ch.badge + '</span><h3 style="margin:0.45rem 0 0.35rem;font-size:1.12rem">' + ch.title + '</h3>' +
           '<p style="margin:0 0 0.8rem;font-size:0.88rem;color:var(--text-secondary)">' + ch.subtitle + '</p></div>' +
           '<div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:0.55rem">' +
@@ -188,48 +258,43 @@
         );
       }).join('');
     }
-    var emCards = buildChCards((DATA.chapters || []).filter(function (c) { return c.module !== 'optics'; }));
-    var opticsCards = buildChCards((DATA.chapters || []).filter(function (c) { return c.module === 'optics'; }));
+    var emList = (DATA.chapters || []).filter(function (c) { return c.module !== 'optics'; });
+    var optList = (DATA.chapters || []).filter(function (c) { return c.module === 'optics'; });
     var labCount = (window.LAB_SPECS || []).length;
 
     root.innerHTML =
       '<section class="hero-card">' +
-      '<span class="brand-badge">ZJU 大学物理甲-II · 电磁学 (9～14章) + 光学 (16～19章)</span>' +
+      '<span class="brand-badge">ZJU 大学物理甲-II · 电磁学 (9～14章+总结) + 光学 (16～19章+总结)</span>' +
       '<h1 class="hero-title" style="margin-top:0.5rem">大学物理甲-II（电磁学与光学 · 互动复习讲义）</h1>' +
-      '<p class="hero-sub">基于《大学物理甲-II 第1至23讲》716 页完整课件精编：涵盖<strong>电磁学（第 9～14 章）</strong>与<strong>光学（第 16～19 章：干涉 → 衍射 → 偏振 → 几何光学）</strong>全部物理定义、定理推导、原版配图、' + (DATA.exercises || []).length + ' 道例题精解、' + labCount + ' 个实时物理实验与 ' + (DATA.formulas || []).length + ' 组重点公式速查。（注：第 15 章电磁波、量子力学与历年题待后续补充。）</p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:0.6rem">' +
-      '<a href="#ch16" class="btn-primary" style="text-decoration:none">🔬 直接进入光学专题（第 16～19 章）</a>' +
-      '<a href="#ch09" class="btn-ghost" style="text-decoration:none">⚡ 从第 9 章电磁学开始</a>' +
-      '<a href="#exercises" class="btn-ghost" style="text-decoration:none">📝 全部课堂例题精解 (' + (DATA.exercises || []).length + ' 题)</a>' +
-      '<a href="#formulas" class="btn-ghost" style="text-decoration:none">📐 重点公式速查 (' + (DATA.formulas || []).length + ' 组)</a>' +
-      '<a href="#labs" class="btn-ghost" style="text-decoration:none">🧪 互动物理实验室 (' + labCount + ' 组)</a>' +
+      '<p class="hero-sub">严格按照课程教学顺序编排：涵盖<strong>模块一 · 电磁学（第 9～14 章 + 板块总复习）</strong>与<strong>模块二 · 光学（第 16～19 章：干涉 → 衍射 → 偏振 → 几何光学 + 板块总复习）</strong>全部物理定义、定理推导、原版配图、' + (DATA.exercises || []).length + ' 道例题精解、' + labCount + ' 个实时物理实验与 ' + (DATA.formulas || []).length + ' 组重点公式速查。（注：第 15 章电磁波、量子力学与历年题待后续补充。）</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:0.55rem">' +
+      '<a href="#ch09" class="btn-primary" style="text-decoration:none">⚡ 从第 9 章按顺序开始复习</a>' +
+      '<a href="#em-summary" class="btn-ghost" style="text-decoration:none">🧭 电磁学板块总结</a>' +
+      '<a href="#ch16" class="btn-ghost" style="text-decoration:none">🔬 进入光学专题（第 16～19 章）</a>' +
+      '<a href="#optics-summary" class="btn-ghost" style="text-decoration:none">🌈 光学板块总结</a>' +
+      '<a href="#exercises" class="btn-ghost" style="text-decoration:none">📝 习题库 (' + (DATA.exercises || []).length + ')</a>' +
+      '<a href="#formulas" class="btn-ghost" style="text-decoration:none">📐 公式速查 (' + (DATA.formulas || []).length + ')</a>' +
+      '<a href="#labs" class="btn-ghost" style="text-decoration:none">🧪 实验室 (' + labCount + ')</a>' +
       '</div></section>' +
-      '<h2 style="margin:1.4rem 0 0.6rem;font-size:1.25rem">🔬 光学复习章节导航（第 16～19 章：干涉 · 衍射 · 偏振 · 几何光学）</h2>' +
-      '<div class="chapter-grid">' + opticsCards + '</div>' +
-      '<h2 style="margin:1.4rem 0 0.6rem;font-size:1.25rem">⚡ 电磁学复习章节导航（第 9～14 章 / 第 1～14 讲）</h2>' +
-      '<div class="chapter-grid">' + emCards + '</div>' +
+      '<h2 style="margin:1.4rem 0 0.6rem;font-size:1.25rem">⚡ 模块一：电磁学讲义与板块总结（第 9～14 章 → 总结）</h2>' +
+      '<div class="chapter-grid">' + buildChCards(emList) + '</div>' +
+      '<h2 style="margin:1.4rem 0 0.6rem;font-size:1.25rem">🔬 模块二：光学讲义与板块总结（第 16～19 章：干涉 → 衍射 → 偏振 → 几何光学 → 总结）</h2>' +
+      '<div class="chapter-grid">' + buildChCards(optList) + '</div>' +
       '<section class="section-card">' +
       '<div class="sec-header"><h3 class="sec-title">🗺️ 课程总体架构与内容更新状态</h3></div>' +
-      '<p style="margin-top:0;color:var(--text-secondary)">本系统采用模块化单文件编译架构（<code>physics-ii/</code> 源码工程），当前已完成<strong>电磁学（第 9～14 章，502 页）</strong>与<strong>光学（第 16～19 章，214 页）</strong>全部讲义整理，并为剩余章节与真题预留了扩展槽位：</p>' +
+      '<p style="margin-top:0;color:var(--text-secondary)">本系统按讲课时间线与知识逻辑严格编排，每个已完成板块末尾均设有<strong>专题总复习章</strong>，串联对称规律、公式边界与跨章综合题：</p>' +
       '<table><thead><tr><th>模块阶段</th><th>章节 / 专题范围</th><th>状态与数据源</th></tr></thead><tbody>' +
-      '<tr><td><strong>第一模块：电磁学（第 9～14 章）</strong></td><td>静电场 · 导体与电介质 · 稳恒电流 · 稳恒磁场 · 磁介质 · 电磁感应</td><td><span class="fig-id">✅ 已完成 (502页PDF全覆盖)</span></td></tr>' +
+      '<tr><td><strong>第一模块：电磁学（第 9～14 章 + 总结）</strong></td><td>静电场 · 导体与电介质 · 稳恒电流 · 稳恒磁场 · 磁介质 · 电磁感应 · 电磁学板块总结</td><td><span class="fig-id">✅ 已完成 (502页PDF + 板块总结)</span></td></tr>' +
       '<tr><td><strong>第二模块：电磁场与电磁波（待补充）</strong></td><td>第15章 位移电流、麦克斯韦方程组、电磁波的产生与传播、坡印廷矢量</td><td><span class="fig-src">⏳ 预留扩展槽 (ch15)</span></td></tr>' +
-      '<tr><td><strong>第三模块：光学（第 16～19 章）</strong></td><td>第16章 光的干涉 · 第17章 光的衍射 · 第18章 光的偏振 · 第19章 几何光学</td><td><span class="fig-id">✅ 已完成 (第17～23讲 214页PDF)</span></td></tr>' +
+      '<tr><td><strong>第三模块：光学（第 16～19 章 + 总结）</strong></td><td>光的干涉 · 光的衍射 · 光的偏振 · 几何光学 · 光学板块总结</td><td><span class="fig-id">✅ 已完成 (第17～23讲 + 板块总结)</span></td></tr>' +
       '<tr><td><strong>第四模块：量子物理基础与历年真题</strong></td><td>黑体辐射、光电效应、康普顿散射、德布罗意波、薛定谔方程 + 小测/历年真题精解</td><td><span class="fig-src">⏳ 预留扩展槽 (quantum/exams)</span></td></tr>' +
       '</tbody></table></section>';
 
     document.getElementById('toc-content').innerHTML =
-      '<div class="side-group-title">快速入口</div>' +
-      '<a href="#ch16" class="toc-link">第16章 光的干涉</a>' +
-      '<a href="#ch17" class="toc-link">第17章 光的衍射</a>' +
-      '<a href="#ch18" class="toc-link">第18章 光的偏振</a>' +
-      '<a href="#ch19" class="toc-link">第19章 几何光学</a>' +
-      '<a href="#ch09" class="toc-link">第9章 真空中的静电场</a>' +
-      '<a href="#ch10" class="toc-link">第10章 导体和电介质</a>' +
-      '<a href="#ch11" class="toc-link">第11章 稳恒电流</a>' +
-      '<a href="#ch12" class="toc-link">第12章 稳恒磁场</a>' +
-      '<a href="#ch13" class="toc-link">第13章 磁场中的磁介质</a>' +
-      '<a href="#ch14" class="toc-link">第14章 电磁感应</a>';
+      '<div class="side-group-title">电磁学 (第9～14章)</div>' +
+      emList.map(function (c) { return '<a href="#' + c.id + '" class="toc-link">' + c.shortTitle + '</a>'; }).join('') +
+      '<div class="side-group-title" style="margin-top:0.85rem">光学 (第16～19章)</div>' +
+      optList.map(function (c) { return '<a href="#' + c.id + '" class="toc-link">' + c.shortTitle + '</a>'; }).join('');
   }
 
   function renderChapterView(root, chId, targetSecId) {
@@ -260,6 +325,14 @@
       ? unmountedExs.map(renderExCardHtml).join('')
       : '<p style="margin:0;color:var(--text-secondary)">本章全部 ' + chExs.length + ' 道典型例题已随文嵌入各讲义小节中，您也可前往 <a href="#exercises/' + chId + '">📝 精选习题库 (' + ch.shortTitle + ' 专项视图)</a> 集中练习。</p>';
 
+    var chIdx = (DATA.chapters || []).findIndex(function (c) { return c.id === chId; });
+    var prevCh = chIdx > 0 ? DATA.chapters[chIdx - 1] : null;
+    var nextCh = (chIdx >= 0 && chIdx < DATA.chapters.length - 1) ? DATA.chapters[chIdx + 1] : null;
+    var pagerHtml = '<nav class="chapter-pager" aria-label="章节翻页">' +
+      (prevCh ? '<a href="#' + prevCh.id + '" class="pager-btn prev"><span class="pager-kicker">← 上一章</span><span class="pager-title">' + prevCh.title + '</span></a>' : '<a href="#home" class="pager-btn prev"><span class="pager-kicker">← 返回目录</span><span class="pager-title">首页课程总览</span></a>') +
+      (nextCh ? '<a href="#' + nextCh.id + '" class="pager-btn next"><span class="pager-kicker">下一章 →</span><span class="pager-title">' + nextCh.title + '</span></a>' : '<a href="#exercises" class="pager-btn next"><span class="pager-kicker">巩固强化 →</span><span class="pager-title">进入精选习题库</span></a>') +
+      '</nav>';
+
     root.innerHTML =
       '<section class="hero-card">' +
       '<span class="fig-id">' + ch.badge + ' · ' + ch.pageRange + '</span>' +
@@ -276,7 +349,8 @@
       exBottomBody + '</section>' +
       '<section class="section-card" id="sec-' + chId + '-quiz">' +
       '<div class="sec-header"><h2 class="sec-title">⚡ 本章概念快测 (' + chQzs.length + ' 题)</h2></div>' +
-      chQzs.map(renderQuizCardHtml).join('') + '</section>';
+      chQzs.map(renderQuizCardHtml).join('') + '</section>' +
+      pagerHtml;
 
     // Hydrate inline exercise mounts {{ex:ID}} if any
     root.querySelectorAll('.inline-ex-mount[data-ex]').forEach(function (el) {
@@ -293,10 +367,11 @@
       (ch.sections || []).map(function (s) {
         return '<a href="#' + chId + '/' + s.id + '" class="toc-link" data-toc="' + s.id + '">' + s.rawTitle + '</a>';
       }).join('') +
-      '<a href="#' + chId + '/sec-' + chId + '-formulas" class="toc-link">📐 本章重点公式</a>' +
-      '<a href="#' + chId + '/sec-' + chId + '-exercises" class="toc-link">📝 本章例题全解</a>' +
-      '<a href="#' + chId + '/sec-' + chId + '-quiz" class="toc-link">⚡ 本章概念快测</a>';
+      '<a href="#' + chId + '/sec-' + chId + '-formulas" class="toc-link" data-toc="sec-' + chId + '-formulas">📐 本章重点公式</a>' +
+      '<a href="#' + chId + '/sec-' + chId + '-exercises" class="toc-link" data-toc="sec-' + chId + '-exercises">📝 本章例题全解</a>' +
+      '<a href="#' + chId + '/sec-' + chId + '-quiz" class="toc-link" data-toc="sec-' + chId + '-quiz">⚡ 本章概念快测</a>';
     document.getElementById('toc-content').innerHTML = tocHtml;
+    updateTocSpy();
 
     if (targetSecId) {
       var el = document.getElementById('sec-' + targetSecId) || document.getElementById(targetSecId);
@@ -304,6 +379,15 @@
     } else {
       window.scrollTo(0, 0);
     }
+  }
+
+  function renderListToc(routePrefix, activeCh) {
+    var html = '<div class="side-group-title">按章节筛选</div>' +
+      '<a href="#' + routePrefix + '" class="toc-link' + (activeCh === 'all' ? ' active' : '') + '">全部章节</a>' +
+      (DATA.chapters || []).map(function (c) {
+        return '<a href="#' + routePrefix + '/' + c.id + '" class="toc-link' + (activeCh === c.id ? ' active' : '') + '">' + c.shortTitle + '</a>';
+      }).join('');
+    document.getElementById('toc-content').innerHTML = html;
   }
 
   function renderFilterPills(activeCh, routePrefix) {
@@ -323,10 +407,11 @@
       '<section class="hero-card">' +
       '<span class="fig-id">精选习题库 · 课件例题与思考题独立精解</span>' +
       '<h1 class="hero-title" style="margin-top:0.4rem">课堂例题、练习与思考题全解 (' + list.length + ' 题)</h1>' +
-      '<p class="hero-sub">完整收录第 9～14 章（电磁学）与第 16～19 章（光学）PDF 课件内的全部典型例题、随堂练习与深度思考题，每道题均配有原题配图、审题提示、独立分步推导、量纲/极限验算及原课件对照勘误。</p>' +
+      '<p class="hero-sub">完整收录第 9～14 章（电磁学 + 板块总结）与第 16～19 章（光学 + 板块总结）全部典型例题与跨章综合题，每题配审题提示、独立分步推导与量纲验算。</p>' +
       renderFilterPills(ch, 'exercises') +
       '</section>' +
       list.map(renderExCardHtml).join('');
+    renderListToc('exercises', ch);
     hydrateImages(root);
     window.scrollTo(0, 0);
   }
@@ -337,11 +422,12 @@
     root.innerHTML =
       '<section class="hero-card">' +
       '<span class="fig-id">人工精选 · 重点公式速查</span>' +
-      '<h1 class="hero-title" style="margin-top:0.4rem">第 9～14、16～19 章核心公式与适用边界卡片 (' + list.length + ' 组)</h1>' +
-      '<p class="hero-sub">拒绝机械堆砌中间推导式：每张卡片人工提炼核心定律、物理用途、严格适用条件（对称性/近轴/相干/波片相位差）与考场高频陷阱。</p>' +
+      '<h1 class="hero-title" style="margin-top:0.4rem">电磁学与光学核心公式及适用边界卡片 (' + list.length + ' 组)</h1>' +
+      '<p class="hero-sub">每张卡片精炼呈现核心定律、适用条件（对称性/近轴/相干/波片相位差）与考场高频陷阱。</p>' +
       renderFilterPills(ch, 'formulas') +
       '</section>' +
       '<div class="formula-grid">' + list.map(renderFormulaCardHtml).join('') + '</div>';
+    renderListToc('formulas', ch);
     window.scrollTo(0, 0);
   }
 
@@ -352,10 +438,11 @@
       '<section class="hero-card">' +
       '<span class="fig-id">' + (window.LAB_SPECS || []).length + ' 组实时物理仿真实验</span>' +
       '<h1 class="hero-title" style="margin-top:0.4rem">大学物理甲-II 互动物理实验室</h1>' +
-      '<p class="hero-sub">拖动滑块实时改变电荷、介电常数、桥臂电阻、磁场参数、双缝/薄膜厚度、光栅参数、波片厚度或球面镜物距，直观检验物理定律与多解临界条件。</p>' +
+      '<p class="hero-sub">拖动滑块实时改变电荷、介电常数、磁场参数、双缝/薄膜厚度、光栅参数、波片厚度或球面镜物距，直观检验物理定律与对称对偶关系。</p>' +
       renderFilterPills(ch, 'labs') +
       '</section>' +
       specs.map(function (sp) { return '<div class="lab-mount" data-lab="' + sp.id + '"></div>'; }).join('');
+    renderListToc('labs', ch);
     if (window.mountAllLabs) window.mountAllLabs(root);
     window.scrollTo(0, 0);
   }
@@ -371,12 +458,13 @@
       '<section class="hero-card">' +
       '<span class="fig-id">概念辨析与错题追踪</span>' +
       '<h1 class="hero-title" style="margin-top:0.4rem">电磁学与光学核心概念快测 (' + list.length + ' 题)</h1>' +
-      '<p class="hero-sub">涵盖静电场高斯定理、介质边界、安培环路、电磁感应，以及薄膜半波损失、等倾/等厚条纹移动、光栅缺级分辨、布儒斯特角/波片手性与几何成像符号法则等高频概念辨析。</p>' +
+      '<p class="hero-sub">涵盖静电/磁场对称对偶、介质边界、电磁感应、薄膜半波损失、光栅缺级分辨、偏振态检验与几何成像符号法则等高频概念辨析。</p>' +
       renderFilterPills(ch, 'quiz') +
       '<div style="display:flex;gap:0.6rem"><a href="#quiz/mistakes" class="btn-ghost" style="text-decoration:none">📕 仅看错题本 (' + mistakeCount + ')</a>' +
       '<button type="button" id="reset-quiz-btn" class="btn-ghost">🔄 重置快测作答记录</button></div>' +
       '</section>' +
       (list.length ? list.map(renderQuizCardHtml).join('') : '<div class="section-card">当前筛选下暂无题目。</div>');
+    renderListToc('quiz', ch);
     bindSectionAndQuizEvents(root);
     var resetBtn = document.getElementById('reset-quiz-btn');
     if (resetBtn) {
@@ -444,10 +532,13 @@
     var base = parts[0] || 'home';
     var sub = parts[1] || '';
     var root = document.getElementById('view-root');
+    var navKey = CHAPTER_MAP[base] ? (CHAPTER_MAP[base].module === 'optics' ? 'optics' : 'em') : base;
 
     document.querySelectorAll('.nav-pill').forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('data-nav') === base);
+      a.classList.toggle('active', a.getAttribute('data-nav') === navKey);
     });
+    closeMobileDrawer();
+    suppressTopbarAutoHide(350);
     renderSidebar(base);
 
     if (CHAPTER_MAP[base]) renderChapterView(root, base, sub);
@@ -456,15 +547,70 @@
     else if (base === 'labs') renderLabsView(root, sub || 'all');
     else if (base === 'quiz') renderQuizView(root, sub || 'all');
     else renderHomeView(root);
+
+    root.classList.remove('view-enter');
+    void root.offsetWidth;
+    root.classList.add('view-enter');
   }
 
-  // Global UI bindings: sidebar toggle, theme toggle, print, image zoom, search
+  // Chrome controls: collapsible sidebars, auto-hide animated topbar, read progress & TOC spy
+  syncChromeState();
+  var lastScrollY = window.scrollY || 0;
+  var progressEl = document.getElementById('read-progress');
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressEl) progressEl.style.width = (docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0).toFixed(1) + '%';
+    var dy = y - lastScrollY;
+    if (y < 80) setTopbarHidden(false);
+    else if (dy > 12 && Date.now() > ignoreScrollHideUntil) setTopbarHidden(true);
+    else if (dy < -8) setTopbarHidden(false);
+    lastScrollY = y;
+    updateTocSpy();
+  }, { passive: true });
+
+  var hoverZone = document.getElementById('topbar-hover-zone');
+  if (hoverZone) hoverZone.addEventListener('mouseenter', function () { suppressTopbarAutoHide(500); });
+  var restoreBtn = document.getElementById('topbar-restore');
+  if (restoreBtn) restoreBtn.addEventListener('click', function () { suppressTopbarAutoHide(700); });
+  var topbarEl = document.getElementById('topbar');
+  if (topbarEl) topbarEl.addEventListener('focusin', function () { suppressTopbarAutoHide(500); });
+
+  var pinBtn = document.getElementById('topbar-pin');
+  if (pinBtn) {
+    pinBtn.addEventListener('click', function () {
+      state.topbarPinned = !state.topbarPinned;
+      saveState();
+      syncChromeState();
+    });
+  }
+  var tocToggleBtn = document.getElementById('toc-toggle');
+  if (tocToggleBtn) {
+    tocToggleBtn.addEventListener('click', function () {
+      suppressTopbarAutoHide(650);
+      state.tocCollapsed = !state.tocCollapsed;
+      saveState();
+      syncChromeState();
+    });
+  }
   document.getElementById('sidebar-toggle').addEventListener('click', function () {
-    var layout = document.getElementById('app-layout');
-    var sb = document.getElementById('sidebar');
-    if (window.innerWidth <= 860) sb.classList.toggle('mobile-open');
-    else layout.classList.toggle('sidebar-collapsed');
+    suppressTopbarAutoHide(650);
+    if (window.innerWidth <= 860) {
+      toggleMobileDrawer();
+    } else {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      saveState();
+      syncChromeState();
+    }
   });
+  var drawerBackdrop = document.getElementById('drawer-backdrop');
+  if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeMobileDrawer);
+  var sidebarEl = document.getElementById('sidebar');
+  if (sidebarEl) {
+    sidebarEl.addEventListener('click', function (e) {
+      if (e.target.closest('a.side-link') && window.innerWidth <= 860) closeMobileDrawer();
+    });
+  }
 
   document.getElementById('theme-toggle').addEventListener('click', function () {
     applyTheme(state.theme === 'dark' ? 'light' : 'dark');

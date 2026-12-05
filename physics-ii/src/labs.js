@@ -797,6 +797,114 @@
           ]
         };
       }
+    },
+    {
+      id: 'em-duality',
+      ch: 'em-summary',
+      title: '实验 S1 · 电磁对称对偶：介质极化/磁化与 RC/RL 暂态统一',
+      desc: '在电/磁介质对偶模式比较 D/E/P 与 H/B/M 的耦合关系及能量密度 w；在 RC/RL 暂态模式同屏观察一阶指数建立过程与 τ_C = RC、τ_L = L/R 的对称性。',
+      modes: [
+        { val: 'media', label: '电/磁介质严格对偶' },
+        { val: 'transient', label: 'RC vs RL 暂态对照' }
+      ],
+      controls: [
+        { key: 'eps_r', label: '相对电容率 ε_r (介质模式)', min: 1, max: 10, step: 0.5, def: 4 },
+        { key: 'mu_r', label: '相对磁导率 μ_r (介质模式)', min: 1, max: 10, step: 0.5, def: 4 },
+        { key: 'R', label: '回路电阻 R (Ω, 暂态模式)', min: 50, max: 500, step: 25, def: 100 },
+        { key: 'C_uF', label: '电容 C / 电感 10×L (μF | 10⁻¹mH)', min: 20, max: 200, step: 10, def: 100 }
+      ],
+      compute: function (st) {
+        if ((st.mode || 'media') === 'transient') {
+          var resT = M.calcEMDuality({ mode: 'transient', R: st.R, C_uF: st.C_uF, L_mH: st.C_uF * 10, t_ms: 10 });
+          return {
+            svg: svgCurvePlot({
+              title: 'RC vs RL 暂态归一化曲线',
+              xs: resT.samples.map(function (p) { return p.t_ms; }),
+              ys1: resT.samples.map(function (p) { return p.rc; }),
+              ys2: resT.samples.map(function (p) { return p.rl; }),
+              yMin: 0, yMax: 1.05,
+              yLabel: '实线 RC(u/U₀) · 虚线 RL(I/I∞)', xLabel: 't (ms)', vLineX: resT.tau_C * 1e3
+            }),
+            metrics: [
+              { label: 'RC 时间常数 τ_C = RC', val: fmt(resT.tau_C, 's') },
+              { label: 'RL 时间常数 τ_L = L/R', val: fmt(resT.tau_L, 's') },
+              { label: 't=10ms 时 RC 占比', val: (resT.rcFrac * 100).toFixed(1) + '%' },
+              { label: 't=10ms 时 RL 占比', val: (resT.rlFrac * 100).toFixed(1) + '%' }
+            ]
+          };
+        }
+        var resM = M.calcEMDuality({ mode: 'media', sigma0_uC: 10, eps_r: st.eps_r, nI0: 1000, mu_r: st.mu_r });
+        var wE = (120 / resM.eps_r).toFixed(1), wB = Math.min(120, 12 * resM.mu_r).toFixed(1);
+        var svgM = '<svg viewBox="0 0 440 165" class="lab-svg">' +
+          '<rect x="18" y="14" width="194" height="136" rx="8" fill="var(--bg-elev)" stroke="var(--border)"/>' +
+          '<rect x="228" y="14" width="194" height="136" rx="8" fill="var(--bg-elev)" stroke="var(--border)"/>' +
+          '<text x="30" y="34" font-size="12" font-weight="700" fill="var(--accent)">电介质 (D 恒定, E=D/ε)</text>' +
+          '<rect x="30" y="50" width="120" height="14" rx="3" fill="var(--accent)"/><text x="155" y="61" font-size="10" fill="var(--text-secondary)">D</text>' +
+          '<rect x="30" y="76" width="' + wE + '" height="14" rx="3" fill="var(--ok)"/><text x="155" y="87" font-size="10" fill="var(--text-secondary)">ε₀E</text>' +
+          '<text x="30" y="118" font-size="11" fill="var(--text-secondary)">σ′/D = ' + ((1 - 1 / resM.eps_r) * 100).toFixed(1) + '% · wₑ=' + fmt(resM.w_e, 'J/m³') + '</text>' +
+          '<text x="240" y="34" font-size="12" font-weight="700" fill="var(--warn)">磁介质 (H 恒定, B=μH)</text>' +
+          '<rect x="240" y="50" width="12" height="14" rx="3" fill="var(--accent)"/><text x="260" y="61" font-size="10" fill="var(--text-secondary)">μ₀H</text>' +
+          '<rect x="240" y="76" width="' + wB + '" height="14" rx="3" fill="var(--warn)"/><text x="366" y="87" font-size="10" fill="var(--text-secondary)">B</text>' +
+          '<text x="240" y="118" font-size="11" fill="var(--text-secondary)">M/H = ' + (resM.mu_r - 1).toFixed(1) + ' · w_m=' + fmt(resM.w_m, 'J/m³') + '</text>' +
+          '</svg>';
+        return {
+          svg: svgM,
+          metrics: [
+            { label: '电场强度 E = D/(ε₀ε_r)', val: fmt(resM.E, 'V/m') },
+            { label: '束缚电荷 σ′ = P', val: fmt(resM.sigma_p, 'C/m²') },
+            { label: '磁感应强度 B = μ₀μ_r H', val: fmt(resM.B, 'T') },
+            { label: '磁化面电流 α_m = M', val: fmt(resM.j_m, 'A/m') }
+          ]
+        };
+      }
+    },
+    {
+      id: 'optics-unity',
+      ch: 'optics-summary',
+      title: '实验 S2 · 光学波动大一统：干涉 × 衍射包络 × 偏振调制 → 几何极限',
+      desc: '调节狭缝数 N（1=单缝衍射, 2=双缝干涉, ≥4=光栅）、d/a 缺级比、λ/a（趋近0即过渡到几何光线极限），并可开启正交偏振光干涉调制。',
+      modes: [
+        { val: 'wave', label: '衍射×干涉 → 几何极限' },
+        { val: 'pol-mod', label: '叠加正交偏振干涉调制' }
+      ],
+      controls: [
+        { key: 'N', label: '狭缝数 N (1=单缝, 2=双缝, 4+=光栅)', min: 1, max: 12, step: 1, def: 4 },
+        { key: 'd_over_a', label: '缝距缝宽比 d/a (整数周期缺级)', min: 1.5, max: 6.0, step: 0.5, def: 3.0 },
+        { key: 'lambda_over_a', label: '波长缝宽比 λ/a (→0 趋向几何极限)', min: 0.04, max: 0.50, step: 0.02, def: 0.20 },
+        { key: 'pol_phase_deg', label: '波片相位差 Δφ (° , 偏振模式)', min: 0, max: 180, step: 5, def: 180 }
+      ],
+      compute: function (st) {
+        var mode = st.mode || 'wave';
+        var res = M.calcOpticsUnity({
+          mode: mode, N: st.N, d_over_a: st.d_over_a,
+          lambda_over_a: st.lambda_over_a, pol_phase_deg: st.pol_phase_deg
+        });
+        var curve = svgCurvePlot({
+          title: '统一光学光强分布 I(θ)',
+          xs: res.samples.map(function (p) { return p.thetaDeg; }),
+          ys1: res.samples.map(function (p) { return p.I; }),
+          ys2: res.samples.map(function (p) { return p.env; }),
+          yMin: 0, yMax: 1.05,
+          yLabel: '实线 I/I₀ · 虚线单缝衍射包络', xLabel: '衍射角 θ (°)',
+          vLineX: res.theta1_deg
+        });
+        var bars = res.samples.filter(function (_, i) { return i % 2 === 0; }).map(function (p, idx) {
+          var op = Math.max(0.04, Math.min(1, p.I)).toFixed(2);
+          return '<rect x="' + (48 + idx * 4.11).toFixed(1) + '" y="4" width="4.2" height="22" fill="var(--accent)" opacity="' + op + '"/>';
+        }).join('');
+        var band = '<svg viewBox="0 0 440 30" class="lab-svg" style="margin-top:4px">' +
+          '<rect x="48" y="4" width="374" height="22" fill="#0f172a" rx="3"/>' + bars + '</svg>';
+        var regime = res.lambda_over_a <= 0.08 ? '几何极限 (θ₁ < 5°)' : (res.N === 1 ? '纯单缝衍射' : (res.N === 2 ? '双缝干涉×包络' : '多缝光栅衍射'));
+        return {
+          svg: curve + band,
+          metrics: [
+            { label: '物理图像分区', val: regime },
+            { label: '第一衍射暗纹角 θ₁', val: res.theta1_deg.toFixed(2) + '°' },
+            { label: '最高主极大级次 / 缺级', val: 'k≤' + res.kMax + (res.missingPeriod ? (' (缺 ' + res.missingPeriod + ' 的倍数)') : '') },
+            { label: '偏振调制因子 sin²(Δφ/2)', val: (res.f_pol * 100).toFixed(1) + '%' }
+          ]
+        };
+      }
     }
   ];
 

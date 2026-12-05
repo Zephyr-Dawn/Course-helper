@@ -79,6 +79,16 @@ CHAPTER_SPECS = [
         "pdfPages": [405, 502],
     },
     {
+        "id": "em-summary",
+        "module": "em",
+        "isSummary": True,
+        "badge": "电磁学总结",
+        "shortTitle": "★ 电磁学板块总结",
+        "title": "电磁学板块总复习：场论对称、电/磁对偶与规律串联",
+        "subtitle": "贯穿第9～14章：静电场与稳恒磁场镜像对称、D/E/P与H/B/M严格对偶、稳恒/感生双场区分、C/R/L与RC/RL暂态统一及12组实验索引",
+        "pageRange": "第9～14章综合提炼 · 含12组实验索引",
+    },
+    {
         "id": "ch16",
         "module": "optics",
         "badge": "第 16 章",
@@ -113,6 +123,16 @@ CHAPTER_SPECS = [
         "title": "第 19 章：几何光学",
         "subtitle": "几何光学基本定律与费马原理、全内反射与光纤、平面镜与球面镜反射成像及符号法则、单球面折射与薄透镜磨镜者公式",
         "pageRange": "课件第23讲 · 16页PDF",
+    },
+    {
+        "id": "optics-summary",
+        "module": "optics",
+        "isSummary": True,
+        "badge": "光学总结",
+        "shortTitle": "★ 光学板块总结",
+        "title": "光学板块总复习：波动统一本质、偏振耦合与几何极限",
+        "subtitle": "贯穿第16～19章：干涉/衍射/偏振横波一体性、9大装置光程差主线、分辨极限与几何光学费马极限衔接及8组实验索引",
+        "pageRange": "第16～19章综合提炼 · 含8组实验索引",
     },
 ]
 
