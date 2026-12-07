@@ -11,7 +11,7 @@ const colors = {
 };
 
 function drawChart(canvas, { xRange, yRange, xTicks, yTicks, curves, hero = false,
-  yLabel = "u(x,t)", paths = [], dots = [] }) {
+  yLabel = "u(x,t)", xLabel = "x", paths = [], dots = [] }) {
   const rect = canvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   const ratio = window.devicePixelRatio || 1;
@@ -66,7 +66,7 @@ function drawChart(canvas, { xRange, yRange, xTicks, yTicks, curves, hero = fals
     line(right + 4, zeroY, right - 4, zeroY + 4, axisColor);
   }
   ctx.fillText(yLabel, zeroX + 6, top - 7);
-  ctx.fillText("x", right + 8, zeroY + 5);
+  ctx.fillText(xLabel, right + 8, zeroY + 5);
 
   const segments = Math.max(240, Math.round(width));
   ctx.save();

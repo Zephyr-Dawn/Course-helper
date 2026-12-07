@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="偏微分方程离线学习讲义，按课程顺序收录基础知识、行波法、分离变量法和常微分方程的级数解法。">
+  <meta name="description" content="偏微分方程离线学习讲义，按课程顺序收录基础知识、行波法、分离变量法、常微分方程的级数解法和傅里叶方法。">
   <title>偏微分方程学习笔记</title>
   <link rel="stylesheet" href="assets/notes.css">
   <script defer src="assets/notes.js"></script>
@@ -27,6 +27,7 @@
 <li><a href="chapters/separation.html">第三章　分离变量法</a></li>
 <li><a href="chapters/series-method.html">第三章番外　级数法</a></li>
 <li><a href="chapters/drum.html">第四周　特殊函数</a></li>
+<li><a href="chapters/fourier-series.html">第五周　傅里叶方法</a></li>
 <li><a href="chapters/laplacian.html">附录　坐标变换</a></li>
 <li><a href="chapters/review.html">自测与速查</a></li>
         </ul>
@@ -37,8 +38,8 @@
       <section class="hero" id="overview" aria-labelledby="title">
   <div>
     <h1 id="title">偏微分方程</h1>
-    <p>从方程、边界和初值出发，逐步推导行波、分离变量和特殊函数解。</p>
-    <div class="hero-actions"><a class="button primary" href="chapters/drum.html">学习本讲 · 圆形鼓膜</a><a class="button" href="#course-index">课程索引</a></div>
+    <p>从方程、边界和初值出发，学习行波、分离变量、特殊函数与傅里叶方法。</p>
+    <div class="hero-actions"><a class="button primary" href="chapters/fourier-series.html">学习本讲 · 傅里叶方法</a><a class="button" href="#course-index">课程索引</a></div>
   </div>
   <canvas id="hero-plot" aria-hidden="true"></canvas>
 </section>
@@ -89,15 +90,23 @@
       <ol class="index-links"><li><a href="chapters/drum.html">圆形鼓膜与 Bessel 函数</a><span class="topic-detail"><a href="chapters/drum.html#drum-lab">节线实验</a></span></li>
       <li><a href="chapters/sphere-heat.html">实心球与 Legendre 多项式</a><span class="topic-detail"><a href="chapters/sphere-heat.html#ball-lab">温度截面</a></span></li>
       <li><a href="chapters/sphere-heat.html#comparison">两道题的解法规律对照</a></li></ol></li>
+    <li><h3><a href="chapters/fourier-series.html">第五周　傅里叶级数与积分变换</a></h3>
+      <p>先从有限区间认出离散模态，再把频率间隔缩小，走到整条实线上的热核和波动解。</p>
+      <ol class="index-links">
+        <li><a href="chapters/fourier-series.html">级数与连续频谱</a><span class="topic-detail"><a href="chapters/fourier-series.html#square-lab">拼方波</a> · <a href="chapters/fourier-series.html#spectrum-lab">拉长周期</a></span></li>
+        <li><a href="chapters/fourier-transform.html">变换性质与卷积</a><span class="topic-detail">移位、微分、高斯积分</span></li>
+        <li><a href="chapters/fourier-pde.html">热传导与弦振动</a><span class="topic-detail"><a href="chapters/fourier-pde.html#energy">四阶方程的能量条件</a></span></li>
+        <li><a href="chapters/fourier-exams.html">历年题索引与分步解析</a><span class="topic-detail"><a href="chapters/fourier-exams.html#images">两年半轴题对照</a></span></li>
+      </ol></li>
   </ol>
 </section>
 <div class="index-extra">
   <a href="chapters/laplacian.html"><strong>附录　拉普拉斯算子的坐标变换</strong><span>极坐标链式法则，球坐标通量推导</span></a>
-  <a href="chapters/review.html"><strong>自测与速查</strong><span>按题型选择解法，20 道可展开解析的练习</span></a>
+  <a href="chapters/review.html"><strong>自测与速查</strong><span>按题型选择解法，25 道可展开解析的练习</span></a>
 </div>
 <footer class="sources" id="sources">
   <h2>课程材料</h2>
-  <p>第四周学习版 · 浙江大学 MATH2132F 偏微分方程</p>
+  <p>第五周学习版 · 浙江大学 MATH2132F 偏微分方程</p>
   <ul>
     <li>第一周讲义（<cite>2026w_PDEnotes_beamer_w1.pdf</cite>），PDF 第 8–51 页。</li>
     <li>第二周讲义（<cite>2026w_PDEnotes_beamer_w2.pdf</cite>），PDF 第 5–35 页。</li>
@@ -108,6 +117,7 @@
     <li>几道行波法例题（<cite>几道行波法例题.pdf</cite>），PDF 第 1–8 页。</li>
     <li>高维波动方程（<cite>高维波动方程.pdf</cite>），物理意义见 PDF 第 13–18 页。</li>
     <li>极坐标拉普拉斯推导（<cite>laplacian1_en.pdf</cite>）与球坐标拉普拉斯推导（<cite>laplacian1.pdf</cite>）。</li>
+    <li>第五周讲义（2026w_PDEnotes_beamer_w5.pdf）。第 4–17 页为级数与变换，第 18–31 页为 PDE 应用与综合题。<a href="chapters/fourier-exams.html#years">历年题与文件页码</a>。</li>
   </ul>
 </footer>
 
