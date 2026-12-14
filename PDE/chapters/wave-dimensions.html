@@ -25,14 +25,15 @@
 <li><a href="basics.html">第一章　基础知识</a></li>
 <li><a href="waves.html" aria-current="true">第二章　行波法</a></li>
 <li><a href="separation.html">第三章　分离变量法</a></li>
-<li><a href="series-method.html">第三章番外　级数法</a></li>
-<li><a href="drum.html">第四周　特殊函数</a></li>
-<li><a href="fourier-series.html">第五周　傅里叶方法</a></li>
+<li><a href="series-method.html">专题　级数法</a></li>
+<li><a href="drum.html">专题　特殊函数</a></li>
+<li><a href="fourier-series.html">第四章　傅里叶方法</a></li>
+<li><a href="green.html">第五章　格林函数法</a></li>
 <li><a href="laplacian.html">附录　坐标变换</a></li>
 <li><a href="review.html">自测与速查</a></li>
         </ul>
       </nav>
-<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#wave-fronts">波前与波尾</a><a href="#spherical-average">三维球面平均</a><a href="#descent">二维降维</a></nav></div></details></aside>
+<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#wave-fronts">波前与波尾</a><a href="#spherical-average">三维球面平均</a><a href="#descent">二维降维</a><a href="#checkpoint">随堂练习</a></nav></div></details></aside>
     <main id="main-content" tabindex="-1">
       <nav class="section-links" aria-label="本章分节"><a href="waves.html">一维波动</a><a href="wave-examples.html">补充例题</a><a href="wave-dimensions.html" aria-current="page">高维波动 · 了解</a></nav>
       <section class="chapter" id="wave-dimensions">
@@ -44,7 +45,7 @@
       <li><a href="#spherical-average">三维球面平均</a></li>
       <li><a href="#descent">二维降维</a></li>
     </ul>
-  </header>
+  <a class="test-link" href="#checkpoint"><span>先试一题</span>脉冲经过后，观察点何时恢复静止？ ↓</a></header>
   <div class="reading">
     <section class="lesson" id="wave-fronts">
       <h2>先到达的都是波前，波尾取决于维数</h2>
@@ -89,7 +90,11 @@
         <p>用 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>h</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=1</annotation></semantics></math> 可核对系数，极坐标下圆盘积分给出 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>P</mi><mi>t</mi></msub><mn>1</mn><mo>&#x0003D;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">P_t1=t</annotation></semantics></math>。所以常初位移对应常位移，常初速度对应线性增长。</p>
       </div></details>
     </section>
-  </div>
+  <section class="lesson practice" id="checkpoint"><h2>脉冲经过后，观察点何时恢复静止？</h2>
+<p>三维自由空间中，波速为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>，初始扰动只在以原点为中心、半径为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> 的球内。观察点离原点 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>D</mi><mo>&#x0003E;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">D&gt;b</annotation></semantics></math>，何时可能收到信号？</p>
+<details><summary>展开推导与验算</summary><div><p>以观察点为中心作半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">at</annotation></semantics></math> 的球面。它与初始支集可能相交的必要条件是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>D</mi><mo>&#x02212;</mo><mi>b</mi><mo>&#x02264;</mo><mi>a</mi><mi>t</mi><mo>&#x02264;</mo><mi>D</mi><mo>&#x0002B;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">D-b\le at\le D+b</annotation></semantics></math>。更晚时球面已越过整团扰动。二维公式会累积圆盘内部的贡献，不能照搬这个结束时间。</p>
+</div></details></section>
+</div>
 </section>
       <nav class="chapter-next" aria-label="章节顺序"><a rel="prev" href="wave-examples.html">← 行波法例题</a><a rel="next" href="separation.html">分离变量法 · 齐次问题 →</a></nav><footer class="sources"><p>对应材料　高维波动方程，第 1–18 页（<cite>高维波动方程.pdf</cite>）</p></footer>
     </main>

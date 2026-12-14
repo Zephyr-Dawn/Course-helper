@@ -25,14 +25,15 @@
 <li><a href="basics.html">第一章　基础知识</a></li>
 <li><a href="waves.html" aria-current="true">第二章　行波法</a></li>
 <li><a href="separation.html">第三章　分离变量法</a></li>
-<li><a href="series-method.html">第三章番外　级数法</a></li>
-<li><a href="drum.html">第四周　特殊函数</a></li>
-<li><a href="fourier-series.html">第五周　傅里叶方法</a></li>
+<li><a href="series-method.html">专题　级数法</a></li>
+<li><a href="drum.html">专题　特殊函数</a></li>
+<li><a href="fourier-series.html">第四章　傅里叶方法</a></li>
+<li><a href="green.html">第五章　格林函数法</a></li>
 <li><a href="laplacian.html">附录　坐标变换</a></li>
 <li><a href="review.html">自测与速查</a></li>
         </ul>
       </nav>
-<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#dalembert">达朗贝尔公式</a><a href="#characteristic-lab">特征线动画</a><a href="#forced">受迫振动</a><a href="#reflection">半轴反射</a><a href="#reflection-lab">反射动画</a></nav></div></details></aside>
+<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#dalembert">达朗贝尔公式</a><a href="#characteristic-lab">特征线动画</a><a href="#forced">受迫振动</a><a href="#reflection">半轴反射</a><a href="#reflection-lab">反射动画</a><a href="#checkpoint">随堂练习</a></nav></div></details></aside>
     <main id="main-content" tabindex="-1">
       <nav class="section-links" aria-label="本章分节"><a href="waves.html" aria-current="page">一维波动</a><a href="wave-examples.html">补充例题</a><a href="wave-dimensions.html">高维波动 · 了解</a></nav>
       <section class="chapter" id="waves" aria-labelledby="waves-title">
@@ -40,7 +41,7 @@
           <h1 id="waves-title">第二章　行波法</h1>
           <p class="reading">把一维波动方程换到沿波传播的坐标中。全轴自由振动由达朗贝尔公式给出，有外力时累加过去的影响，有端点时用延拓处理反射。</p>
           <ul class="subnav"><li><a href="#dalembert">达朗贝尔公式</a></li><li><a href="#characteristic-lab">特征线动画</a></li><li><a href="#forced">受迫振动</a></li><li><a href="#reflection">半轴反射</a></li><li><a href="#reflection-lab">反射动画</a></li></ul>
-        </header>
+        <a class="test-link" href="#checkpoint"><span>先试一题</span>反射发生后，积分应该在哪一点拆开？ ↓</a></header>
         <div class="reading">
           <section class="lesson" id="dalembert">
             <h2>2.1 无界弦　从特征线导出达朗贝尔公式</h2>
@@ -182,7 +183,11 @@
   </div></details>
 </figure>
           </section>
-        </div>
+        <section class="lesson practice" id="checkpoint"><h2>反射发生后，积分应该在哪一点拆开？</h2>
+<p>半轴弦波速为 1，左端固定，初位移为零，初速度为 1。求 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>&#x0003E;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math> 处在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>t</mi><mo>&#x0003C;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">t&lt;x</annotation></semantics></math> 与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>t</mi><mo>&#x0003E;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">t&gt;x</annotation></semantics></math> 时的位移。</p>
+<details><summary>展开推导与验算</summary><div><p>固定端要求奇延拓，初速度变成符号函数。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>t</mi><mo>&#x0003C;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">t&lt;x</annotation></semantics></math> 时区间 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false">[</mo><mi>x</mi><mo>&#x02212;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>t</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[x-t,x+t]</annotation></semantics></math> 全在正侧，积分乘 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> 得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>t</mi><mo>&#x0003E;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">t&gt;x</annotation></semantics></math> 时在 0 拆开，得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">[-(t-x)+(x+t)]/2=x</annotation></semantics></math>。合起来为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\min(x,t)</annotation></semantics></math>。在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>t</mi><mo>&#x0003D;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">t=x</annotation></semantics></math> 两段连续，斜率发生改变。边角初速度与固定端不相容，这里按分段解理解。</p>
+</div></details></section>
+</div>
       </section>
       <nav class="chapter-next" aria-label="章节顺序"><a rel="prev" href="basics.html">← 方程的导出和定解问题</a><a rel="next" href="wave-examples.html">行波法例题 →</a></nav><footer class="sources"><p>对应材料　第二周讲义，第 5–35 页（<cite>2026w_PDEnotes_beamer_w2.pdf</cite>）</p></footer>
     </main>

@@ -120,19 +120,41 @@ function drawChart(canvas, { xRange, yRange, xTicks, yTicks, curves, hero = fals
 }
 
 function renderHero() {
-  drawChart(byId("hero-plot"), {
-    hero: true,
-    xRange: [0, 1],
-    yRange: [-1.22, 1.22],
-    xTicks: Array.from({ length: 13 }, (_, index) => [index / 12, ""]),
-    yTicks: [-1, -.6, -.2, .2, .6, 1].map(value => [value, ""]),
-    curves: [
-      { value: x => .32 * Math.sin(7 * Math.PI * x), color: "#c6a354", thickness: 1.7 },
-      { value: x => .56 * Math.sin(5 * Math.PI * x), color: "#8ca788", thickness: 1.9 },
-      { value: x => Math.sin(4 * Math.PI * x) * (1 - .28 * x), color: colors.green, thickness: 2.6 }
-    ]
-  });
+  const canvas = byId("hero-plot");
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (!width || !height) return;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(ratio, ratio);
+  // A perspective drawing of an oscillating membrane on a square grid.
+  const scale = Math.min(width / 2.65, height / 1.58);
+  function project(x, y) {
+    const envelope = (1 - x * x) * (1 - y * y);
+    const z = envelope * Math.cos(4.3 * x - 1.2 * y) * Math.cos(3.2 * y);
+    return [width / 2 + (x + .3 * y) * scale,
+      height * .535 + (.16 * x - .32 * y - .64 * z) * scale];
+  }
+  const rows = 36;
+  for (let row = rows; row >= 0; row--) {
+    const y = row * 2 / rows - 1;
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) ctx.lineTo(...project(i / 60 - 1, y));
+    ctx.strokeStyle = row % 6 === 0 ? "#fcce82" : "rgba(161,229,222,.79)";
+    ctx.lineWidth = row % 6 === 0 ? 1.45 : .9;
+    ctx.stroke();
+  }
+  ctx.strokeStyle = "rgba(169,226,234,.35)";
+  ctx.lineWidth = .8;
+  for (let col = -16; col <= 16; col++) {
+    ctx.beginPath();
+    for (let i = 0; i <= 80; i++) ctx.lineTo(...project(col / 16, i / 40 - 1));
+    ctx.stroke();
+  }
 }
+
 
 function renderWave() {
   const t = byId("wave-t").valueAsNumber;

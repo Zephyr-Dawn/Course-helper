@@ -25,19 +25,20 @@
 <li><a href="basics.html">第一章　基础知识</a></li>
 <li><a href="waves.html">第二章　行波法</a></li>
 <li><a href="separation.html">第三章　分离变量法</a></li>
-<li><a href="series-method.html" aria-current="page">第三章番外　级数法</a></li>
-<li><a href="drum.html">第四周　特殊函数</a></li>
-<li><a href="fourier-series.html">第五周　傅里叶方法</a></li>
+<li><a href="series-method.html" aria-current="page">专题　级数法</a></li>
+<li><a href="drum.html">专题　特殊函数</a></li>
+<li><a href="fourier-series.html">第四章　傅里叶方法</a></li>
+<li><a href="green.html">第五章　格林函数法</a></li>
 <li><a href="laplacian.html">附录　坐标变换</a></li>
 <li><a href="review.html">自测与速查</a></li>
         </ul>
       </nav>
-<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#geometry">空间方程从哪来</a><a href="#legendre">球内稳态与 Legendre</a><a href="#bessel">圆盘传热与 Bessel</a></nav></div></details></aside>
+<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#geometry">空间方程从哪来</a><a href="#legendre">球内稳态与 Legendre</a><a href="#bessel">圆盘传热与 Bessel</a><a href="#checkpoint">随堂练习</a></nav></div></details></aside>
     <main id="main-content" tabindex="-1">
 <nav class="section-links" aria-label="第三章番外分节"><a href="series-method.html">判点与通用步骤</a><a href="series.html">常点的幂级数解</a><a href="frobenius.html">正则奇点与 Frobenius 法</a><a href="series-applications.html" aria-current="page">级数法回到分离变量</a></nav>
 <section class="chapter" aria-labelledby="lesson-title">
 <header><h1 id="lesson-title">级数法回到分离变量</h1><p class="reading">第四周课件应用选读。用球内稳态与圆盘传热各走一遍，从一条系数递推走到一个能满足边界条件的模态。</p>
-<ul class="subnav"><li><a href="#geometry">空间方程从哪来</a></li><li><a href="#legendre">球内稳态与 Legendre</a></li><li><a href="#bessel">圆盘传热与 Bessel</a></li></ul></header>
+<ul class="subnav"><li><a href="#geometry">空间方程从哪来</a></li><li><a href="#legendre">球内稳态与 Legendre</a></li><li><a href="#bessel">圆盘传热与 Bessel</a></li></ul><a class="test-link" href="#checkpoint"><span>先试一题</span>看到圆柱坐标，为什么有时仍是幂函数？ ↓</a></header>
 <div class="reading">
 <section class="lesson" id="geometry">
 <h2>边界的形状怎样改变空间方程？</h2>
@@ -87,6 +88,10 @@
 <p class="sources">级数法讲义，第 53–56 页（书页 240–243）（<cite>级数法.pdf</cite>） · 第四周课件，第 25–46 页（<cite>pde_beamer_w4.pdf</cite>） · 圆盘热方程，第 47–60 页（<cite>pde_beamer_w4.pdf</cite>）</p>
 </section>
 
+<section class="lesson practice" id="checkpoint"><h2>看到圆柱坐标，为什么有时仍是幂函数？</h2>
+<p>同一圆盘上比较 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x00394;</mi><mi>u</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta u=0</annotation></semantics></math> 与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x00394;</mi><mi>u</mi><mo>&#x0002B;</mo><msup><mi>k</mi><mn>2</mn></msup><mi>u</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta u+k^2u=0</annotation></semantics></math>。取角向模态 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\cos(n\theta)</annotation></semantics></math>，两条径向方程差哪一项？</p>
+<details><summary>展开推导与验算</summary><div><p>乘 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2</annotation></semantics></math> 后，前者是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><msup><mi>R</mi><mi>&#x02033;</mi></msup><mo>&#x0002B;</mo><mi>r</mi><msup><mi>R</mi><mi>&#x02032;</mi></msup><mo>&#x02212;</mo><msup><mi>n</mi><mn>2</mn></msup><mi>R</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r^2R&#x27;&#x27;+rR&#x27;-n^2R=0</annotation></semantics></math>，后者多出 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>k</mi><mn>2</mn></msup><msup><mi>r</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">k^2r^2R</annotation></semantics></math>。前者可直接试幂，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=0</annotation></semantics></math> 时还要排除 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>ln</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">\ln r</annotation></semantics></math>。后者在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>k</mi><mo>&#x0003E;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k&gt;0</annotation></semantics></math> 时令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>k</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">s=kr</annotation></semantics></math> 得到 Bessel 方程。几何决定坐标，分离常数决定具体方程。</p>
+</div></details></section>
 </div>
 </section>
 <nav class="chapter-next" aria-label="章节顺序"><a rel="prev" href="frobenius.html">← 正则奇点与 Frobenius 法</a><a rel="next" href="drum.html">圆形鼓膜与 Bessel 函数 →</a></nav>

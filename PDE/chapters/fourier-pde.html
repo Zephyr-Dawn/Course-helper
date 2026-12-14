@@ -25,16 +25,17 @@
 <li><a href="basics.html">第一章　基础知识</a></li>
 <li><a href="waves.html">第二章　行波法</a></li>
 <li><a href="separation.html">第三章　分离变量法</a></li>
-<li><a href="series-method.html">第三章番外　级数法</a></li>
-<li><a href="drum.html">第四周　特殊函数</a></li>
-<li><a href="fourier-series.html" aria-current="true">第五周　傅里叶方法</a></li>
+<li><a href="series-method.html">专题　级数法</a></li>
+<li><a href="drum.html">专题　特殊函数</a></li>
+<li><a href="fourier-series.html" aria-current="true">第四章　傅里叶方法</a></li>
+<li><a href="green.html">第五章　格林函数法</a></li>
 <li><a href="laplacian.html">附录　坐标变换</a></li>
 <li><a href="review.html">自测与速查</a></li>
         </ul>
       </nav>
-<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#route">通用步骤</a><a href="#heat">热核与源项</a><a href="#wave">弦振动与影响区间</a><a href="#energy">课件综合题</a></nav></div></details></aside>
+<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#route">通用步骤</a><a href="#heat">热核与源项</a><a href="#wave">弦振动与影响区间</a><a href="#energy">课件综合题</a><a href="#checkpoint">随堂练习</a></nav></div></details></aside>
 <main id="main-content" tabindex="-1"><nav class="section-links" aria-label="第五周分节"><a href="fourier-series.html">级数与连续谱</a><a href="fourier-transform.html">变换与卷积</a><a href="fourier-pde.html" aria-current="page">热方程与弦振动</a><a href="fourier-exams.html">历年题</a></nav>
-<section class="chapter"><header><h1>用傅里叶变换解热方程与弦振动</h1><p class="reading">先把每个频率的时间演化求出来，再回到空间，读出热核、波的影响区间和四阶方程的有界分支。</p><ul class="subnav"><li><a href="#route">通用步骤</a></li><li><a href="#heat">热核与源项</a></li><li><a href="#wave">弦振动与影响区间</a></li><li><a href="#energy">课件综合题</a></li></ul></header>
+<section class="chapter"><header><h1>用傅里叶变换解热方程与弦振动</h1><p class="reading">先把每个频率的时间演化求出来，再回到空间，读出热核、波的影响区间和四阶方程的有界分支。</p><ul class="subnav"><li><a href="#route">通用步骤</a></li><li><a href="#heat">热核与源项</a></li><li><a href="#wave">弦振动与影响区间</a></li><li><a href="#energy">课件综合题</a></li></ul><a class="test-link" href="#checkpoint"><span>先试一题</span>怎么用零频快速检查有源热方程？ ↓</a></header>
 <div class="reading">
 <section class="lesson" id="route"><h2>保留时间，把空间微分变成乘法</h2>
 <p>有限杆的边界会筛出一串离散频率；在整条实线上，每个实数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x003BB;</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 都可以作为频率。上一章是给每个整数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> 解一个时间方程，这一章是给每个固定的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x003BB;</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 解一个时间方程。操作顺序可以照搬。</p>
@@ -69,6 +70,10 @@
 <p><strong>第三步，证明充分性并求解。</strong> 条件满足时 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>U</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><msup><mi>&#x003BB;</mi><mn>2</mn></msup><mi>t</mi></mrow></msup><mover><mi>&#x003C6;</mi><mo>&#x0005E;</mo></mover></mrow><annotation encoding="application/x-tex">U=e^{-\lambda^2t}\widehat\varphi</annotation></semantics></math>，其平方范数始终不超过初值范数。作逆变换得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>u</mi><mo>&#x0003D;</mo><msub><mi>K</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>&#x000B7;</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002A;</mo><mi>&#x003C6;</mi></mrow><annotation encoding="application/x-tex">u=K_1(\cdot,t)*\varphi</annotation></semantics></math>。验算时也能看出它满足 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u_t=u_{xx}</annotation></semantics></math>，所以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>&#x003C6;</mi><mi>&#x02033;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">u_t(x,0)=\varphi&#x27;&#x27;(x)</annotation></semantics></math> 且 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>u</mi><mrow><mi>t</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi><mi>x</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u_{tt}=u_{xxxx}</annotation></semantics></math>。</p>
 <div class="note"><p>在<a href="fourier-exams.html#years">21–22 文件的第 4 题</a>里，四阶项前换成加号。同一变换给出振荡的正弦、余弦，两支的性质随方程符号变化。先写频域方程，再判断是否有增长支。</p></div>
 </section>
+<section class="lesson practice" id="checkpoint"><h2>怎么用零频快速检查有源热方程？</h2>
+<p>在全轴上设初温积分为 3，热源每一时刻的空间积分为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-t}</annotation></semantics></math>。总热量应怎样变化？</p>
+<details><summary>展开推导与验算</summary><div><p>令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda=0</annotation></semantics></math>，扩散乘子化成 1。于是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>U</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002B;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>t</mi></msubsup><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003C4;</mi></mrow></msup><mspace width="0.167em" /><mi>d</mi><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mn>4</mn><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">U(0,t)=3+\int_0^t e^{-\tau}\,d\tau=4-e^{-t}</annotation></semantics></math>。若你的解在零频仍然出现扩散系数，先检查热核的归一化。</p>
+</div></details></section>
 </div></section>
 <nav class="chapter-next" aria-label="章节顺序"><a rel="prev" href="fourier-transform.html">← 变换与卷积</a><a rel="next" href="fourier-exams.html">历年题 →</a></nav>
 <footer class="sources"><h2>材料与页码</h2><p>第五周讲义（2026w_PDEnotes_beamer_w5.pdf），PDF 第 18–31 页。第 18–21 页为热方程，第 22–27 页为弦振动，第 28–31 页为有限能量综合题。</p></footer>

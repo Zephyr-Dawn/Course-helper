@@ -25,14 +25,15 @@
 <li><a href="basics.html">第一章　基础知识</a></li>
 <li><a href="waves.html">第二章　行波法</a></li>
 <li><a href="separation.html" aria-current="true">第三章　分离变量法</a></li>
-<li><a href="series-method.html">第三章番外　级数法</a></li>
-<li><a href="drum.html">第四周　特殊函数</a></li>
-<li><a href="fourier-series.html">第五周　傅里叶方法</a></li>
+<li><a href="series-method.html">专题　级数法</a></li>
+<li><a href="drum.html">专题　特殊函数</a></li>
+<li><a href="fourier-series.html">第四章　傅里叶方法</a></li>
+<li><a href="green.html">第五章　格林函数法</a></li>
 <li><a href="laplacian.html">附录　坐标变换</a></li>
 <li><a href="review.html">自测与速查</a></li>
         </ul>
       </nav>
-<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#forced-mode">固有函数展开</a><a href="#forced-heat">热方程与杜哈梅尔原理</a><a href="#forced-wave">受迫弦与零模态</a></nav></div></details></aside>
+<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#forced-mode">固有函数展开</a><a href="#forced-heat">热方程与杜哈梅尔原理</a><a href="#forced-wave">受迫弦与零模态</a><a href="#checkpoint">随堂练习</a></nav></div></details></aside>
     <main id="main-content" tabindex="-1">
       <nav class="section-links" aria-label="本章分节"><a href="separation.html">3.1.1 齐次问题</a><a href="separation-forcing.html" aria-current="page">3.1.2 有源项</a><a href="separation-boundary.html">3.2 非齐次边界</a></nav>
       <section class="chapter" id="separation-forcing">
@@ -44,7 +45,7 @@
       <li><a href="#forced-heat">热方程与杜哈梅尔原理</a></li>
       <li><a href="#forced-wave">受迫弦与零模态</a></li>
     </ul>
-  </header>
+  <a class="test-link" href="#checkpoint"><span>先试一题</span>源项正好是一个模态，能少写多少积分？ ↓</a></header>
   <div class="reading">
     <section class="lesson" id="forced-mode">
       <h2>先解空间问题，再逐个比较系数</h2>
@@ -121,7 +122,11 @@
       <p>长为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x003C0;</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math> 的零温边界热杆，取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>，初温为零，热源为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>sin</mi><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin 2x</annotation></semantics></math>。哪个系数变化？</p>
       <p>只有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math>。其幅度满足 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msubsup><mi>T</mi><mn>2</mn><mi>&#x02032;</mi></msubsup><mo>&#x0002B;</mo><mn>4</mn><msub><mi>T</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T_2&#x27;+4T_2=1</annotation></semantics></math>，因此 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>4</mn><mi>t</mi></mrow></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">T_2=(1-e^{-4t})/4</annotation></semantics></math>，其余幅度恒为零。空间正交性把不同模态的源项隔开了。</p>
     </div></details>
-  </div>
+  <section class="lesson practice" id="checkpoint"><h2>源项正好是一个模态，能少写多少积分？</h2>
+<p>2017–2018 第 2 题（PDF 第 1 页） 的两端零导数，区间为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>，零初值，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>u</mi><mrow><mi>t</mi><mi>t</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&#x0003D;</mo><mi>t</mi><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">u_{tt}-u_{xx}=t\cos(\pi x)</annotation></semantics></math>。先判断哪些系数会动。</p>
+<details><summary>展开推导与验算</summary><div><p>源项与第一余弦模态重合，其他模态既没有初始数据又没有驱动，保持为零。令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>u</mi><mo>&#x0003D;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">u=q(t)\cos(\pi x)</annotation></semantics></math>，则 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>q</mi><mi>&#x02033;</mi></msup><mo>&#x0002B;</mo><msup><mi>&#x003C0;</mi><mn>2</mn></msup><mi>q</mi><mo>&#x0003D;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">q&#x27;&#x27;+\pi^2q=t</annotation></semantics></math>。先取特解 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>t</mi><mo>&#x0002F;</mo><msup><mi>&#x003C0;</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t/\pi^2</annotation></semantics></math>，再加齐次项抵消它的初速度，得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>q</mi><mo>&#x0003D;</mo><mi>t</mi><mo>&#x0002F;</mo><msup><mi>&#x003C0;</mi><mn>2</mn></msup><mo>&#x02212;</mo><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msup><mi>&#x003C0;</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">q=t/\pi^2-\sin(\pi t)/\pi^3</annotation></semantics></math>。若只写特解，初速度会多出 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>1</mn><mo>&#x0002F;</mo><msup><mi>&#x003C0;</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/\pi^2</annotation></semantics></math>。</p>
+</div></details></section>
+</div>
 </section>
       <nav class="chapter-next" aria-label="章节顺序"><a rel="prev" href="separation.html">← 分离变量法 · 齐次问题</a><a rel="next" href="separation-boundary.html">非齐次边界条件 →</a></nav><footer class="sources"><p>对应材料　第三周讲义，第 38–57 页（<cite>2026w_PDEnotes_beamer_w3.pdf</cite>）</p></footer>
     </main>

@@ -25,14 +25,15 @@
 <li><a href="basics.html">第一章　基础知识</a></li>
 <li><a href="waves.html">第二章　行波法</a></li>
 <li><a href="separation.html">第三章　分离变量法</a></li>
-<li><a href="series-method.html">第三章番外　级数法</a></li>
-<li><a href="drum.html">第四周　特殊函数</a></li>
-<li><a href="fourier-series.html">第五周　傅里叶方法</a></li>
+<li><a href="series-method.html">专题　级数法</a></li>
+<li><a href="drum.html">专题　特殊函数</a></li>
+<li><a href="fourier-series.html">第四章　傅里叶方法</a></li>
+<li><a href="green.html">第五章　格林函数法</a></li>
 <li><a href="laplacian.html" aria-current="true">附录　坐标变换</a></li>
 <li><a href="review.html">自测与速查</a></li>
         </ul>
       </nav>
-<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#polar">极坐标　链式法则</a><a href="#spherical">球坐标　通量推导</a><a href="#coordinate-check">代入简单函数自检</a></nav></div></details></aside>
+<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#polar">极坐标　链式法则</a><a href="#spherical">球坐标　通量推导</a><a href="#coordinate-check">代入简单函数自检</a><a href="#checkpoint">随堂练习</a></nav></div></details></aside>
     <main id="main-content" tabindex="-1">
 
       <section class="chapter" id="laplacian">
@@ -44,7 +45,7 @@
       <li><a href="#spherical">球坐标　通量推导</a></li>
       <li><a href="#coordinate-check">代入简单函数自检</a></li>
     </ul>
-  </header>
+  <a class="test-link" href="#checkpoint"><span>先试一题</span>二维和三维的径向项差在哪里？ ↓</a></header>
   <div class="reading">
     <section class="lesson" id="polar">
       <h2>极坐标中的一阶项从哪里来？</h2>
@@ -108,7 +109,11 @@
       </div>
       <p>极轴或原点处的分母为零，是这组坐标的表示失效。判断原函数在这些点是否光滑，要看原函数或其极限。</p>
     </section>
-  </div>
+  <section class="lesson practice" id="checkpoint"><h2>二维和三维的径向项差在哪里？</h2>
+<p>用 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2</annotation></semantics></math> 测试径向拉普拉斯公式。平面与空间的结果分别应是多少？</p>
+<details><summary>展开推导与验算</summary><div><p>在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> 维里 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msubsup><mi>x</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">r^2=\sum_{j=1}^n x_j^2</annotation></semantics></math>，故 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x00394;</mi><msup><mi>r</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">\Delta r^2=2n</annotation></semantics></math>。径向公式 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>v</mi><mi>&#x02033;</mi></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><msup><mi>v</mi><mi>&#x02032;</mi></msup><mo>&#x0002F;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">v&#x27;&#x27;+(n-1)v&#x27;/r</annotation></semantics></math> 代入也得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">2+2(n-1)</annotation></semantics></math>。平面为 4，空间为 6。这一项的维数差异正是二维基本解出现对数、三维出现倒数的原因。</p>
+</div></details></section>
+</div>
 </section>
       <nav class="chapter-next" aria-label="章节顺序"><a href="separation.html#sep-disk">← 圆域拉普拉斯方程</a><a href="wave-dimensions.html#spherical-average">三维球面平均 →</a></nav><footer class="sources"><p>对应材料　极坐标下的拉普拉斯算子（英文）（<cite>laplacian1_en.pdf</cite>）、球坐标系中拉普拉斯算符表达式的推导（<cite>laplacian1.pdf</cite>）</p></footer>
     </main>

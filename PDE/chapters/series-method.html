@@ -25,14 +25,15 @@
 <li><a href="basics.html">第一章　基础知识</a></li>
 <li><a href="waves.html">第二章　行波法</a></li>
 <li><a href="separation.html">第三章　分离变量法</a></li>
-<li><a href="series-method.html" aria-current="page">第三章番外　级数法</a></li>
-<li><a href="drum.html">第四周　特殊函数</a></li>
-<li><a href="fourier-series.html">第五周　傅里叶方法</a></li>
+<li><a href="series-method.html" aria-current="page">专题　级数法</a></li>
+<li><a href="drum.html">专题　特殊函数</a></li>
+<li><a href="fourier-series.html">第四章　傅里叶方法</a></li>
+<li><a href="green.html">第五章　格林函数法</a></li>
 <li><a href="laplacian.html">附录　坐标变换</a></li>
 <li><a href="review.html">自测与速查</a></li>
         </ul>
       </nav>
-<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#choose">先判中心</a><a href="#compare">同一方程换中心</a><a href="#ordinary-recipe">常点做题步骤</a><a href="#frobenius-recipe">Frobenius 做题步骤</a><a href="#practice">自己判三题</a></nav></div></details></aside>
+<nav class="page-map" aria-label="本页导航"><h2>本页导航</h2><a href="#choose">先判中心</a><a href="#compare">同一方程换中心</a><a href="#ordinary-recipe">常点做题步骤</a><a href="#frobenius-recipe">Frobenius 做题步骤</a><a href="#practice">自己判三题</a><a href="#checkpoint">随堂练习</a></nav></div></details></aside>
     <main id="main-content" tabindex="-1">
 <nav class="section-links" aria-label="第三章番外分节"><a href="series-method.html" aria-current="page">判点与通用步骤</a><a href="series.html">常点的幂级数解</a><a href="frobenius.html">正则奇点与 Frobenius 法</a><a href="series-applications.html">级数法回到分离变量</a></nav>
 <section class="chapter" aria-labelledby="lesson-title">
@@ -40,7 +41,7 @@
 <p class="reading">两种方法都把级数代回方程、逐次求系数。从题目给定的中心出发，普通泰勒级数能写出所有解吗？</p>
 <ul class="subnav">
 <li><a href="#choose">先判中心</a></li><li><a href="#compare">同一方程换中心</a></li><li><a href="#ordinary-recipe">常点做题步骤</a></li><li><a href="#frobenius-recipe">Frobenius 做题步骤</a></li><li><a href="#practice">自己判三题</a></li>
-</ul></header>
+</ul><a class="test-link" href="#checkpoint"><span>先试一题</span>最高阶系数为零时，一定要用 Frobenius 吗？ ↓</a></header>
 <div class="reading">
 
 <section class="lesson" id="choose">
@@ -113,6 +114,10 @@
 <details><summary>③ 在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> 解 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><msup><mi>y</mi><mi>&#x02033;</mi></msup><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^3y''+y=0</annotation></semantics></math>，乘上 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> 够吗？</summary><div><p>标准式的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>Q</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">Q=1/x^3</annotation></semantics></math>，所以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mi>Q</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2Q=1/x</annotation></semantics></math> 仍有极点。这是非正则奇点，普通幂级数定理与 Frobenius 定理在此都不给出通用保证。</p></div></details>
 <p class="sources">手写讲义第 10–19 页，展开中心分类（<cite>偏微分方程-2026-11-30第1-2节.pdf</cite>） · 第 74–97 页，正则奇点例题（<cite>偏微分方程-2026-11-30第1-2节.pdf</cite>） · 《级数法》书页 224，总结（<cite>级数法.pdf</cite>）</p>
 </section>
+<section class="lesson practice" id="checkpoint"><h2>最高阶系数为零时，一定要用 Frobenius 吗？</h2>
+<p>比较 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><msup><mi>y</mi><mi>&#x02033;</mi></msup><mo>&#x0002B;</mo><mi>x</mi><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">xy&#x27;&#x27;+xy=0</annotation></semantics></math> 与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><msup><mi>y</mi><mi>&#x02033;</mi></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x02212;</mo><mi>x</mi><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">xy&#x27;&#x27;+y&#x27;-xy=0</annotation></semantics></math> 在零点附近的展开方式。哪一个可以直接用普通幂级数？</p>
+<details><summary>展开推导与验算</summary><div><p>第一式在穿孔邻域可约去 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>，延拓后的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>y</mi><mi>&#x02033;</mi></msup><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y&#x27;&#x27;+y=0</annotation></semantics></math> 在零点是常点。第二式除以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> 后 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">P=1/x</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>Q</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Q=-1</annotation></semantics></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">xP</annotation></semantics></math> 与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mi>Q</mi></mrow><annotation encoding="application/x-tex">x^2Q</annotation></semantics></math> 都解析，所以是正则奇点。先判标准形，才能决定是否允许任取两项初值。第二式也有普通幂级数支，但它只给出一个自由系数。</p>
+</div></details></section>
 </div>
 
 </section>
